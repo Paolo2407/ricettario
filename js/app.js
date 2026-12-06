@@ -94,6 +94,42 @@
       ? `Dose teorica: ${nf(1).format(ing.teorico)}; arrotondata a ${fmtQ(ing)}.`
       : "";
 
+  /* ---------- Valori nutrizionali ---------- */
+
+  // r.nutrizione = { porzione, peso (g della porzione), valori: { energia, grassi, saturi, carboidrati, zuccheri, polioli?, fibre, proteine, sale }, nota? }
+  const VOCI_NUTRIZIONE = [
+    ["energia", "Energia", "kcal", 0],
+    ["grassi", "Grassi", "g", 1],
+    ["saturi", "di cui saturi", "g", 1, true],
+    ["carboidrati", "Carboidrati netti", "g", 1],
+    ["zuccheri", "di cui zuccheri", "g", 1, true],
+    ["polioli", "Polioli (non conteggiati)", "g", 1],
+    ["fibre", "Fibre", "g", 1],
+    ["proteine", "Proteine", "g", 1],
+    ["sale", "Sale", "g", 1],
+  ];
+  const schedaNutrizione = (n) => {
+    const v = n.valori ?? {};
+    const per100 = (x) => (n.peso ? (x / n.peso) * 100 : null);
+    const fmt = (x, dec) => (x == null ? "–" : nf(x < 10 && dec ? 1 : 0).format(x));
+    const righe = VOCI_NUTRIZIONE.filter(([k]) => v[k] != null)
+      .map(([k, nome, u, dec, sotto]) => `
+        <tr${sotto ? ' class="sotto"' : ""}>
+          <th scope="row">${esc(nome)}</th>
+          <td>${fmt(v[k], dec)} ${u}</td>
+          ${n.peso ? `<td>${fmt(per100(v[k]), dec)} ${u}</td>` : ""}
+        </tr>`).join("");
+    return `
+          <section class="riquadro nutrizione" aria-labelledby="nutri-titolo">
+            <h2 id="nutri-titolo">Valori nutrizionali</h2>
+            <table>
+              <thead><tr><th scope="col"><span class="vh">Voce</span></th><th scope="col">${esc(n.porzione ?? "Per porzione")}</th>${n.peso ? `<th scope="col">Per 100 g</th>` : ""}</tr></thead>
+              <tbody>${righe}</tbody>
+            </table>
+            <p class="nota-nutri">${esc(n.nota ?? "Stima indicativa, calcolata sui valori medi degli ingredienti: le etichette dei prodotti che usi possono discostarsene.")}</p>
+          </section>`;
+  };
+
   /* ---------- Preferiti e lista della spesa (salvati sul telefono) ---------- */
 
   const CHIAVE_PREF = "ricettacolo:preferiti";
@@ -418,6 +454,7 @@
             <ul class="ingredienti"></ul>
             <button type="button" class="btn tonale pieno" id="aggiungiSpesa">${ICONE.carrello}Aggiungi alla spesa</button>
           </section>
+          ${r.nutrizione ? schedaNutrizione(r.nutrizione) : ""}
         </aside>
 
         <div class="colonna-principale">

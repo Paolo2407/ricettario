@@ -517,3 +517,14 @@ ul.spesa { list-style: none; margin: 0; padding: 0; }
   .impaginato { grid-template-columns: 18rem 1fr; }
   .colonna-laterale { position: static; max-height: none; }
 }
+
+/* Valori nutrizionali */
+.nutrizione table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.nutrizione th, .nutrizione td { padding: 7px 0; border-bottom: 1px solid var(--bordo); text-align: right; white-space: nowrap; }
+.nutrizione th[scope="row"] { text-align: left; font-weight: 500; white-space: normal; padding-right: 8px; }
+.nutrizione thead th { font-size: 0.8rem; color: var(--tenue); font-weight: 500; white-space: normal; padding-left: 8px; vertical-align: bottom; }
+.nutrizione td { padding-left: 8px; }
+.nutrizione tr.sotto th { padding-left: 14px; color: var(--tenue); font-weight: 400; }
+.nutrizione tbody tr:last-child th, .nutrizione tbody tr:last-child td { border-bottom: 0; }
+.nutrizione .nota-nutri { margin: 10px 0 0; font-size: 0.85rem; color: var(--tenue); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
