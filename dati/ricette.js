@@ -40,8 +40,8 @@ window.RICETTARIO = {
       categoria: "dolci",
       sottocategoria: "Torte fredde",
       descrizione:
-        "Tre strati di Pan di Stelle inzuppati, ciascuno coperto da una crema al mascarpone e da un velo di Nutella intiepidita. Copertura di biscotti spezzati a mano.",
-      tempi: { preparazione: "45 min, più 3 pause da 10–15 min", riposo: "almeno 6–8 h in frigo, meglio 24 h" },
+        "Tre strati di Pan di Stelle inzuppati, ciascuno coperto da una crema al mascarpone e da un velo di Nutella. Copertura di polvere di Pan di Stelle al posto del cacao e di biscotti spezzati a mano.",
+      tempi: { preparazione: "45 min, più 30 min di riposo della crema e 3 pause da 10–15 min", riposo: "almeno 6–8 h in frigo, meglio 24 h" },
       stampo: { forma: "tonda", diametro: 28 },
 
       ingredienti: [
@@ -66,6 +66,7 @@ window.RICETTARIO = {
           unita: "g",
           sotto: [
             { id: "biscotti_base", nome: "per i 3 strati di base", q: 650, unita: "g", prefisso: "circa" },
+            { id: "biscotti_polvere", nome: "per la spolverata in polvere (al posto del cacao)", q: 40, unita: "g", prefisso: "circa" },
             { id: "biscotti_top", nome: "per la copertura a pezzi", q: 100, unita: "g", prefisso: "circa" },
           ],
         },
@@ -79,7 +80,7 @@ window.RICETTARIO = {
       ],
 
       approfondimento:
-        "Tenere separate le due creme conserva il contrasto che dà carattere alla torta: il mascarpone, appena zuccherato, resta fresco e lattico e bilancia sia la Nutella sia il cacao dei biscotti, mentre mescolandoli il sapore si appiattisce su un'unica nota dolce di cioccolato. La pausa al freddo prima di ogni velo di Nutella e la spalmabile soltanto tiepida servono a non fondere la superficie del mascarpone: la Nutella si stende così su una base soda, senza mescolarsi, e in frigorifero rapprende in uno strato sottile e quasi fondente che separa nettamente gli strati al taglio.",
+        "Tenere separate le due creme conserva il contrasto che dà carattere alla torta: il mascarpone, appena zuccherato, resta fresco e lattico e bilancia sia la Nutella sia il cacao dei biscotti, mentre mescolandoli il sapore si appiattisce su un'unica nota dolce di cioccolato. La pausa al freddo prima di ogni velo di Nutella e la spalmabile appena ammorbidita servono a non fondere la superficie del mascarpone: la Nutella si stende così su una base soda, senza mescolarsi, e in frigorifero rapprende in uno strato sottile e quasi fondente che separa nettamente gli strati al taglio.",
 
       procedimento: [
         {
@@ -98,7 +99,7 @@ window.RICETTARIO = {
             {
               titolo: "Sac à poche",
               testo:
-                "Trasferisci la crema ({crema_totale}) in una sac à poche capiente con bocchetta liscia da 12–15 mm, oppure con la punta tagliata. Tra uno strato e l'altro rimetti la sac à poche in frigorifero, così la crema rimasta non si scalda durante il montaggio.",
+                "Trasferisci la crema ({crema_totale}) in una sac à poche capiente con bocchetta liscia da 12–15 mm, oppure con la punta tagliata. Prima di iniziare il montaggio metti la sac à poche in frigorifero per 30 minuti: lavorandolo con lo zucchero il mascarpone si ammorbidisce, e il riposo lo riporta alla consistenza di partenza, così ogni strato rassoda prima e le pause successive si accorciano. Puoi usare questo tempo per preparare il piatto, l'anello e il latte. Tra uno strato e l'altro rimetti la sac à poche in frigorifero, così la crema rimasta non si scalda durante il montaggio.",
             },
           ],
         },
@@ -127,19 +128,34 @@ window.RICETTARIO = {
                 "Metti la torta in congelatore per 10–15 minuti (oppure 20–30 minuti in frigorifero). Anche se il mascarpone esce freddo dal frigo, mentre lo lavori, lo stendi e resta a contatto con i biscotti bagnati si ammorbidisce, e la Nutella tiepida, scorrendoci sopra, lo trascinerebbe. Il criterio è il tatto: quando la superficie non si attacca più al dito, puoi procedere, anche prima del tempo indicato.",
             },
             {
-              titolo: "Intiepidire la Nutella",
+              titolo: "Ammorbidire la Nutella",
               testo:
-                "Mentre la crema rassoda, scalda {nutella_strato} di Nutella nel microonde a potenza media per 15–20 secondi, mescolando a metà, oppure a bagnomaria. Deve diventare fluida ma restare appena tiepida, intorno ai 30 °C: provandola sul polso non deve sembrare calda.",
+                "Mentre la crema rassoda, scalda {nutella_strato} di Nutella nel microonde a potenza media per 5–10 secondi, poi mescola. Per la sac à poche non deve diventare liquida, ma morbida come una crema pasticcera: deve uscire con una pressione leggera e mantenere la forma una volta deposta. Se cola dalla punta senza che tu prema, è troppo calda: lasciala riposare qualche minuto. D'estate, con la cucina sopra i 25 °C, di solito non serve scaldarla. Ammorbidisci ogni volta solo la porzione dello strato e lascia il resto nel barattolo, fuori dal frigorifero.",
             },
             {
-              titolo: "Velo di Nutella",
+              titolo: "Velo di Nutella con la sac à poche",
               testo:
-                "Versa la Nutella al centro della crema rassodata e allargala verso il bordo con il dorso di un cucchiaio o con una spatola, senza premere e senza tornare troppe volte sullo stesso punto. Basta un velo sottile e uniforme, che arrivi fino all'anello.",
+                "Metti la Nutella in una sac à poche usa e getta con la punta tagliata a 5–6 mm, oppure con una bocchetta liscia dello stesso diametro, e traccia sulla crema rassodata una spirale fitta dal bordo verso il centro, con i giri quasi a contatto. Così la Nutella è già distribuita in modo uniforme e non devi spingerla. Unisci poi i giri passando il dorso di un cucchiaio o una spatola con tocchi leggeri, senza premere, fino a ottenere un velo sottile di 2–3 mm che arrivi fino all'anello.",
             },
             {
               titolo: "Secondo e terzo strato",
               testo:
-                "Sopra il velo di Nutella disponi un nuovo strato di biscotti inzuppati, affiancati come il primo, e ripeti da capo: crema al mascarpone, pausa al freddo, velo di Nutella. Fai lo stesso una terza volta. Alla fine avrai tre strati completi, ciascuno composto da biscotti, mascarpone e Nutella (in tutto {biscotti_base} di biscotti), e la torta si chiude con l'ultimo velo di Nutella in superficie.",
+                "Subito, senza rimettere la torta al freddo, disponi sopra il velo di Nutella ancora morbido un nuovo strato di biscotti inzuppati, affiancati come il primo e appoggiati senza premere: la Nutella li tiene fermi come una colla. Poi ripeti da capo: crema al mascarpone, pausa al freddo, velo di Nutella. Fai lo stesso una terza volta. Alla fine avrai tre strati completi, ciascuno composto da biscotti, mascarpone e Nutella (in tutto {biscotti_base} di biscotti), e la torta si chiude con l'ultimo velo di Nutella in superficie.",
+            },
+          ],
+        },
+        {
+          titolo: "Spolverata di Pan di Stelle (al posto del cacao)",
+          passi: [
+            {
+              titolo: "Polvere di biscotto",
+              testo:
+                "Riduci {biscotti_polvere} di Pan di Stelle in polvere fine nel mixer, con qualche impulso di pochi secondi: qui, a differenza della copertura a pezzi, la polvere è proprio ciò che serve. Passala attraverso un colino a maglie fitte per ottenere una polvere regolare; i frammenti più grossi che restano nel colino puoi tenerli da parte e unirli ai pezzi del giorno dopo.",
+            },
+            {
+              titolo: "Spolverata",
+              testo:
+                "Appena steso l'ultimo velo di Nutella, con l'anello ancora montato, setaccia la polvere su tutta la superficie, tenendo il colino a una ventina di centimetri e battendolo leggermente con un dito, finché la Nutella non è coperta da un velo scuro e uniforme, come il cacao sul tiramisù. Sulla Nutella ancora morbida la polvere aderisce da sola, senza bisogno di premerla. Durante la notte assorbe un po' di umidità e diventa un velo opaco e vellutato: è normale, ed è proprio l'effetto cercato. Se invece preferisci una polvere asciutta, dal colore più chiaro e dal sapore più netto di biscotto, puoi spolverarla al momento di servire, subito prima dei pezzi; in quel caso la Nutella in superficie sarà già rappresa, e la polvere aderirà meno: conviene allora spolverare in uno strato un po' più sottile.",
             },
           ],
         },
@@ -148,7 +164,7 @@ window.RICETTARIO = {
           passi: [
             {
               testo:
-                "Lascia la torta scoperta in frigorifero per 15 minuti, perché la Nutella in superficie rapprenda e non resti attaccata alla pellicola; poi coprila con pellicola per alimenti e lasciala a 4 °C per almeno 6–8 ore. Durante il riposo il mascarpone si compatta e i veli di Nutella diventano consistenti, garantendo una fetta a strati ben definiti.",
+                "Lascia l'anello montato e copri la torta tendendo la pellicola per alimenti sul bordo dell'anello, che è più alto della superficie, in modo che non tocchi la spolverata: altrimenti se la porterebbe via. Lasciala a 4 °C per almeno 6–8 ore. Durante il riposo il mascarpone si compatta e i veli di Nutella diventano consistenti, garantendo una fetta a strati ben definiti.",
             },
             {
               titolo: "Preparazione il giorno prima",
@@ -163,11 +179,11 @@ window.RICETTARIO = {
             { testo: "Passa la lama di un coltello lungo il bordo interno e rimuovi delicatamente l'anello dello stampo." },
             {
               testo:
-                "Spezza a mano {biscotti_top} di Pan di Stelle rimasti, ciascuno in 4–6 pezzi irregolari, lavorando sopra una ciotola. Non usare il mattarello né il mixer: questi biscotti sono friabili e si ridurrebbero in polvere. Conserva la poca polvere che si forma, ti servirà per chiudere gli spazi tra i pezzi.",
+                "Spezza a mano {biscotti_top} di Pan di Stelle rimasti, ciascuno in 4–6 pezzi irregolari, lavorando sopra una ciotola. Non usare il mattarello né il mixer: questi biscotti sono friabili e si ridurrebbero in polvere.",
             },
             {
               testo:
-                "Subito prima di servire distribuisci i pezzi di biscotto su tutta la superficie, con la parte delle stelline rivolta verso l'alto quando capita, e premili appena perché aderiscano alla Nutella; poi spolverizza la polvere negli spazi rimasti. Aggiungerli all'ultimo momento ne preserva la croccantezza.",
+                "Subito prima di servire distribuisci i pezzi di biscotto sulla spolverata, con la parte delle stelline rivolta verso l'alto quando capita, e premili con decisione, ma senza schiacciarli, perché attraverso la polvere arrivino a far presa sulla Nutella sottostante. Lasciali radi quanto basta perché tra un pezzo e l'altro resti visibile il fondo scuro. Aggiungerli all'ultimo momento ne preserva la croccantezza.",
             },
             {
               titolo: "Taglio",
@@ -802,6 +818,150 @@ window.RICETTARIO.ricette.push({
         { titolo: "Troppo sapore di banana", testo: "Usa una banana matura ma non nera del tutto, oppure passa alla mela, che è più neutra e lascia emergere il cioccolato." },
         { titolo: "Gommosi o compatti", testo: "L’impasto è stato lavorato troppo dopo l’aggiunta della frutta o della farina. Unisci la crema di frutta con pochi giri di fruste a velocità minima e le polveri a mano, fermandoti appena spariscono le tracce asciutte." },
         { titolo: "Attaccati allo stampo", testo: "Sono stati sformati ancora caldi, oppure il cacao non copriva bene il fondo. Aspetta il raffreddamento completo e, se serve, passa la lama di un coltello a punta tonda lungo i bordi prima di piegare le pareti." }
+      ]
+    }
+  ]
+});
+
+/* Sezione «Dolci chetogenici» e ricetta aggiunta dalla chat: torta di mandorle, cacao e yogurt greco */
+(() => {
+  const R = window.RICETTARIO;
+  if (!R.categorie.some((c) => c.id === "dolci-keto")) {
+    const i = R.categorie.findIndex((c) => c.id === "dolci-light");
+    const j = i >= 0 ? i : R.categorie.findIndex((c) => c.id === "dolci");
+    R.categorie.splice(j + 1, 0, { id: "dolci-keto", nome: "Dolci chetogenici" });
+  }
+})();
+
+window.RICETTARIO.ricette.push({
+  id: "torta-keto-mandorle-cacao-yogurt",
+  titolo: "Torta chetogenica di mandorle, cacao e yogurt greco",
+  categoria: "dolci-keto",
+  sottocategoria: "Torte",
+  stampo: { forma: "tonda", diametro: 22 },
+  descrizione: "Adattamento della torta chetogenica cocco e cacao del dott. Lattuada: la farina di mandorle prende il posto del cocco e lo yogurt greco quello della panna, con un uovo in più e mezza bustina di lievito. Ne viene una torta umida e compatta al cacao e mandorla, simile a una caprese leggera, che si conserva in frigorifero per quattro o cinque giorni. Divisa in 10 fette, ciascuna ha circa 210 kcal, 3 g di carboidrati netti, 17 g di grassi (di cui circa 2,5 g saturi) e 10 g di proteine (stima indicativa); la versione originale al cocco e panna arriva a circa 260 kcal e 19 g di grassi saturi a fetta.",
+  tempi: { preparazione: "20 min + 40-45 min di cottura", riposo: "30 min per portare uova e yogurt a temperatura ambiente + almeno 1 ora di raffreddamento" },
+  ingredienti: [
+    { id: "mandorle", nome: "Farina di mandorle", q: 250, unita: "g", nota: "Meglio fine e di mandorle pelate: quella di mandorle con la buccia, più scura e grossolana, dà una torta più asciutta e rustica. Controlla l’etichetta, perché i carboidrati variano da circa 4 a 8 g per 100 g secondo la marca: con 250 g la differenza arriva a 10 g sull’intera torta." },
+    { id: "uovo", nome: "di taglia media, a temperatura ambiente", q: 4, unita: "uovo", intero: true, nota: "Una in più rispetto alla ricetta al cocco: la farina di mandorle non contiene glutine e, a differenza del cocco, non assorbe molto liquido, sicché sono le proteine dell’uovo a reggere la struttura della torta mentre cresce." },
+    { id: "yogurt", nome: "Yogurt greco intero (5% di grassi), bianco e senza zuccheri", q: 200, unita: "g", nota: "Sostituisce la panna con circa un terzo delle calorie. Il magro va bene, ma rende la torta un poco più asciutta. Usalo a temperatura ambiente." },
+    { id: "eritritolo", nome: "Eritritolo a velo", q: 80, unita: "g", nota: "Dolcifica circa il 70% dello zucchero e non apporta carboidrati utili né calorie. In questa torta non ricristallizza, perché l’acqua di uova e yogurt basta a tenerlo sciolto. Se lo hai solo in cristalli, frullalo per un minuto. Se usi un preparato di eritritolo e stevia, segui l’equivalenza indicata in etichetta: di solito ne basta meno. Con 60 g la torta risulta appena dolce e lascia emergere l’amaro del cacao." },
+    { id: "cacao", nome: "Cacao amaro in polvere", q: 20, unita: "g" },
+    { id: "lievito", nome: "Lievito per dolci (circa mezza bustina)", q: 8, unita: "g", nota: "La ricetta al cocco non lo prevede, ma con le mandorle senza lievito la torta resterebbe bassa e pesante. Contiene un po’ di amido, circa 3 g di carboidrati in tutto, già compresi nella stima." },
+    { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
+    { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+  ],
+  approfondimento: "La ricetta di partenza regge perché la «farina di cocco» che usa è, con ogni probabilità, il cocco rapè, cioè il cocco grattugiato essiccato: con la vera farina di cocco sgrassata, che assorbe quattro o cinque volte il proprio peso di liquidi, 250 g con tre uova darebbero un blocco asciutto. Il cocco rapè, però, è grasso per oltre il 60%, e quel grasso è quasi tutto saturo; sommato alla panna, porta ogni fetta a circa 19 g di grassi saturi e la torta a circa 390 kcal per 100 g, più di molti dolci tradizionali. La farina di mandorle ha quasi le stesse calorie e gli stessi carboidrati del cocco, ma un grasso in prevalenza monoinsaturo, perciò i saturi crollano senza che cambi il bilancio della chetosi. Il risparmio di calorie viene invece dallo yogurt greco, che dà umidità e morbidezza come la panna con circa un terzo dell’energia; la sua acidità, inoltre, reagisce con il lievito e aiuta la torta a crescere. Poiché la farina di mandorle non contiene glutine, la struttura è affidata alle uova, montate all’inizio per incorporare aria e aumentate a quattro, e al lievito. Il risultato è una torta più leggera di circa un quarto e con un sesto dei grassi saturi rispetto all’originale, ma non è più la stessa torta: il sapore di cocco lascia il posto a quello di mandorla e cacao, e la consistenza ricorda una caprese più che un dolce al cocco. La cottura a 160 °C, una ventina di gradi sotto quella abituale, serve perché le mandorle scuriscono in fretta: a temperatura più alta la superficie brucerebbe prima che il centro sia cotto.",
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Ingredienti a temperatura ambiente", testo: "Almeno mezz’ora prima tira fuori dal frigorifero {uovo} e {yogurt} di yogurt greco. Le uova a temperatura ambiente si montano più in fretta e trattengono più aria; lo yogurt freddo, invece, raffredderebbe il composto e lo renderebbe più denso, e la torta crescerebbe meno." },
+        { titolo: "Forno e stampo", testo: "Accendi il forno in modalità statica a 160 °C, con la griglia a metà altezza. Fodera il fondo dello stampo con un disco di carta forno e le pareti con una striscia alta qualche centimetro più del bordo: senza glutine la torta da calda è fragile, e la carta permette di sformarla senza romperla." },
+        { titolo: "Pesare tutto", testo: "Pesa tutti gli ingredienti e disponili a portata di mano. Se hai l’eritritolo in cristalli, frullalo per un minuto nel macinacaffè fino a ridurlo in polvere impalpabile: in cristalli si scioglie male nell’impasto denso e lascerebbe puntini croccanti." }
+      ]
+    },
+    {
+      titolo: "Impasto",
+      passi: [
+        { titolo: "Montare le uova", testo: "Rompi {uovo} in una ciotola capiente, aggiungi {eritritolo} di eritritolo a velo, {sale} di sale e {vaniglia} di estratto di vaniglia e monta con le fruste elettriche a velocità media per 3-4 minuti, finché il composto non è chiaro, spumoso e più che raddoppiato di volume. È l’aria incorporata in questo passaggio, insieme al lievito, a dare leggerezza a una torta che non ha glutine." },
+        { titolo: "Aggiungere lo yogurt", testo: "Unisci {yogurt} di yogurt greco e lavora con le fruste a velocità minima per pochi secondi, solo finché non è incorporato: insistere farebbe perdere l’aria appena montata." },
+        { titolo: "Preparare le polveri", testo: "In un’altra ciotola versa {mandorle} di farina di mandorle e sbriciola con le dita gli eventuali grumi. Setacciaci sopra {cacao} di cacao e {lievito} di lievito, poi mescola con un cucchiaio finché il colore non è uniforme. La farina di mandorle, grassa e umida, non passa bene dal setaccio: per questo si setacciano soltanto cacao e lievito." },
+        { titolo: "Unire le polveri", testo: "Versa le polveri sulla spuma di uova in tre riprese, incorporandole ogni volta con una spatola, con movimenti ampi dal basso verso l’alto e ruotando la ciotola, finché non spariscono le tracce asciutte. L’impasto risulterà denso ma morbido, più simile a una crema spessa che a una pasta: non deve colare, ma nemmeno restare compatto come quello della versione al cocco. Non mescolare più del necessario." }
+      ]
+    },
+    {
+      titolo: "Cottura",
+      passi: [
+        { titolo: "Livellare e infornare", testo: "Versa l’impasto nello stampo, livellalo con il dorso della spatola e batti lo stampo un paio di volte sul piano per far uscire le bolle più grosse. Inforna subito, perché il lievito comincia ad agire appena incontra lo yogurt." },
+        { titolo: "Controllo a metà cottura", testo: "Dopo circa 25 minuti guarda la superficie attraverso il vetro senza aprire il forno. Se è già molto scura, apri rapidamente e copri la torta con un foglio di alluminio appoggiato sopra, senza chiuderlo ai bordi: il centro ha ancora bisogno di tempo, mentre le mandorle in superficie bruciano in fretta." },
+        { titolo: "Prova dello stecchino", testo: "Dopo 40 minuti infila uno stecchino di legno al centro. La torta è cotta se lo stecchino esce asciutto o con qualche briciola umida attaccata; se porta via impasto crudo e lucido, prolunga la cottura di 5 minuti alla volta. Una torta di mandorle cotta troppo diventa asciutta, quindi poche briciole umide sono il segnale giusto per sfornarla. Al tatto, la superficie deve essere elastica e tornare su se premuta leggermente." }
+      ]
+    },
+    {
+      titolo: "Raffreddamento, taglio e conservazione",
+      passi: [
+        { titolo: "Riposo nello stampo", testo: "Lascia la torta nello stampo per 15 minuti: da calda, senza glutine, si spezzerebbe. Poi sollevala aiutandoti con la carta forno e trasferiscila su una griglia." },
+        { titolo: "Raffreddamento completo", testo: "Lasciala raffreddare del tutto, per almeno un’ora, prima di tagliarla: da tiepida l’interno è ancora molle e le fette si sbriciolano. Il giorno dopo è ancora più buona, perché l’umidità si distribuisce in modo uniforme e il sapore di cacao e mandorla si fa più pieno." },
+        { titolo: "Taglio", testo: "Taglia la torta in 10 fette con un coltello a lama lunga e liscia, pulendolo tra un taglio e l’altro. Le stime nutrizionali della descrizione si riferiscono a 10 fette nello stampo da 22 cm." },
+        { titolo: "Conservazione", testo: "Contenendo uova e yogurt, va conservata in frigorifero, in un contenitore chiuso o avvolta nella pellicola: si mantiene per quattro o cinque giorni. Tirala fuori un quarto d’ora prima di mangiarla, perché fredda è più compatta e meno profumata. Si può anche congelare a fette separate da carta forno, per due mesi, e scongelarne una alla volta in frigorifero." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Torta bassa e pesante", testo: "Le uova erano fredde o sono state montate poco, oppure le polveri sono state incorporate mescolando troppo a lungo. Controlla anche che il lievito non sia scaduto." },
+        { titolo: "Centro umido e colloso", testo: "La cottura è stata breve, o il forno scalda meno di quanto indichi. La volta dopo prolunga di 5-10 minuti, coprendo con l’alluminio fin dall’inizio del controllo." },
+        { titolo: "Torta asciutta e sabbiosa", testo: "È stata cotta troppo, oppure la farina di mandorle era grossolana o con la buccia. Sforna alle prime briciole umide sullo stecchino e prova con una farina più fine o con lo yogurt intero, se hai usato il magro." },
+        { titolo: "Poco dolce o retrogusto fresco", testo: "Il primo caso si corregge aumentando l’eritritolo fino a 100 g. La sensazione di fresco in bocca è tipica dell’eritritolo: una punta di stevia, sostituendo 20 g di eritritolo, la attenua." }
+      ]
+    }
+  ]
+});
+
+/* Ricetta aggiunta dalla chat: nuvola chetogenica al cioccolato */
+window.RICETTARIO.ricette.push({
+  id: "nuvola-keto-cioccolato",
+  titolo: "Nuvola chetogenica al cioccolato",
+  categoria: "dolci-keto",
+  sottocategoria: "Nuvole e soufflé",
+  porzioni: { n: 2, nome: "porzioni" },
+  descrizione: "Adattamento della nuvola cheto del dott. Lattuada: albumi montati a neve con un poco di farina di mandorle e pezzetti di cioccolato al 90%, cotti in forno ventilato per meno di 20 minuti. Fuori è dorata, dentro soffice come un soufflé. Rispetto all’originale, il cioccolato al 90% sostituisce le gocce da pasticceria, che da sole porterebbero circa 15 g di carboidrati, e l’eritritolo a velo affianca la stevia per rendere la schiuma più stabile. È un dolce da mangiare in giornata, meglio tiepido: non si conserva per più giorni. Ogni porzione ha circa 185 kcal, 3 g di carboidrati netti, 12 g di grassi (di cui circa 4 g saturi) e 14 g di proteine (stima indicativa).",
+  tempi: { preparazione: "20 min + 15-18 min di cottura", riposo: "30 min per portare l’albume a temperatura ambiente + 5 min dopo la cottura" },
+  ingredienti: [
+    { id: "albume", nome: "Albume pastorizzato in brick, a temperatura ambiente", q: 200, unita: "g", nota: "Il brick permette di pesare esattamente la dose senza avanzi. In alternativa servono gli albumi di 6 uova medie, circa 33 g ciascuno, e restano 6 tuorli da usare altrove; separali con cura, perché anche una traccia di tuorlo, essendo grassa, impedisce agli albumi di montare." },
+    { id: "eritritolo", nome: "Eritritolo a velo", q: 30, unita: "g", nota: "Non è nella ricetta originale, che usa solo gocce di stevia. Si scioglie nel velo d’acqua che avvolge le bolle d’aria e lo rende più denso, facendo in parte il lavoro dello zucchero in una meringa: la schiuma regge meglio l’aggiunta della farina e la nuvola si abbassa meno dopo la cottura. Se lo hai in cristalli, frullalo per un minuto." },
+    { id: "stevia", nome: "di stevia liquida (facoltative)", q: 5, unita: "goccia", unitaPlurale: "gocce", intero: true, nota: "Servono solo a regolare la dolcezza: con l’eritritolo ne bastano poche, invece delle 20 della ricetta originale, ed è meglio così, perché la stevia abbondante lascia un retrogusto amarognolo." },
+    { id: "mandorle", nome: "Farina di mandorle fine", q: 20, unita: "g" },
+    { id: "cioccolato", nome: "Cioccolato fondente al 90%, tritato a pezzetti", q: 25, unita: "g", nota: "Sostituisce le gocce di cioccolato fondente della ricetta originale: quelle da pasticceria hanno di solito il 45-55% di cacao e sono zuccherate per circa metà del peso, sicché 25 g porterebbero da soli circa 15 g di carboidrati, metà della quota di una giornata chetogenica. Con il 90% scendono a circa 3,5 g." },
+    { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
+    { id: "limone", nome: "di succo di limone", q: 5, unita: "goccia", unitaPlurale: "gocce", intero: true, nota: "L’acidità rende più resistenti le proteine dell’albume, che montano in una schiuma più stabile e meno incline a smontarsi." },
+    { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+  ],
+  approfondimento: "Una nuvola è una schiuma di albumi solidificata dal calore: le proteine, sbattute, si dispongono attorno alle bolle d’aria e in forno coagulano, fissandole. In una meringa classica lo zucchero rende stabile questa schiuma, perché sciogliendosi nel sottile velo d’acqua fra una bolla e l’altra lo addensa e ne rallenta lo scolo; la ricetta originale, dolcificata solo con poche gocce di stevia, ne è priva, ed è per questo che una nuvola senza zucchero si abbassa e diventa gommosa nel giro di qualche ora. Le modifiche servono a compensare almeno in parte questa mancanza: il pizzico di sale e le gocce di limone irrobustiscono le proteine, l’eritritolo a velo, aggiunto a poco a poco come lo zucchero di una meringa, addensa il velo d’acqua, e l’albume a temperatura ambiente monta più in fretta e più in volume. Il limite, tuttavia, resta: senza zucchero la nuvola è stabile per poche ore, non per giorni, e va considerata un dolce da preparare al momento. Il cambiamento più importante non riguarda però la consistenza ma la chetosi: le gocce di cioccolato da pasticceria, zuccherate, sono l’unico ingrediente della ricetta originale incompatibile con un limite di 30 g di carboidrati, e il cioccolato al 90% le sostituisce con lo stesso peso e circa un quarto dei carboidrati. Il forno ventilato a temperatura alta e la cottura breve servono a fissare in fretta la superficie, che si dora e trattiene il vapore, lasciando l’interno umido e soffice come quello di un soufflé.",
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Albume a temperatura ambiente", testo: "Almeno mezz’ora prima tira fuori dal frigorifero {albume} di albume. Freddo monta più lentamente e in un volume minore." },
+        { titolo: "Forno e teglia", testo: "Accendi subito il forno ventilato a 180 °C, perché la schiuma pronta non può aspettare che si scaldi: ogni minuto di attesa le fa perdere aria. Fodera una teglia con carta forno." },
+        { titolo: "Ciotola pulita", testo: "Usa una ciotola di vetro o di acciaio ben pulita e asciutta, e passa sul fondo e sulle fruste un pezzetto di carta da cucina inumidito con qualche goccia di limone: anche un velo di grasso impedisce agli albumi di montare. Evita le ciotole di plastica, che trattengono facilmente tracce di unto." },
+        { titolo: "Cioccolato", testo: "Trita {cioccolato} di cioccolato al 90% al coltello in pezzetti grandi come gocce di cioccolato, scartando la polvere più fine, che colorerebbe e appesantirebbe la schiuma. Mettili in una ciotolina, aggiungi un cucchiaino della farina di mandorle e mescola: la farina li avvolge e li aiuta a restare sospesi invece di scendere sul fondo. Tieni la ciotolina in frigorifero finché non servono, così non si sciolgono a contatto con le mani." }
+      ]
+    },
+    {
+      titolo: "La schiuma",
+      passi: [
+        { titolo: "Avviare la montatura", testo: "Versa l’albume nella ciotola con {sale} di sale e {limone} di succo di limone e monta con le fruste elettriche a velocità media per uno o due minuti, finché non diventa una schiuma bianca, fitta e opaca, senza più liquido sul fondo." },
+        { titolo: "Aggiungere l’eritritolo", testo: "Porta le fruste alla velocità massima e aggiungi {eritritolo} di eritritolo a velo un cucchiaio alla volta, aspettando qualche secondo tra un’aggiunta e l’altra, nell’arco di circa un minuto. Versato tutto insieme sgonfierebbe la schiuma. Unisci poi {vaniglia} di estratto di vaniglia e, se vuoi, {stevia} di stevia." },
+        { titolo: "Neve ferma", testo: "Continua a montare per altri due o tre minuti, finché gli albumi non sono lucidi e sodi: sollevando le fruste devono formare punte dritte che non si piegano, e la ciotola capovolta non deve lasciar scivolare la schiuma. Fermati appena ci arrivi, perché montati oltre diventano granulosi e, paradossalmente, si smontano più in fretta." }
+      ]
+    },
+    {
+      titolo: "Impasto e formatura",
+      passi: [
+        { titolo: "Incorporare la farina", testo: "Setaccia il resto della farina di mandorle sopra la schiuma in due riprese e incorporala ogni volta con una spatola, con pochi movimenti ampi dal basso verso l’alto, ruotando la ciotola di un quarto di giro a ogni passata. Fermati appena non vedi più tracce di farina: ogni passata in più fa uscire aria." },
+        { titolo: "Aggiungere il cioccolato", testo: "Unisci i pezzetti di cioccolato freddi con tre o quattro passate di spatola, sempre dal basso verso l’alto." },
+        { titolo: "Formare la nuvola", testo: "Con la spatola trasferisci la schiuma sulla teglia e forma una sola nuvola larga circa 20 cm e alta 3-4 cm, oppure 6 nuvolette con un cucchiaio grande, ben distanziate. Muovi la superficie con il dorso del cucchiaio in onde e punte: le creste si doreranno più delle valli, ed è l’aspetto tipico di questo dolce. Inforna subito." }
+      ]
+    },
+    {
+      titolo: "Cottura e servizio",
+      passi: [
+        { titolo: "Cottura", testo: "Cuoci a 180 °C ventilato per 15-18 minuti la nuvola grande, oppure 10-12 minuti le nuvolette, senza aprire il forno nei primi 10 minuti: un colpo d’aria fredda la farebbe sgonfiare. È pronta quando la superficie è dorata e, toccata leggermente, risulta asciutta e un po’ elastica. Se le punte scuriscono troppo prima del tempo, abbassa a 170 °C." },
+        { titolo: "Riposo", testo: "Spegni il forno, lascia la teglia sul piano per 5 minuti, poi stacca la nuvola dalla carta con una spatola larga e trasferiscila sul piatto. Si abbassa un poco raffreddandosi: è normale." },
+        { titolo: "Servizio", testo: "Dividila in {porzioni} porzioni e servila tiepida o appena fredda, quando l’interno è più soffice e il cioccolato ancora morbido. È ottima anche con un cucchiaio di yogurt greco intero a parte, che aggiunge circa 15 kcal e un grammo scarso di carboidrati." },
+        { titolo: "Conservazione", testo: "Dà il meglio entro un paio d’ore dalla cottura. Se ne avanza, tienila a temperatura ambiente sotto una campana o in un contenitore chiuso e mangiala in giornata: in frigorifero assorbe umidità e diventa gommosa. Per ravvivarla, passala 3 minuti in friggitrice o in forno a 150 °C." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Gli albumi non montano", testo: "Nella ciotola c’era una traccia di grasso o di tuorlo, oppure l’albume era freddo. Ricomincia con una ciotola pulita come indicato e albume a temperatura ambiente." },
+        { titolo: "La schiuma si smonta aggiungendo la farina", testo: "Gli albumi non erano abbastanza fermi, oppure la farina è stata mescolata troppo a lungo. La volta dopo verifica le punte dritte prima di proseguire e incorpora la farina con il minimo di passate." },
+        { titolo: "Il cioccolato è sceso sul fondo", testo: "I pezzetti erano troppo grandi o non infarinati. Tritali più fini, senza arrivare alla polvere, e passali nella farina di mandorle." },
+        { titolo: "Nuvola bassa e gommosa", testo: "Di solito la cottura è stata troppo breve, o il forno è stato aperto presto, oppure è stata conservata in frigorifero. Cuocila finché la superficie non è asciutta e mangiala in giornata." },
+        { titolo: "Retrogusto fresco o amarognolo", testo: "Il fresco è tipico dell’eritritolo, l’amarognolo della stevia: sposta l’equilibrio fra i due, per esempio 20 g di eritritolo e qualche goccia di stevia in più, oppure il contrario." }
       ]
     }
   ]
