@@ -1,8 +1,8 @@
 /* Funzionamento offline: i file dell'app restano salvati sul telefono.
    Con la rete si scarica sempre la versione più recente; senza rete si usa quella salvata.
-   Quando si aggiungono ricette basta pubblicare: il nome della cache va cambiato solo
-   se si aggiungono o tolgono file dall'elenco qui sotto. */
-const CACHE = 'ricettacolo-v1';
+   Quando si aggiungono ricette basta pubblicare: ogni file viene sempre ricontrollato sul server.
+   Il nome della cache va cambiato solo se si aggiungono o tolgono file dall'elenco qui sotto. */
+const CACHE = 'ricettacolo-v2';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'dati/ricette.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
@@ -32,7 +32,9 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     const fromCache = () => caches.match(req, { ignoreSearch: true })
       .then(m => m || (req.mode === 'navigate' ? caches.match('./') : undefined));
-    const net = fetch(req).then(res => save(req, res));
+    // cache: 'no-cache' chiede sempre al server se il file è cambiato,
+    // così le ricette nuove compaiono subito invece che dopo i 10 minuti di cache di GitHub Pages
+    const net = fetch(new Request(req.url, { cache: 'no-cache' })).then(res => save(req, res));
     const timeout = new Promise((_, no) => setTimeout(no, 4000));
     e.respondWith(Promise.race([net, timeout])
       .catch(() => fromCache().then(m => m || net)));
