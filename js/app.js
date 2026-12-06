@@ -101,7 +101,7 @@
     ["energia", "Energia", "kcal", 0],
     ["grassi", "Grassi", "g", 1],
     ["saturi", "di cui saturi", "g", 1, true],
-    ["carboidrati", "Carboidrati netti", "g", 1],
+    ["carboidrati", "Carboidrati", "g", 1],
     ["zuccheri", "di cui zuccheri", "g", 1, true],
     ["polioli", "Polioli (non conteggiati)", "g", 1],
     ["fibre", "Fibre", "g", 1],

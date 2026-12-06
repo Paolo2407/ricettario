@@ -36,6 +36,12 @@ window.RICETTARIO = {
   ricette: [
     {
       id: "torta-fredda-pan-di-stelle-nocciola",
+      nutrizione: {
+        porzione: "Per fetta (1/16)",
+        peso: 144,
+        valori: { energia: 630, grassi: 40.1, saturi: 18.6, carboidrati: 57.5, zuccheri: 40.4, fibre: 2.2, proteine: 8.2, sale: 0.4 },
+        nota: "Stima indicativa per la torta da 28 cm divisa in 16 fette, calcolata sui valori medi degli ingredienti e considerando che i biscotti assorbano circa 200 ml dei 300 di latte della bagna. I valori per 100 g restano validi anche se cambi stampo."
+      },
       titolo: "Torta fredda Pan di Stelle a strati di mascarpone e Nutella",
       categoria: "dolci",
       sottocategoria: "Torte fredde",
@@ -200,6 +206,12 @@ window.RICETTARIO = {
 /* Ricetta aggiunta dalla chat: va nell'elenco prima che parta l'app */
 window.RICETTARIO.ricette.push({
   id: "panini-semola-lievito-secco",
+  nutrizione: {
+    porzione: "Per panino",
+    peso: 82,
+    valori: { energia: 202, grassi: 0.8, saturi: 0.2, carboidrati: 40.6, zuccheri: 1.8, fibre: 1.9, proteine: 7.0, sale: 1.3 },
+    nota: "Stima indicativa per panino cotto, calcolata sui valori medi delle farine e su un calo di peso in cottura di circa il 15%."
+  },
   titolo: "Panini di Russello e 00 con lievito secco",
   categoria: "lievitati",
   sottocategoria: "Panini",
@@ -256,6 +268,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: variante dei panini con semola rimacinata e Caputo Saccorosso */
 window.RICETTARIO.ricette.push({
   id: "panini-semola-saccorosso-lievito-secco",
+  nutrizione: {
+    porzione: "Per panino",
+    peso: 83,
+    valori: { energia: 202, grassi: 0.8, saturi: 0.2, carboidrati: 40.6, zuccheri: 1.8, fibre: 1.9, proteine: 7.0, sale: 1.3 },
+    nota: "Stima indicativa per panino cotto, calcolata sui valori medi delle farine e su un calo di peso in cottura di circa il 15%."
+  },
   titolo: "Panini di semola rimacinata e Caputo Saccorosso con lievito secco",
   categoria: "lievitati",
   sottocategoria: "Panini",
@@ -312,6 +330,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: cantucci proteici */
 window.RICETTARIO.ricette.push({
   id: "cantucci-proteici-yogurt-greco",
+  nutrizione: {
+    porzione: "Per cantuccio",
+    peso: 15,
+    valori: { energia: 67, grassi: 3.0, saturi: 1.2, carboidrati: 6.3, zuccheri: 1.6, fibre: 0.5, proteine: 3.4, sale: 0.1 },
+    nota: "Stima indicativa per cantuccio, calcolata sui valori medi degli ingredienti; con la farina integrale le fibre salgono a circa 0,8 g."
+  },
   titolo: "Cantucci proteici di Maiorca al burro, agrumi e mandorle",
   categoria: "dolci",
   sottocategoria: "Biscotti",
@@ -373,6 +397,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: variante dei cantucci proteici con semola rimacinata */
 window.RICETTARIO.ricette.push({
   id: "cantucci-proteici-semola",
+  nutrizione: {
+    porzione: "Per cantuccio",
+    peso: 16,
+    valori: { energia: 66, grassi: 2.7, saturi: 0.5, carboidrati: 6.1, zuccheri: 1.5, fibre: 0.4, proteine: 4.0, sale: 0.1 },
+    nota: "Stima indicativa per cantuccio, calcolata sui valori medi degli ingredienti."
+  },
   titolo: "Cantucci proteici di semola rimacinata allo yogurt greco e mandorle",
   categoria: "dolci",
   sottocategoria: "Biscotti",
@@ -431,6 +461,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: carbonara con uova intere */
 window.RICETTARIO.ricette.push({
   id: "carbonara-uova-intere",
+  nutrizione: {
+    porzione: "Per porzione",
+    peso: 358,
+    valori: { energia: 790, grassi: 41.5, saturi: 17.1, carboidrati: 71.4, zuccheri: 3.9, fibre: 3.0, proteine: 31.3, sale: 3.8 },
+    nota: "Stima indicativa per una delle 4 porzioni, calcolata sui valori medi degli ingredienti e contando tutto il grasso del guanciale, che resta nel condimento. Il sale comprende quello assorbito dalla pasta in cottura, che dipende da quanto ne metti nell’acqua."
+  },
   titolo: "Carbonara con uova intere",
   categoria: "primi",
   sottocategoria: "Pasta",
@@ -479,6 +515,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: hamburger di vitello con provola fresca */
 window.RICETTARIO.ricette.push({
   id: "hamburger-vitello-provola",
+  nutrizione: {
+    porzione: "Per hamburger completo",
+    peso: 330,
+    valori: { energia: 952, grassi: 68.4, saturi: 28.2, carboidrati: 34.5, zuccheri: 8.0, fibre: 1.9, proteine: 47.5, sale: 3.1 },
+    nota: "Stima indicativa per un hamburger completo di panino, provola, pancetta, verdure e salsa, calcolata sui valori medi degli ingredienti. Una parte del grasso della carne cola in cottura: i valori reali sono di poco inferiori."
+  },
   titolo: "Hamburger di vitello con provola fresca, pancetta croccante e salsa allo yogurt",
   categoria: "secondi",
   sottocategoria: "Hamburger",
@@ -564,6 +606,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: brownies light croccanti in friggitrice ad aria */
 window.RICETTARIO.ricette.push({
   id: "brownies-light-croccanti-friggitrice",
+  nutrizione: {
+    porzione: "Per pezzo",
+    peso: 37,
+    valori: { energia: 131, grassi: 6.3, saturi: 3.2, carboidrati: 14.5, zuccheri: 10.5, fibre: 1.4, proteine: 3.4, sale: 0.1 },
+    nota: "Stima indicativa per pezzo, con la granella; senza granella si scende di circa 10 kcal."
+  },
   titolo: "Brownies light croccanti in friggitrice ad aria",
   categoria: "dolci-light",
   sottocategoria: "Brownies",
@@ -644,6 +692,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: pizza con farina Scirocco a bordo sottile */
 window.RICETTARIO.ricette.push({
   id: "pizza-scirocco-bordo-sottile",
+  nutrizione: {
+    porzione: "Per pizza (solo impasto)",
+    peso: 214,
+    valori: { energia: 552, grassi: 5.6, saturi: 0.9, carboidrati: 105.1, zuccheri: 1.5, fibre: 4.1, proteine: 18.9, sale: 3.8 },
+    nota: "Stima indicativa del solo impasto cotto, senza condimenti: pomodoro, mozzarella e altri ingredienti vanno aggiunti a parte."
+  },
   titolo: "Pizza a bordo sottile con farina Scirocco e lievito secco",
   categoria: "lievitati",
   sottocategoria: "Pizza",
@@ -728,6 +782,12 @@ window.RICETTARIO.ricette.push({
 
 window.RICETTARIO.ricette.push({
   id: "brownies-light-banana-mela-yogurt",
+  nutrizione: {
+    porzione: "Per pezzo",
+    peso: 38,
+    valori: { energia: 109, grassi: 4.6, saturi: 2.2, carboidrati: 13.3, zuccheri: 9.6, fibre: 1.3, proteine: 3.1, sale: 0.1 },
+    nota: "Stima indicativa per pezzo con la banana e la granella; senza granella si scende di circa 10 kcal, con la mela i valori sono quasi identici."
+  },
   titolo: "Brownies light croccanti con banana (o mela) e yogurt greco",
   categoria: "dolci-light",
   sottocategoria: "Brownies",
@@ -843,7 +903,7 @@ window.RICETTARIO.ricette.push({
     porzione: "Per fetta (circa 70 g)",
     peso: 69,
     valori: { energia: 200, grassi: 14.9, saturi: 3.7, carboidrati: 3.0, zuccheri: 2.0, polioli: 7.0, fibre: 3.3, proteine: 11.7, sale: 0.3 },
-    nota: "Stima indicativa per la dose dello stampo da 22 cm divisa in 10 fette, calcolata sui valori medi degli ingredienti e su un calo di peso in cottura di circa il 10%. I valori per 100 g restano validi anche se cambi stampo. I carboidrati netti escludono fibre e polioli: l’eritritolo non viene metabolizzato. Le cifre dipendono soprattutto dalla farina di mandorle e dal cioccolato: con le etichette dei tuoi prodotti possono variare di qualche punto."
+    nota: "Stima indicativa per la dose dello stampo da 22 cm divisa in 10 fette, calcolata sui valori medi degli ingredienti e su un calo di peso in cottura di circa il 10%. I valori per 100 g restano validi anche se cambi stampo. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato. Le cifre dipendono soprattutto dalla farina di mandorle e dal cioccolato: con le etichette dei tuoi prodotti possono variare di qualche punto."
   },
   descrizione: "Adattamento della torta chetogenica cocco e cacao del dott. Lattuada: la farina di mandorle, integrata con un poco di proteine whey, prende il posto del cocco, lo yogurt greco quello della panna, e si aggiungono un poco di cioccolato fondente al 95% fuso e il lievito, che nell’originale mancano. Ne viene una torta umida e compatta al cacao e mandorla, alta circa 2,5 cm, simile a una caprese leggera, cotta in friggitrice ad aria nello stampo tondo di metallo da 22 cm (in alternativa, in forno statico) e conservabile in frigorifero per quattro o cinque giorni. Divisa in 10 fette, ciascuna ha circa 200 kcal, 3 g di carboidrati netti e 12 g di proteine (i valori completi sono nella scheda nutrizionale); la versione originale al cocco e panna arriva a circa 260 kcal e 19 g di grassi saturi a fetta.",
   tempi: { preparazione: "25 min + 30-35 min di cottura", riposo: "30 min per portare uova e yogurt a temperatura ambiente + 30 min nello stampo + almeno 1 ora di raffreddamento" },
@@ -920,6 +980,12 @@ window.RICETTARIO.ricette.push({
 /* Ricetta aggiunta dalla chat: nuvola chetogenica al cioccolato */
 window.RICETTARIO.ricette.push({
   id: "nuvola-keto-cioccolato",
+  nutrizione: {
+    porzione: "Per porzione",
+    peso: 119,
+    valori: { energia: 185, grassi: 12.4, saturi: 4.2, carboidrati: 3.4, zuccheri: 2.3, fibre: 2.7, proteine: 14.4, sale: 0.7, polioli: 15.0 },
+    nota: "Stima indicativa per una delle 2 porzioni, calcolata sui valori medi degli ingredienti e su un calo di peso in cottura di circa il 15%. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato."
+  },
   titolo: "Nuvola chetogenica al cioccolato",
   categoria: "dolci-keto",
   sottocategoria: "Nuvole e soufflé",
