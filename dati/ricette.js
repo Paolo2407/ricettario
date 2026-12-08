@@ -1057,7 +1057,7 @@ window.RICETTARIO.ricette.push({
   titolo: "Patate al forno croccanti fuori e morbide dentro",
   categoria: "contorni",
   sottocategoria: "Patate",
-  porzioni: { n: 4, nome: "porzioni" },
+  porzioni: { n: 10, nome: "etti di patate" },
   descrizione: "Cubetti di patata sbollentati in acqua salata con un pizzico di bicarbonato, scossi nell’olio finché gli spigoli si sfrangiano e poi arrostiti su una teglia già rovente, senza carta forno, con aglio in camicia, parmigiano e un sale aromatizzato al rosmarino e alla salvia aggiunti solo alla fine. Ne risulta una crosta spessa, ruvida e dorata su più lati, attorno a un interno compatto e cremoso. Rielaborazione della ricetta pubblicata su Instagram da mik.lore, con la cottura alternativa in friggitrice ad aria.",
   tempi: { preparazione: "20 min + 45 min di cottura in forno (oppure 2 giri da 20 min in friggitrice ad aria)" },
   ingredienti: [
@@ -1077,17 +1077,16 @@ window.RICETTARIO.ricette.push({
     { id: "olio_condimento", unita: "g", prefisso: "circa", calcola: (m) => (m.olio.q * 2) / 3 }
   ],
   nutrizione: {
-    porzione: "Per porzione (1/4)",
-    peso: 190,
-    valori: { energia: 370, grassi: 18.0, saturi: 3.9, carboidrati: 41.0, zuccheri: 2.0, fibre: 4.0, proteine: 8.4, sale: 1.6 },
-    nota: "Stima indicativa per porzione di patate cotte, calcolata sulle patate pesate da sbucciate, su tutto l’olio della ricetta (in realtà una parte resta nella teglia), sul sale assorbito dall’acqua di cottura e su un calo di peso in cottura di circa un terzo."
+    porzione: "Per 100 g di patate cotte",
+    valori: { energia: 195, grassi: 9.5, saturi: 2.1, carboidrati: 21.6, zuccheri: 1.1, fibre: 2.1, proteine: 4.4, sale: 0.8 },
+    nota: "Stima indicativa per 100 g di patate cotte, calcolata sulle patate pesate da sbucciate, su tutto l’olio della ricetta (in realtà una parte resta nella teglia), sul sale assorbito dall’acqua di cottura e su un calo di peso in cottura di circa un terzo."
   },
   approfondimento: "La crosta di una patata arrosto è amido: se in superficie ce n’è poco, l’esterno si limita a colorirsi e resta liscio e coriaceo; se ce n’è molto, gelatinizzato e poi disidratato, forma uno strato spesso e friabile. Ogni passaggio serve ad aumentarlo. La partenza in acqua fredda porta il calore al centro gradualmente, sicché il cubetto cuoce in modo uniforme invece di sfaldarsi fuori mentre dentro è ancora crudo. Il bicarbonato rende l’acqua leggermente alcalina, e in un ambiente alcalino la pectina che tiene insieme le cellule della patata si scioglie più in fretta: la superficie si ammorbidisce mentre l’interno resta sodo. Scuotendo poi i cubetti nell’olio, quello strato esterno si sfrangia in una pastella di amido e grasso che, in forno, frigge letteralmente sulla patata. La teglia già rovente e la mancanza di carta forno fanno il resto, perché il metallo caldo cede calore per contatto e avvia subito la doratura sul fondo; per la stessa ragione le patate vanno lasciate in pace per i primi venti minuti, finché la crosta non si stacca da sola. Le erbe tritate e il parmigiano entrano solo alla fine, perché quaranta minuti a 220 °C li brucerebbero rendendoli amari.",
   procedimento: [
     {
       titolo: "Preparazione",
       passi: [
-        { titolo: "Forno e teglia", testo: "Sposta la griglia sul secondo livello dal basso, dove il fondo della teglia riceve più calore e le patate si dorano anche sotto. Versa {olio_teglia} di olio in una teglia di metallo, non di vetro né di ceramica, che si scaldano lentamente e non formano crosta. Per la dose da 4 porzioni serve una teglia di circa 30 × 40 cm, perché i cubetti devono stare in un solo strato senza toccarsi; se non ce l’hai, usane due. Inforna la teglia vuota con l’olio e accendi il forno statico a 220 °C: si scalderà insieme al forno mentre prepari le patate." },
+        { titolo: "Forno e teglia", testo: "Sposta la griglia sul secondo livello dal basso, dove il fondo della teglia riceve più calore e le patate si dorano anche sotto. Versa {olio_teglia} di olio in una teglia di metallo, non di vetro né di ceramica, che si scaldano lentamente e non formano crosta. Per un chilo di patate serve una teglia di circa 30 × 40 cm, perché i cubetti devono stare in un solo strato senza toccarsi; se non ce l’hai, usane due. Inforna la teglia vuota con l’olio e accendi il forno statico a 220 °C: si scalderà insieme al forno mentre prepari le patate." },
         { titolo: "Taglio", testo: "Sbuccia {patate} di patate ed elimina con cura le parti verdi e gli eventuali germogli, che contengono solanina, una sostanza amara e, in quantità, tossica. Taglia le patate a cubetti di circa 2,5 cm di lato, il più possibile uguali, perché cuociano tutti nello stesso tempo. Non metterle in ammollo e non sciacquarle: l’amido in superficie è proprio quello che ti serve." },
         { titolo: "Sale aromatizzato", testo: "Stacca gli aghi da {rosmarino} di rosmarino e tritali finissimi insieme a {salvia} di salvia, poi mescolali con {sale_fino} di sale fino e {pepe} di pepe. Tieni da parte questo sale aromatizzato: andrà sulle patate solo a fine cottura." }
       ]
@@ -1166,7 +1165,7 @@ window.RICETTARIO.ricette.push({
     porzione: "Per medaglione",
     peso: 24,
     valori: { energia: 72, grassi: 4.5, saturi: 2.2, carboidrati: 5.3, zuccheri: 0.3, fibre: 0.5, proteine: 1.9, sale: 0.2 },
-    nota: "Stima indicativa per medaglione cotto, calcolata sulle patate pesate da sbucciate e su un calo di peso, fra strizzatura e cottura, di circa un quarto. Tre medaglioni formano una porzione da contorno di circa 215 kcal."
+    nota: "Stima indicativa per medaglione cotto, calcolata sulle patate pesate da sbucciate e su un calo di peso, fra strizzatura e cottura, di circa un quarto."
   },
   approfondimento: "Questi medaglioni non contengono né uova né farina, quindi a tenerli insieme sono soltanto l’amido delle patate e il pecorino fuso; e la croccantezza, a sua volta, dipende quasi interamente da quanta acqua si riesce a eliminare prima e durante la cottura. Per questo la patata grattugiata si strizza in un canovaccio, con molta più forza di quanto permetterebbero le mani, e dal liquido raccolto si recupera l’amido che si deposita sul fondo, restituendolo all’impasto come legante naturale. Per la stessa ragione il burro si porta a nocciola: il burro crudo contiene circa il 15% di acqua, che in forno produrrebbe vapore e ammorbidirebbe i dischi. Lo spessore conta più della temperatura: un disco di mezzo centimetro si asciuga e si dora fino al centro, mentre uno di un centimetro resta morbido anche dopo un’ora, ed è la causa più comune di medaglioni che non diventano croccanti. La teglia già rovente, infine, avvia subito la doratura del fondo, e girarli a metà cottura dà a entrambe le facce lo stesso contatto con il metallo caldo.",
   procedimento: [
