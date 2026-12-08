@@ -1050,3 +1050,178 @@ window.RICETTARIO.ricette.push({
     }
   ]
 });
+
+/* Ricetta aggiunta dalla chat: patate al forno croccanti (da un'idea di @mik.lore, rivista) */
+window.RICETTARIO.ricette.push({
+  id: "patate-al-forno-croccanti",
+  titolo: "Patate al forno croccanti fuori e morbide dentro",
+  categoria: "contorni",
+  sottocategoria: "Patate",
+  porzioni: { n: 4, nome: "porzioni" },
+  descrizione: "Cubetti di patata sbollentati in acqua salata con un pizzico di bicarbonato, scossi nell’olio finché gli spigoli si sfrangiano e poi arrostiti su una teglia già rovente, senza carta forno, con aglio in camicia, parmigiano e un sale aromatizzato al rosmarino e alla salvia aggiunti solo alla fine. Ne risulta una crosta spessa, ruvida e dorata su più lati, attorno a un interno compatto e cremoso. Rielaborazione della ricetta pubblicata su Instagram da mik.lore, con la cottura alternativa in friggitrice ad aria.",
+  tempi: { preparazione: "20 min + 45 min di cottura in forno (oppure 2 giri da 20 min in friggitrice ad aria)" },
+  ingredienti: [
+    { id: "patate", nome: "Patate a pasta gialla, peso da sbucciate", q: 1000, unita: "g", nota: "Comprane circa 1,1-1,2 kg, perché buccia e scarti pesano un 10-15%. Le varietà a pasta gialla tengono bene la forma durante la sbollentatura; quelle farinose, a pasta bianca, danno un interno più soffice e una crosta ancora più ruvida, ma si sfaldano prima: in quel caso togli un minuto alla bollitura." },
+    { id: "sale_acqua", nome: "Sale grosso per l’acqua di cottura", q: 25, unita: "g", nota: "Circa 10 g per litro d’acqua: le patate si insaporiscono fino al centro, cosa che il sale aggiunto alla fine non può fare." },
+    { id: "bicarbonato", nome: "di bicarbonato di sodio", q: 0.5, unita: "cucchiaino", nota: "Facoltativo ma decisivo per la crosta. Non superare la dose: in eccesso lascia un retrogusto saponoso e fa disfare i cubetti." },
+    { id: "olio", nome: "Olio extravergine d’oliva", q: 60, unita: "g", nota: "Sono circa 4 cucchiai e mezzo, cioè il «tanto» della ricetta originale tradotto in una dose: un terzo va a scaldarsi nella teglia, il resto serve a condire le patate." },
+    { id: "aglio", nome: "d’aglio, con la buccia", q: 3, unita: "spicchio", unitaPlurale: "spicchi", intero: true },
+    { id: "rosmarino", nome: "di rosmarino fresco", q: 2, unita: "rametto", unitaPlurale: "rametti", intero: true },
+    { id: "salvia", nome: "di salvia fresca", q: 6, unita: "foglia", unitaPlurale: "foglie", intero: true },
+    { id: "sale_fino", nome: "di sale fino per il sale aromatizzato", q: 0.5, unita: "cucchiaino", nota: "Poco, perché le patate sono già salate dall’acqua di cottura e il parmigiano ne aggiunge altro. Se hai un sale aromatizzato pronto, usane la stessa quantità al posto di sale, rosmarino e salvia." },
+    { id: "pepe", nome: "di pepe nero macinato al momento", q: 0.5, unita: "cucchiaino" },
+    { id: "parmigiano", nome: "Parmigiano Reggiano grattugiato", q: 40, unita: "g", nota: "Grattugiato fine, così fonde in pochi minuti e forma una crosticina invece di grumi bruciati." }
+  ],
+  derivati: [
+    { id: "olio_teglia", unita: "g", prefisso: "circa", calcola: (m) => m.olio.q / 3 },
+    { id: "olio_condimento", unita: "g", prefisso: "circa", calcola: (m) => (m.olio.q * 2) / 3 }
+  ],
+  nutrizione: {
+    porzione: "Per porzione (1/4)",
+    peso: 190,
+    valori: { energia: 370, grassi: 18.0, saturi: 3.9, carboidrati: 41.0, zuccheri: 2.0, fibre: 4.0, proteine: 8.4, sale: 1.6 },
+    nota: "Stima indicativa per porzione di patate cotte, calcolata sulle patate pesate da sbucciate, su tutto l’olio della ricetta (in realtà una parte resta nella teglia), sul sale assorbito dall’acqua di cottura e su un calo di peso in cottura di circa un terzo."
+  },
+  approfondimento: "La crosta di una patata arrosto è amido: se in superficie ce n’è poco, l’esterno si limita a colorirsi e resta liscio e coriaceo; se ce n’è molto, gelatinizzato e poi disidratato, forma uno strato spesso e friabile. Ogni passaggio serve ad aumentarlo. La partenza in acqua fredda porta il calore al centro gradualmente, sicché il cubetto cuoce in modo uniforme invece di sfaldarsi fuori mentre dentro è ancora crudo. Il bicarbonato rende l’acqua leggermente alcalina, e in un ambiente alcalino la pectina che tiene insieme le cellule della patata si scioglie più in fretta: la superficie si ammorbidisce mentre l’interno resta sodo. Scuotendo poi i cubetti nell’olio, quello strato esterno si sfrangia in una pastella di amido e grasso che, in forno, frigge letteralmente sulla patata. La teglia già rovente e la mancanza di carta forno fanno il resto, perché il metallo caldo cede calore per contatto e avvia subito la doratura sul fondo; per la stessa ragione le patate vanno lasciate in pace per i primi venti minuti, finché la crosta non si stacca da sola. Le erbe tritate e il parmigiano entrano solo alla fine, perché quaranta minuti a 220 °C li brucerebbero rendendoli amari.",
+  procedimento: [
+    {
+      titolo: "Preparazione",
+      passi: [
+        { titolo: "Forno e teglia", testo: "Sposta la griglia sul secondo livello dal basso, dove il fondo della teglia riceve più calore e le patate si dorano anche sotto. Versa {olio_teglia} di olio in una teglia di metallo, non di vetro né di ceramica, che si scaldano lentamente e non formano crosta. Per la dose da 4 porzioni serve una teglia di circa 30 × 40 cm, perché i cubetti devono stare in un solo strato senza toccarsi; se non ce l’hai, usane due. Inforna la teglia vuota con l’olio e accendi il forno statico a 220 °C: si scalderà insieme al forno mentre prepari le patate." },
+        { titolo: "Taglio", testo: "Sbuccia {patate} di patate ed elimina con cura le parti verdi e gli eventuali germogli, che contengono solanina, una sostanza amara e, in quantità, tossica. Taglia le patate a cubetti di circa 2,5 cm di lato, il più possibile uguali, perché cuociano tutti nello stesso tempo. Non metterle in ammollo e non sciacquarle: l’amido in superficie è proprio quello che ti serve." },
+        { titolo: "Sale aromatizzato", testo: "Stacca gli aghi da {rosmarino} di rosmarino e tritali finissimi insieme a {salvia} di salvia, poi mescolali con {sale_fino} di sale fino e {pepe} di pepe. Tieni da parte questo sale aromatizzato: andrà sulle patate solo a fine cottura." }
+      ]
+    },
+    {
+      titolo: "Sbollentatura",
+      passi: [
+        { titolo: "Acqua fredda", testo: "Metti i cubetti in una pentola ampia e coprili con acqua fredda che li superi di almeno tre dita, circa 2,5 litri per un chilo di patate. Aggiungi {sale_acqua} di sale grosso e {bicarbonato} di bicarbonato e mescola." },
+        { titolo: "Cottura", testo: "Porta a bollore a fiamma alta, poi abbassa quanto basta per un bollore vivace ma non tumultuoso, che sbatterebbe i cubetti l’uno contro l’altro. Calcola 7-8 minuti dalla ripresa del bollore. Le patate sono pronte quando gli spigoli appaiono appena smussati e la punta di un coltello entra senza sforzo nei primi millimetri ma trova ancora resistenza al centro: devono essere cotte fuori e crude dentro, perché finiranno di cuocere in forno." },
+        { titolo: "Asciugatura", testo: "Scolale con delicatezza e lasciale nello scolapasta per 2-3 minuti, finché smettono di fumare vistosamente. Poi rimettile nella pentola vuota, ancora calda e fuori dal fuoco, per un altro minuto: l’umidità superficiale evapora. È un passaggio importante, perché in forno l’acqua rimasta sulla superficie dovrebbe evaporare prima che la doratura possa cominciare." }
+      ]
+    },
+    {
+      titolo: "Condimento",
+      passi: [
+        { titolo: "Scuotere le patate", testo: "Versa {olio_condimento} di olio sulle patate nella pentola, chiudi con il coperchio e scuoti energicamente per 10-15 secondi, tenendo fermo il coperchio con un canovaccio. In alternativa mescola con vigore con un cucchiaio di legno. Gli spigoli si sfrangeranno e ogni cubetto risulterà avvolto da una pastella densa e opaca di amido e olio: non è un errore, è la futura crosta. Non salare a questo punto: l’acqua di cottura ha già insaporito le patate." }
+      ]
+    },
+    {
+      titolo: "Cottura in forno",
+      passi: [
+        { titolo: "Teglia rovente", testo: "Quando il forno è a 220 °C da almeno 5 minuti, estrai la teglia con i guanti e appoggiala su un piano resistente al calore. Rovescia le patate nell’olio caldo, che deve sfrigolare, raschiando dalla pentola anche la pastella rimasta, e distribuiscile subito in un solo strato, distanziate, con una faccia piatta a contatto con il fondo. Niente carta forno: è il contatto diretto con il metallo rovente a formare la crosta sul fondo, mentre la teglia calda e l’olio impediscono alle patate di attaccarsi." },
+        { titolo: "Prima fase", testo: "Inforna per 20 minuti senza aprire e senza muovere le patate. In questo tempo il fondo dei cubetti forma una crosta che, una volta pronta, si stacca da sola; mosse prima, invece, le patate si attaccano e si rompono." },
+        { titolo: "Girare e aggiungere l’aglio", testo: "Estrai la teglia e gira le patate con una spatola di metallo sottile, facendola scorrere raso sul fondo perché la crosta venga via insieme alla patata invece di restare attaccata. Aggiungi {aglio} d’aglio, schiacciati appena con il palmo della mano ma lasciati nella loro buccia, che li protegge dal bruciare. Inforna per altri 15 minuti." },
+        { titolo: "Finitura", testo: "Gira di nuovo le patate, cospargile in modo uniforme con {parmigiano} di parmigiano e con il sale aromatizzato e inforna per 7-10 minuti, finché il formaggio non è fuso e dorato e i cubetti non appaiono ben coloriti e croccanti su più lati. Se a questo punto sono ancora chiare, prolunga di qualche minuto, oppure accendi il grill per 2-3 minuti senza allontanarti, perché il parmigiano passa in fretta da dorato a bruciato." },
+        { titolo: "Servizio", testo: "Assaggia una patata e aggiungi sale solo se serve, ricordando che l’acqua di cottura, il parmigiano e il sale aromatizzato ne hanno già portato a sufficienza. Servi subito: la croccantezza dura 10-15 minuti, poi il vapore che sale dall’interno ammorbidisce la crosta. L’aglio, diventato dolce e cremoso, si spreme dalla buccia direttamente sulle patate." },
+        { titolo: "Con un forno diverso", testo: "In forno ventilato usa 200 °C e gli stessi tempi, controllando la doratura dal trentesimo minuto, perché la ventilazione colorisce prima. Se preferisci restare sui 200 °C statici della ricetta originale, allunga la cottura di 5-10 minuti: le patate verranno comunque buone, ma con una crosta un po’ meno spessa." }
+      ]
+    },
+    {
+      titolo: "In alternativa, cottura in friggitrice ad aria",
+      passi: [
+        { titolo: "Preparazione", testo: "Segui i passaggi di taglio, sale aromatizzato, sbollentatura e asciugatura come sopra. Al momento di condire, però, versa nella pentola tutto l’olio, cioè {olio}, perché non c’è una teglia da scaldare, e scuoti allo stesso modo." },
+        { titolo: "Cottura", testo: "Preriscalda la friggitrice a 200 °C per 3 minuti. Disponi le patate nel cestello, senza carta forno, in uno strato che non superi la metà dell’altezza: con un chilo di patate servono di solito due giri. Cuoci per 18-22 minuti, scuotendo il cestello ogni 6-7 minuti, e aggiungi l’aglio alla prima scossa." },
+        { titolo: "Finitura", testo: "Quando le patate sono dorate, versale in una ciotola calda, condiscile con la parte di parmigiano e di sale aromatizzato che spetta a quel giro, mescola e rimettile nel cestello per 2 minuti, quanto basta a fondere il formaggio: cosparso direttamente nel cestello, il parmigiano verrebbe sollevato e disperso dalla ventola. Se hai cotto in due giri, alla fine rimetti tutte le patate insieme nel cestello per 2 minuti, così da servirle ugualmente calde e croccanti." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Si attaccano alla teglia", testo: "La teglia non era abbastanza calda, le patate sono state girate prima che la crosta si formasse oppure la teglia ha un rivestimento rovinato. Aspetta qualche minuto in più prima di girarle: una crosta pronta si stacca quasi da sola." },
+        { titolo: "Pallide e molli", testo: "Di solito la teglia era troppo affollata, e le patate hanno cotto nel loro vapore invece di arrostire, oppure non erano state asciugate bene dopo la sbollentatura, o ancora il forno non era a temperatura. Distanziale, usa due teglie se serve e non saltare il minuto nella pentola calda." },
+        { titolo: "Si sfaldano o diventano purè", testo: "Sono state sbollentate troppo a lungo, a un bollore troppo violento o con più bicarbonato del dovuto, oppure si trattava di patate molto farinose. La volta successiva riduci la bollitura di un minuto e controllale spesso con il coltello." },
+        { titolo: "Parmigiano o erbe bruciati", testo: "Sono stati aggiunti troppo presto, oppure la teglia era troppo vicina alla resistenza superiore. Uniscili solo negli ultimi 7-10 minuti e tieni la griglia nella metà bassa del forno." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Avanzi", testo: "Conserva le patate avanzate in frigorifero, in un contenitore chiuso, per non più di due giorni. Per renderle di nuovo croccanti ripassale in friggitrice ad aria a 200 °C per 4-5 minuti, oppure in forno a 220 °C per 8-10 minuti su una teglia già calda; evita il microonde, che le scalda ma le rende molli." }
+      ]
+    }
+  ]
+});
+
+/* Ricetta aggiunta dalla chat: medaglioni di patate croccanti (da un'idea di @mik.lore, rivista) */
+window.RICETTARIO.ricette.push({
+  id: "medaglioni-patate-croccanti",
+  titolo: "Medaglioni di patate croccanti al pecorino e burro alla salvia",
+  categoria: "contorni",
+  sottocategoria: "Patate",
+  porzioni: { n: 12, nome: "medaglioni" },
+  descrizione: "Dischi sottili di patate grattugiate, strizzate a fondo e legate soltanto dal loro amido, recuperato dall’acqua di strizzatura, e dal pecorino; il condimento è un burro nocciola profumato di salvia e rosmarino. Si cuociono su una teglia già rovente e si girano a metà, così da risultare dorati e croccanti su entrambe le facce, con il centro appena morbido. Con la dose base se ne ottengono 12, da 8 cm di diametro, sufficienti come contorno per 3 persone. Rielaborazione della ricetta pubblicata su Instagram da mik.lore, con la cottura alternativa in friggitrice ad aria.",
+  tempi: { preparazione: "30 min + 25 min di cottura in forno (oppure 2 giri da 15 min in friggitrice ad aria)" },
+  ingredienti: [
+    { id: "patate", nome: "Patate, peso da sbucciate", q: 400, unita: "g", nota: "Meglio farinose, a pasta bianca, che liberano più amido e legano meglio; vanno bene anche quelle a pasta gialla. Comprane circa 450 g per tener conto degli scarti." },
+    { id: "burro", nome: "Burro", q: 30, unita: "g", nota: "Va portato a burro nocciola: cuocendolo finché la schiuma si placa, l’acqua che contiene evapora, e un grasso senza acqua rende i medaglioni più croccanti, oltre a dar loro un profumo tostato." },
+    { id: "salvia", nome: "di salvia fresca", q: 4, unita: "foglia", unitaPlurale: "foglie", intero: true },
+    { id: "rosmarino", nome: "di rosmarino fresco", q: 1, unita: "rametto", unitaPlurale: "rametti", intero: true },
+    { id: "pecorino", nome: "Pecorino romano grattugiato fine", q: 50, unita: "g", nota: "Oltre a dare sapore funziona da legante: fondendo tiene insieme i fili di patata e in superficie forma una crosticina. Se lo preferisci più delicato, puoi sostituirlo in parte con parmigiano." },
+    { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico", nota: "Solo un pizzico: il pecorino è molto sapido e porta già quasi tutto il sale necessario." },
+    { id: "pepe", nome: "di pepe nero macinato al momento", q: 0.5, unita: "cucchiaino" },
+    { id: "olio", nome: "Olio extravergine d’oliva per spennellare", q: 15, unita: "g", nota: "Circa un cucchiaio: sostituisce lo spruzzo d’olio della ricetta originale, ma va steso su entrambe le facce, perché è il grasso a contatto con il calore a rendere croccante la superficie." }
+  ],
+  nutrizione: {
+    porzione: "Per medaglione",
+    peso: 24,
+    valori: { energia: 72, grassi: 4.5, saturi: 2.2, carboidrati: 5.3, zuccheri: 0.3, fibre: 0.5, proteine: 1.9, sale: 0.2 },
+    nota: "Stima indicativa per medaglione cotto, calcolata sulle patate pesate da sbucciate e su un calo di peso, fra strizzatura e cottura, di circa un quarto. Tre medaglioni formano una porzione da contorno di circa 215 kcal."
+  },
+  approfondimento: "Questi medaglioni non contengono né uova né farina, quindi a tenerli insieme sono soltanto l’amido delle patate e il pecorino fuso; e la croccantezza, a sua volta, dipende quasi interamente da quanta acqua si riesce a eliminare prima e durante la cottura. Per questo la patata grattugiata si strizza in un canovaccio, con molta più forza di quanto permetterebbero le mani, e dal liquido raccolto si recupera l’amido che si deposita sul fondo, restituendolo all’impasto come legante naturale. Per la stessa ragione il burro si porta a nocciola: il burro crudo contiene circa il 15% di acqua, che in forno produrrebbe vapore e ammorbidirebbe i dischi. Lo spessore conta più della temperatura: un disco di mezzo centimetro si asciuga e si dora fino al centro, mentre uno di un centimetro resta morbido anche dopo un’ora, ed è la causa più comune di medaglioni che non diventano croccanti. La teglia già rovente, infine, avvia subito la doratura del fondo, e girarli a metà cottura dà a entrambe le facce lo stesso contatto con il metallo caldo.",
+  procedimento: [
+    {
+      titolo: "Preparazione",
+      passi: [
+        { titolo: "Forno e teglia", testo: "Sposta la griglia sul secondo livello dal basso, appoggiaci sopra una teglia di metallo vuota e accendi il forno statico a 220 °C: la teglia si scalderà insieme al forno. Ritaglia un foglio di carta forno della stessa misura della teglia, su cui formerai i medaglioni." },
+        { titolo: "Burro nocciola alle erbe", testo: "In un pentolino fai sciogliere {burro} di burro a fiamma medio-bassa con {salvia} di salvia e {rosmarino} di rosmarino. Il burro prima schiumerà e crepiterà, mentre l’acqua evapora; dopo 3-4 minuti il crepitio si attenua, la schiuma si placa e sul fondo compaiono puntini color nocciola, con un profumo tostato. A quel punto togli subito dal fuoco, perché da nocciola a bruciato passa meno di un minuto. Estrai le erbe, che saranno diventate croccanti: sbriciola la salvia e trita finemente gli aghi di rosmarino, poi rimettili nel burro e lascialo intiepidire." }
+      ]
+    },
+    {
+      titolo: "Patate",
+      passi: [
+        { titolo: "Grattugiare", testo: "Sbuccia {patate} di patate e grattugiale con i fori grossi della grattugia, o con il disco a fili del robot, su un canovaccio pulito steso dentro una ciotola. Lavora senza pause: la patata grattugiata a contatto con l’aria ingrigisce in pochi minuti." },
+        { titolo: "Strizzare", testo: "Chiudi il canovaccio a fagotto e torcilo con forza sopra la ciotola, stringendo a più riprese finché non esce quasi più liquido: dovresti ricavarne circa un quarto del peso delle patate, cioè quasi mezzo bicchiere per la dose base. Non risparmiare la forza: ogni cucchiaio d’acqua rimasto è vapore che in forno ostacola la croccantezza." },
+        { titolo: "Recuperare l’amido", testo: "Lascia riposare il liquido nella ciotola per 3-4 minuti: sul fondo si deposita uno strato bianco e compatto di amido. Versa via con delicatezza l’acqua torbida in superficie, tenendo l’amido, e rovescia sopra le patate strizzate." }
+      ]
+    },
+    {
+      titolo: "Impasto e formatura",
+      passi: [
+        { titolo: "Condire", testo: "Unisci alle patate e all’amido il burro con le erbe, {pecorino} di pecorino, {sale} di sale e {pepe} di pepe. Mescola con le mani, sciogliendo eventuali grumi d’amido, finché ogni filo di patata non è lucido e ben condito." },
+        { titolo: "Formare i medaglioni", testo: "Appoggia un coppapasta da 8 cm sulla carta forno, riempilo con una cucchiaiata abbondante d’impasto, circa un dodicesimo del totale, e premilo con il dorso del cucchiaio fino a uno spessore di circa mezzo centimetro, pressando bene ai bordi perché non si sfrangino in cottura. Sfila il coppapasta e ripeti, distanziando i medaglioni di un paio di centimetri: ne otterrai {porzioni}. Se non hai un coppapasta, forma delle palline e schiacciale sulla carta con il fondo di un bicchiere unto d’olio, oppure usa come stampo il bordo di un barattolo senza fondo o di una scatoletta pulita." },
+        { titolo: "Ungere", testo: "Spennella la superficie dei medaglioni con metà di {olio} d’olio, senza dimenticare i bordi, che sono la parte più croccante." }
+      ]
+    },
+    {
+      titolo: "Cottura in forno",
+      passi: [
+        { titolo: "Prima faccia", testo: "Quando il forno è a temperatura da almeno 5 minuti, estrai la teglia rovente con i guanti, fai scivolare sopra la carta forno con i medaglioni, tirandola per un lembo, e inforna subito. Cuoci per 15 minuti, senza aprire, finché i bordi non sono bruni e, sollevandone uno con la spatola, il fondo appare dorato." },
+        { titolo: "Girare", testo: "Gira i medaglioni uno per uno con una spatola sottile, spennellali con l’olio rimasto e inforna per altri 8-10 minuti, finché anche la seconda faccia non è dorata e croccante. Se alcuni, quelli ai bordi della teglia, sono già pronti, toglili prima." },
+        { titolo: "Servizio", testo: "Lasciali riposare un paio di minuti sulla teglia, perché il pecorino si rassodi e la crosta si consolidi, poi servili subito: la croccantezza dura una decina di minuti. In forno ventilato usa 200 °C e controllali già dopo 12 minuti dalla prima faccia." }
+      ]
+    },
+    {
+      titolo: "In alternativa, cottura in friggitrice ad aria",
+      passi: [
+        { titolo: "Preparazione", testo: "Prepara burro e impasto come sopra e forma i medaglioni direttamente su un disco di carta forno forata, delle dimensioni del cestello, oppure su più dischi se lavori in due giri. Spennellali con metà dell’olio." },
+        { titolo: "Cottura", testo: "Preriscalda la friggitrice a 200 °C per 3 minuti, poi adagia nel cestello la carta con i medaglioni, senza sovrapporli: di solito ne entrano 5 o 6 per volta. Cuoci per 10 minuti, girali, spennellali con l’olio rimasto ed elimina la carta, così che la seconda faccia appoggi direttamente sulla griglia; prosegui per 4-6 minuti, finché non sono dorati su entrambi i lati." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Restano morbidi", testo: "Quasi sempre sono troppo spessi o le patate non sono state strizzate abbastanza. Tienili sotto il centimetro, anzi intorno al mezzo centimetro, e torci il canovaccio finché non esce più nulla. Contano anche la teglia preriscaldata e il passaggio a burro nocciola." },
+        { titolo: "Si sbriciolano", testo: "Manca il legante: forse hai scartato l’amido depositato sul fondo, oppure i medaglioni non sono stati pressati a sufficienza. Se ti capita ancora, aggiungi all’impasto un cucchiaino di amido di mais o di fecola." },
+        { titolo: "Bruciati fuori e crudi dentro", testo: "Erano troppo spessi per quella temperatura, oppure la teglia stava troppo in basso, vicino alla resistenza inferiore. Assottigliali, oppure abbassa a 200 °C e allunga la cottura di qualche minuto." },
+        { titolo: "Si attaccano", testo: "Sono stati girati prima che il fondo avesse formato la crosta. Aspetta che si stacchino facilmente facendo scivolare sotto la spatola." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Avanzi", testo: "Si conservano in frigorifero, in un contenitore chiuso, per un giorno o due. Ripassali in friggitrice a 190 °C per 3-4 minuti, oppure in forno a 220 °C per 5-6 minuti, finché non tornano croccanti. L’impasto crudo, invece, non si conserva: ingrigisce e perde acqua, quindi va formato e cotto subito." }
+      ]
+    }
+  ]
+});
