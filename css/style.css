@@ -314,6 +314,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .segmenti button:first-child { border-left: 0; }
 .segmenti button[aria-selected="true"] { background: var(--accento-soft); color: var(--inchiostro); font-weight: 700; }
 
+/* Interruttore fra versione semplice e completa della ricetta */
+.versione { display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: 10px; border: 1px solid var(--bordo); border-radius: 999px; overflow: hidden; justify-self: start; }
+.versione button { border: 0; background: transparent; min-height: 40px; padding: 0 20px; font-size: 0.88rem; font-weight: 500; cursor: pointer; color: var(--tenue); }
+.versione button + button { border-left: 1px solid var(--bordo); }
+.versione button[aria-selected="true"] { background: var(--accento-soft); color: var(--inchiostro); font-weight: 700; }
+/* Nella versione semplice restano solo dosi e passi essenziali */
+.versione-semplice .ingredienti .nota:not(.avviso),
+.versione-semplice .nota-tecnica,
+.versione-semplice .suggerimento { display: none; }
+
 .campi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .campi label { flex: 1 1 8rem; font-size: 0.8rem; color: var(--tenue); display: grid; gap: 4px; font-weight: 500; }
 .campo {

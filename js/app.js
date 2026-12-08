@@ -391,6 +391,8 @@
     };
     const spuntati = new Set();
     const passiFatti = new Set();
+    const CHIAVE_VERSIONE = "ricettacolo:versione";
+    let versione = r.semplice && storage.get(CHIAVE_VERSIONE) === "completa" ? "completa" : (r.semplice ? "semplice" : "completa");
     const haPorzioni = !r.stampo && r.porzioni;
     const chiavePorz = `ricettacolo:porz:${r.id}`;
     let nPorz = haPorzioni ? (storage.get(chiavePorz) ?? r.porzioni.n) : null;
@@ -414,6 +416,11 @@
           ${r.stampo ? `<li><span>Dosi originali</span>Stampo ${esc(descriviStampo(r.stampo))}</li>` : ""}
           ${haPorzioni ? `<li><span>Dosi originali</span>${r.porzioni.n} ${esc(r.porzioni.nome)}</li>` : ""}
         </ul>
+        ${r.semplice ? `
+        <div class="versione" role="tablist" aria-label="Versione della ricetta">
+          <button type="button" role="tab" data-versione="semplice">Semplice</button>
+          <button type="button" role="tab" data-versione="completa">Completa</button>
+        </div>` : ""}
       </header>
 
       <div class="impaginato">
@@ -566,11 +573,13 @@
           return ing ? `<strong class="q">${ing.prefisso ? esc(ing.prefisso) + " " : ""}${fmtQ(ing)}</strong>` : m;
         });
 
-      fasi.innerHTML = r.procedimento.map((sez, n) => `
+      const proc = versione === "semplice" ? r.semplice : r.procedimento;
+      const v = versione[0];
+      fasi.innerHTML = proc.map((sez, n) => `
         <section class="fase">
           <h3><span class="num">${n + 1}</span>${esc(sez.titolo)}</h3>
           <ol>
-            ${sez.passi.map((p, k) => `<li data-passo="${n}-${k}" class="${passiFatti.has(`${n}-${k}`) ? "fatto" : ""}"><span>${p.titolo ? `<strong>${esc(p.titolo)}.</strong> ` : ""}${conQuantita(p.testo)}</span></li>`).join("")}
+            ${sez.passi.map((p, k) => `<li data-passo="${v}${n}-${k}" class="${passiFatti.has(`${v}${n}-${k}`) ? "fatto" : ""}"><span>${p.titolo ? `<strong>${esc(p.titolo)}.</strong> ` : ""}${conQuantita(p.testo)}</span></li>`).join("")}
           </ol>
         </section>`).join("");
     }
@@ -581,6 +590,20 @@
       e.target.checked ? spuntati.add(id) : spuntati.delete(id);
       e.target.closest(".voce").classList.toggle("fatto", e.target.checked);
     });
+
+    function mostraVersione() {
+      app.classList.toggle("versione-semplice", versione === "semplice");
+      app.querySelectorAll(".versione button").forEach((b) => b.setAttribute("aria-selected", b.dataset.versione === versione));
+    }
+    app.querySelectorAll(".versione button").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (b.dataset.versione === versione) return;
+        versione = b.dataset.versione;
+        storage.set(CHIAVE_VERSIONE, versione);
+        mostraVersione();
+        aggiorna();
+      }));
+    mostraVersione();
 
     fasi.addEventListener("click", (e) => {
       const li = e.target.closest("li[data-passo]");
