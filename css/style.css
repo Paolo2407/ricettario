@@ -370,6 +370,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .nota { margin: 4px 0 0 34px; font-size: 0.82rem; color: var(--tenue); font-style: italic; }
 .nota.avviso { color: var(--avviso); }
 .riquadro .btn.pieno { margin-top: 14px; }
+.nutrizione table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.nutrizione th, .nutrizione td { padding: 7px 4px; border-bottom: 1px solid var(--bordo); text-align: right; }
+.nutrizione thead th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tenue); font-weight: 700; vertical-align: bottom; }
+.nutrizione tbody th { text-align: left; font-weight: 500; }
+.nutrizione tbody th em { font-style: normal; color: var(--tenue); font-size: 0.8rem; }
+.nutrizione tbody tr:last-child th, .nutrizione tbody tr:last-child td { border-bottom: 0; }
+.nutrizione .nota { margin: 10px 0 0; }
 
 /* Procedimento */
 

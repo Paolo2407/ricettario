@@ -94,6 +94,30 @@
       ? `Dose teorica: ${nf(1).format(ing.teorico)}; arrotondata a ${fmtQ(ing)}.`
       : "";
 
+  /* ---------- Valori nutrizionali ----------
+     r.nutrizione = { porzione: { nome?, peso?, kcal, proteine, carboidrati, grassi, fibre? },
+                      cento: { kcal, proteine, carboidrati, grassi, fibre? }, nota? }
+     I valori per porzione non cambiano quando si ricalcolano le dosi, perché resta uguale la porzione. */
+  const VOCI_NUTRIZ = [["kcal", "Energia", "kcal", 0], ["proteine", "Proteine", "g", 1], ["carboidrati", "Carboidrati", "g", 1],
+    ["grassi", "Grassi", "g", 1], ["fibre", "Fibre", "g", 1]];
+  function tabellaNutrizione(r) {
+    const n = r.nutrizione;
+    if (!n || (!n.porzione && !n.cento)) return "";
+    const cella = (o, k, d) => (o && o[k] != null ? nf(d).format(o[k]) : "–");
+    const righe = VOCI_NUTRIZ.filter(([k]) => n.porzione?.[k] != null || n.cento?.[k] != null)
+      .map(([k, nome, u, d]) => `<tr><th scope="row">${nome} <em>${u}</em></th><td>${cella(n.porzione, k, d)}</td><td>${cella(n.cento, k, d)}</td></tr>`).join("");
+    const peso = n.porzione?.peso ? ` (circa ${nf(0).format(n.porzione.peso)} g)` : "";
+    return `
+          <section class="riquadro nutrizione" aria-labelledby="nutr-titolo">
+            <h2 id="nutr-titolo">Valori nutrizionali</h2>
+            <table>
+              <thead><tr><th></th><th scope="col">Per ${esc(n.porzione?.nome ?? "porzione")}${peso}</th><th scope="col">Per 100 g</th></tr></thead>
+              <tbody>${righe}</tbody>
+            </table>
+            ${n.nota ? `<p class="nota">${esc(n.nota)}</p>` : ""}
+          </section>`;
+  }
+
   /* ---------- Preferiti e lista della spesa (salvati sul telefono) ---------- */
 
   const CHIAVE_PREF = "ricettacolo:preferiti";
@@ -418,6 +442,7 @@
             <ul class="ingredienti"></ul>
             <button type="button" class="btn tonale pieno" id="aggiungiSpesa">${ICONE.carrello}Aggiungi alla spesa</button>
           </section>
+          ${tabellaNutrizione(r)}
         </aside>
 
         <div class="colonna-principale">
