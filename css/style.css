@@ -407,6 +407,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .procedimento > .intesta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
 .procedimento > .intesta h2 { font-size: 1.6rem; }
 .suggerimento { font-size: 0.82rem; color: var(--tenue); margin-bottom: 16px; }
+.segmenti.versione { grid-template-columns: repeat(2, 1fr); max-width: 22rem; margin: 4px 0 12px; }
+.segmenti.versione button { font-size: 0.88rem; min-height: 44px; }
 
 .interruttore { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; cursor: pointer; min-height: 48px; }
 .interruttore input { appearance: none; width: 52px; height: 32px; border-radius: 999px; background: var(--carta-2); border: 2px solid var(--tenue); position: relative; margin: 0; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
@@ -518,7 +520,7 @@ ul.spesa { list-style: none; margin: 0; padding: 0; }
 /* ---------- Stampa ---------- */
 
 @media print {
-  .navbar, .appbar, .toast, .calcolatore .segmenti, .calcolatore .campi, .ripristina, .voce input, .interruttore, .riquadro .btn { display: none !important; }
+  .navbar, .appbar, .toast, .calcolatore .segmenti, .segmenti.versione, .calcolatore .campi, .ripristina, .voce input, .interruttore, .riquadro .btn { display: none !important; }
   body { background: #fff; color: #000; padding: 0; }
   .riquadro, .nota-tecnica, .fase li { border-color: #ccc; background: #fff; box-shadow: none; }
   .impaginato { grid-template-columns: 18rem 1fr; }

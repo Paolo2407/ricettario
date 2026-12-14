@@ -379,6 +379,11 @@
     };
     const spuntati = new Set();
     const passiFatti = new Set();
+    // Versione essenziale del procedimento: se la ricetta la prevede, si apre con quella
+    // (o con l'ultima scelta fatta), e un selettore permette di passare a quella completa.
+    const haEssenziale = Array.isArray(r.semplificata) && r.semplificata.length > 0;
+    const CHIAVE_VERSIONE = "ricettacolo:versione";
+    let versione = haEssenziale ? (storage.get(CHIAVE_VERSIONE) === "completa" ? "completa" : "essenziale") : "completa";
     const haPorzioni = !r.stampo && r.porzioni;
     const chiavePorz = `ricettacolo:porz:${r.id}`;
     let nPorz = haPorzioni ? (storage.get(chiavePorz) ?? r.porzioni.n) : null;
@@ -452,6 +457,11 @@
               <h2>Procedimento</h2>
               ${"wakeLock" in navigator ? `<label class="interruttore"><input type="checkbox" role="switch" id="schermo"> Schermo sempre acceso</label>` : ""}
             </div>
+            ${haEssenziale ? `
+            <div class="segmenti versione" role="tablist" aria-label="Versione del procedimento">
+              <button type="button" role="tab" data-versione="essenziale">Essenziale</button>
+              <button type="button" role="tab" data-versione="completa">Completa</button>
+            </div>` : ""}
             <p class="suggerimento">Tocca un passo quando l'hai fatto, così non perdi il segno.</p>
             <div id="fasi"></div>
           </section>
@@ -554,14 +564,27 @@
           return ing ? `<strong class="q">${ing.prefisso ? esc(ing.prefisso) + " " : ""}${fmtQ(ing)}</strong>` : m;
         });
 
-      fasi.innerHTML = r.procedimento.map((sez, n) => `
+      // I passi spuntati restano distinti fra le due versioni (prefisso e/c nella chiave)
+      const sezioni = versione === "essenziale" ? r.semplificata : r.procedimento;
+      const pre = versione === "essenziale" ? "e" : "c";
+      app.querySelectorAll(".versione button").forEach((b) => b.setAttribute("aria-selected", b.dataset.versione === versione));
+      fasi.innerHTML = sezioni.map((sez, n) => `
         <section class="fase">
           <h3><span class="num">${n + 1}</span>${esc(sez.titolo)}</h3>
           <ol>
-            ${sez.passi.map((p, k) => `<li data-passo="${n}-${k}" class="${passiFatti.has(`${n}-${k}`) ? "fatto" : ""}"><span>${p.titolo ? `<strong>${esc(p.titolo)}.</strong> ` : ""}${conQuantita(p.testo)}</span></li>`).join("")}
+            ${sez.passi.map((p, k) => `<li data-passo="${pre}${n}-${k}" class="${passiFatti.has(`${pre}${n}-${k}`) ? "fatto" : ""}"><span>${p.titolo ? `<strong>${esc(p.titolo)}.</strong> ` : ""}${conQuantita(p.testo)}</span></li>`).join("")}
           </ol>
         </section>`).join("");
     }
+
+    app.querySelectorAll(".versione button").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (versione === b.dataset.versione) return;
+        versione = b.dataset.versione;
+        storage.set(CHIAVE_VERSIONE, versione);
+        aggiorna();
+      })
+    );
 
     ulIng.addEventListener("change", (e) => {
       const id = e.target.dataset.id;
