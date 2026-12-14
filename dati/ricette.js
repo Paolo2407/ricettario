@@ -212,7 +212,7 @@ window.RICETTARIO.ricette.push({
   id: "panini-semola-lievito-secco",
   nutrizione: {
     porzione: "Per panino",
-    peso: 82,
+    peso: 84,
     valori: { energia: 202, grassi: 0.8, saturi: 0.2, carboidrati: 40.6, zuccheri: 1.8, fibre: 1.9, proteine: 7.0, sale: 1.3 },
     nota: "Stima indicativa per panino cotto, calcolata sui valori medi delle farine e su un calo di peso in cottura di circa il 15%."
   },
@@ -220,7 +220,7 @@ window.RICETTARIO.ricette.push({
   categoria: "lievitati",
   sottocategoria: "Panini",
   porzioni: { n: 15, nome: "panini" },
-  descrizione: "15 panini da circa 97 g: Russello al 70%, idratazione fra il 66 e il 68%, autolisi e 16 ore di maturazione in frigo. Crosta croccante e dorata, mollica morbida e alveolata, profumo di grano duro antico.",
+  descrizione: "15 panini da circa 98 g: Russello al 70%, idratazione fra il 68 e il 70%, autolisi e 16 ore di maturazione in frigo. Crosta croccante e dorata, mollica morbida e alveolata, profumo di grano duro antico.",
   tempi: { preparazione: "40 min di lavoro", riposo: "16 h in frigo + 2 h di appretto" },
   ingredienti: [
     { id: "semola", nome: "Farina di Russello Molini Riggi (grano duro antico, macinato a pietra)", q: 600, unita: "g", nota: "Debole (W 140, proteine 11-12%): da sola è pensata per impasti diretti di circa 4 ore e non reggerebbe la notte in frigo; per questo la affianca la 00 forte." },
@@ -230,22 +230,22 @@ window.RICETTARIO.ricette.push({
       nome: "Acqua fredda di frigo (totale)",
       unita: "g",
       sotto: [
-        { id: "acqua_autolisi", nome: "per l'autolisi", q: 545, unita: "g" },
+        { id: "acqua_autolisi", nome: "per l'autolisi", q: 565, unita: "g" },
         { id: "acqua_lievito", nome: "per sciogliere il lievito", q: 20, unita: "g" },
-        { id: "acqua_finale", nome: "da aggiungere alla fine, solo se serve", q: 20, unita: "g" }
+        { id: "acqua_finale", nome: "da aggiungere alla fine, solo se l’impasto è ben incordato", q: 20, unita: "g" }
       ]
     },
     { id: "sale", nome: "Sale fino", q: 20, unita: "g" },
     { id: "lievito", nome: "Lievito di birra secco", q: 2000, unita: "mg", nota: "Alla dose originale da 15 panini corrisponde a 2 g, circa due terzi di cucchiaino raso. Se dopo 16 ore l’impasto è cresciuto ben oltre i due terzi, la volta dopo riducilo di un terzo; se si è mosso appena, aumentalo di un terzo." },
     { id: "miele", nome: "di miele millefiori", q: 1, unita: "cucchiaino", nota: "Il grano duro libera pochi zuccheri dall’amido: un po’ di miele nutre il lievito e aiuta la crosta a dorarsi." }
   ],
-  approfondimento: "Il Russello, grano duro antico siciliano macinato a pietra, ha un glutine abbondante ma debole (W 140): il molino lo consiglia per impasti diretti di circa 4 ore, e da solo non reggerebbe una lunga maturazione. La 00 forte, al 30%, gli fornisce l’ossatura necessaria, ma non rende illimitata la tenuta dell’impasto: in un impasto debole, e ricco di enzimi come quelli macinati a pietra, il glutine si degrada lentamente anche al freddo, e oltre una certa soglia i panini si allargherebbero invece di crescere. Per questo la maturazione in frigo si ferma a 16 ore, abbastanza per sviluppare aromi senza avvicinarsi troppo a quella soglia. Il freddo resta prezioso: rallenta il lievito più degli enzimi, sicché l’impasto sviluppa aromi e zuccheri che rendono la crosta più dorata e croccante, e permette di dividere il lavoro in due giorni. L’autolisi lascia idratare il grano duro, che assorbe lentamente, prima che entri in gioco il lievito; le pieghe danno forza all’impasto senza stressarlo, così trattiene il gas durante la notte in frigo. L’idratazione resta fra il 66 e il 68%, secondo che serva o no l’acqua finale, e quindi sotto il limite del 70% indicato per il Russello, perché un pezzo di circa un etto, senza il sostegno di un cestino, tende ad allargarsi invece di crescere in altezza. Il miele compensa la scarsa attività enzimatica del grano duro, che libera pochi zuccheri dall’amido, e favorisce la doratura. La crosta dipende soprattutto dalla superficie rovente su cui il panino viene appoggiato: su una teglia fredda cresce meno e ha il fondo pallido.",
+  approfondimento: "Il Russello, grano duro antico siciliano macinato a pietra, ha un glutine abbondante ma debole (W 140): il molino lo consiglia per impasti diretti di circa 4 ore, e da solo non reggerebbe una lunga maturazione. La 00 forte, al 30%, gli fornisce l’ossatura necessaria, ma non rende illimitata la tenuta dell’impasto: in un impasto debole, e ricco di enzimi come quelli macinati a pietra, il glutine si degrada lentamente anche al freddo, e oltre una certa soglia i panini si allargherebbero invece di crescere. Per questo la maturazione in frigo si ferma a 16 ore, abbastanza per sviluppare aromi senza avvicinarsi troppo a quella soglia. Il freddo resta prezioso: rallenta il lievito più degli enzimi, sicché l’impasto sviluppa aromi e zuccheri che rendono la crosta più dorata e croccante, e permette di dividere il lavoro in due giorni. L’autolisi lascia idratare il grano duro, che assorbe lentamente, prima che entri in gioco il lievito; le pieghe danno forza all’impasto senza stressarlo, così trattiene il gas durante la notte in frigo. L’idratazione sta fra il 68 e il 70%, secondo che l’impasto accolga o no l’acqua finale: il Russello, macinato a pietra e ricco di proteine, assorbe molta acqua, e la 00 forte aiuta a trattenerla, ma oltre il 70% il glutine debole, indebolito ancora da 16 ore di freddo, non basterebbe a sostenere un pezzo di circa un etto, che senza il sostegno di un cestino si allargherebbe invece di crescere in altezza. Più acqua, inoltre, accelera gli enzimi che degradano il glutine, sicché idratazione e durata del frigo vanno alzate con prudenza, una per volta. Il miele compensa la scarsa attività enzimatica del grano duro, che libera pochi zuccheri dall’amido, e favorisce la doratura. La crosta dipende soprattutto dalla superficie rovente su cui il panino viene appoggiato: su una teglia fredda cresce meno e ha il fondo pallido.",
   procedimento: [
     {
       titolo: "Giorno 1 — Impasto (circa 2 ore fra lavoro e attese)",
       passi: [
         { titolo: "Autolisi, all’inizio", testo: "Nella ciotola dell'impastatrice versa {semola} di Russello, {farina} di farina e {acqua_autolisi} d'acqua. Impasta a velocità bassa per circa 2 minuti, finché non resta farina asciutta: non serve un impasto liscio. Copri e lascia riposare 45 minuti." },
-        { titolo: "Lievito e sale, dopo 45 minuti", testo: "Sciogli {lievito} di lievito e {miele} di miele in {acqua_lievito} d'acqua, versali sull'impasto e impasta a velocità bassa per 3-4 minuti. Aggiungi {sale} di sale e passa a velocità media per 8-10 minuti, finché l'impasto non si stacca dalle pareti. Se ti sembra ancora sodo, versa a filo gli ultimi {acqua_finale} d'acqua. A fine impastatura non deve superare i 24 °C." },
+        { titolo: "Lievito e sale, dopo 45 minuti", testo: "Sciogli {lievito} di lievito e {miele} di miele in {acqua_lievito} d'acqua, versali sull'impasto e impasta a velocità bassa per 3-4 minuti. Aggiungi {sale} di sale e passa a velocità media per 8-10 minuti, finché l'impasto non si stacca dalle pareti. Se a questo punto l'impasto è liscio, si stacca dalle pareti e tira quando lo allunghi, versa a filo gli ultimi {acqua_finale} d'acqua, poco alla volta, aspettando che ogni aggiunta venga assorbita prima della successiva; se invece è molle e si appiccica, lasciali fuori. A fine impastatura non deve superare i 24 °C." },
         { titolo: "Riposo con pieghe, appena finito di impastare", testo: "Trasferisci l'impasto in un contenitore leggermente unto e lascialo un'ora a temperatura ambiente. Ogni 20 minuti, tre volte in tutto, fai un giro di pieghe: con la mano bagnata tira un lembo verso l'alto e ripiegalo sopra l'impasto, ripetendo sui quattro lati. In quest'ora l'impasto cresce appena, ed è normale." },
         { titolo: "In frigo, dopo un’ora di riposo", testo: "Chiudi bene il contenitore e mettilo in frigo a circa 4 °C per 16 ore. Non aspettare che raddoppi: deve crescere lentamente al freddo, di solito fra la metà e i due terzi del volume iniziale. Con una farina debole come il Russello, un impasto già raddoppiato in frigo sarebbe troppo maturo e i panini si allargherebbero in cottura: se ti accorgi che sta per raddoppiare, passa subito alla formatura, anche prima delle 16 ore. Se ti serve un margine, puoi formare fra le 14 e le 18 ore, purché l’impasto non abbia superato i due terzi di crescita." }
       ]
@@ -253,7 +253,7 @@ window.RICETTARIO.ricette.push({
     {
       titolo: "Giorno 2 — Formatura e appretto",
       passi: [
-        { titolo: "Divisione e pirlatura, dopo 16 ore di frigo", testo: "Rovescia l'impasto, ancora freddo, su un piano leggermente spolverato di semola e dividilo in pezzi da circa 97 g, pesandoli: con pezzi da 100 g resterebbe un avanzo invece dell'ultimo panino. Per ciascuno porta i bordi verso il centro, capovolgilo con la chiusura sotto e fallo ruotare sotto la mano a coppa, su un punto non infarinato, finché la superficie non è tesa e liscia. Per i filoncini, appiattisci il pezzo, arrotolalo su se stesso e sigilla bene la chiusura." },
+        { titolo: "Divisione e pirlatura, dopo 16 ore di frigo", testo: "Rovescia l'impasto, ancora freddo, su un piano leggermente spolverato di semola e dividilo in pezzi da circa 98 g, pesandoli: con pezzi da 100 g resterebbe un avanzo invece dell'ultimo panino. Per ciascuno porta i bordi verso il centro, capovolgilo con la chiusura sotto e fallo ruotare sotto la mano a coppa, su un punto non infarinato, finché la superficie non è tesa e liscia. Per i filoncini, appiattisci il pezzo, arrotolalo su se stesso e sigilla bene la chiusura." },
         { titolo: "Teglie e appretto, appena formati i panini", testo: "Disponi i panini su due teglie con carta forno, chiusura in basso, distanziati di almeno 5 cm, e coprili con un canovaccio. Lascia la prima teglia a temperatura ambiente; tieni la seconda in frigo per 30 minuti e solo dopo lasciala fuori, così sarà pronta quando la prima esce dal forno. L'appretto dura circa 2 ore: i panini sono pronti quando sono quasi raddoppiati e, premuti con un dito, l'incavo risale lentamente." }
       ]
     },
@@ -1433,10 +1433,10 @@ window.RICETTARIO.ricette.push({
     "panini-semola-lievito-secco": [
       sez("Giorno 1: impasto",
         "Nell’impastatrice impasta {semola} di Russello, {farina} di farina e {acqua_autolisi} d’acqua per 2 minuti a velocità bassa, poi lascia riposare coperto per 45 minuti.",
-        "Aggiungi {lievito} di lievito e {miele} di miele sciolti in {acqua_lievito} d’acqua e impasta per 3-4 minuti; poi unisci {sale} di sale e impasta per 8-10 minuti a velocità media, finché l’impasto si stacca dalle pareti. Se è sodo, aggiungi a filo {acqua_finale} d’acqua.",
+        "Aggiungi {lievito} di lievito e {miele} di miele sciolti in {acqua_lievito} d’acqua e impasta per 3-4 minuti; poi unisci {sale} di sale e impasta per 8-10 minuti a velocità media, finché l’impasto si stacca dalle pareti. Se è liscio e ben incordato, aggiungi a filo {acqua_finale} d’acqua, poco alla volta; se è molle, lasciala fuori.",
         "Lascialo un’ora in un contenitore unto, facendo un giro di pieghe ogni 20 minuti, poi chiudilo e mettilo in frigo per 16 ore."),
       sez("Giorno 2: formatura e cottura",
-        "Dividi l’impasto ancora freddo in pezzi da circa 97 g, arrotondali e mettili su due teglie con carta forno, distanziati. La prima teglia lievita subito a temperatura ambiente, la seconda dopo 30 minuti di frigo.",
+        "Dividi l’impasto ancora freddo in pezzi da circa 98 g, arrotondali e mettili su due teglie con carta forno, distanziati. La prima teglia lievita subito a temperatura ambiente, la seconda dopo 30 minuti di frigo.",
         "Dopo circa un’ora e un quarto accendi il forno statico a 240 °C, con una pietra refrattaria o una teglia rovesciata sul ripiano medio.",
         "Dopo circa 2 ore, quando i panini sono quasi raddoppiati, spennellali d’acqua, incidili e cuocili 10 minuti a 240 °C e poi 10-12 minuti a 210 °C, con lo sportello socchiuso negli ultimi 3 minuti. Cuoci la seconda teglia allo stesso modo.",
         "Lasciali raffreddare su una griglia per almeno mezz’ora prima di tagliarli."),
