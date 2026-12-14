@@ -1229,6 +1229,187 @@ window.RICETTARIO.ricette.push({
   ]
 });
 
+/* Ricette aggiunte dalla chat: torta soffice alle mandorle e agrumi e lingue di gatto, entrambe chetogeniche */
+window.RICETTARIO.ricette.push({
+  id: "torta-soffice-mandorle-agrumi-cheto",
+  titolo: "Torta soffice chetogenica alle mandorle e agrumi",
+  categoria: "dolci-keto",
+  sottocategoria: "Torte",
+  stampo: { forma: "tonda", diametro: 22 },
+  descrizione: "Torta soffice senza farina e senza zucchero, adatta a un regime chetogenico: farina di mandorle e proteine whey al posto della farina, eritritolo al posto dello zucchero, uova separate con gli albumi montati per dare leggerezza, scorza di limone e d’arancia per il profumo. Nello stampo da 22 cm risulta alta circa 3,5-4 cm e se ne ricavano 10 fette da circa 60 g, con circa 2 g di carboidrati netti ciascuna.",
+  tempi: { preparazione: "30 min + 35-40 min di cottura", riposo: "30 min per portare le uova a temperatura ambiente + almeno 1 ora di raffreddamento" },
+  ingredienti: [
+    { id: "uovo", nome: "medie (circa 55 g senza guscio ciascuno), a temperatura ambiente", q: 5, unita: "uovo", intero: true, nota: "Vanno separate: i tuorli legano l’impasto, gli albumi montati gli danno leggerezza. Separale ancora fredde, perché il tuorlo freddo si rompe meno facilmente, poi lasciale a temperatura ambiente." },
+    { id: "mandorle", nome: "Farina di mandorle pelate, finissima", q: 160, unita: "g", nota: "Usa quella di mandorle pelate: quella con la buccia dà una mollica più scura e pesante. Se è grumosa, passala in un setaccio a maglia larga, perché in uno fine non passerebbe. Fra gli ingredienti è la fonte principale di nichel." },
+    { id: "whey", nome: "Proteine whey in polvere, neutre", q: 40, unita: "g", nota: "Vanno bene le concentrate (WPC) o le isolate (WPI); le concentrate danno una mollica un po’ più morbida. Evita la caseina, che assorbe molta più acqua e asciuga la torta. Se le tue proteine sono aromatizzate e già dolcificate, togli circa 20 g di eritritolo; e il sucralosio, che molte contengono, è preferibile non scaldarlo oltre i 120 °C." },
+    { id: "eritritolo", nome: "Eritritolo a velo", q: 90, unita: "g", nota: "Un terzo va nei tuorli, il resto negli albumi. Se hai quello granulare, riducilo in polvere nel frullatore o nel macinacaffè: i cristalli interi non si sciolgono negli albumi e restano croccanti nella mollica." },
+    { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero (o burro fuso e intiepidito)", q: 75, unita: "g", nota: "Un olio delicato non copre gli agrumi. Con il burro il gusto è più rotondo, ma la torta, servita fredda, risulta un po’ più compatta." },
+    { id: "succo", nome: "Succo di limone filtrato", q: 25, unita: "g", nota: "È il succo di circa mezzo limone: puoi spremere lo stesso di cui grattugi la scorza." },
+    { id: "limone", nome: "solo la scorza grattugiata (sceglilo non trattato)", q: 1, unita: "limone", intero: true },
+    { id: "arancia", nome: "solo la scorza grattugiata (sceglila non trattata)", q: 1, unita: "arancia", intero: true, nota: "Grattugia soltanto la parte colorata: quella bianca sottostante è amara." },
+    { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: "Mezza bustina da 16 g." },
+    { id: "sale", nome: "abbondante di sale fino", q: 1, unita: "pizzico" }
+  ],
+  derivati: [
+    { id: "eritritolo_tuorli", unita: "g", calcola: (m) => m.eritritolo.q / 3 },
+    { id: "eritritolo_albumi", unita: "g", calcola: (m) => m.eritritolo.q - m.eritritolo_tuorli.q }
+  ],
+  nutrizione: {
+    porzione: "Per fetta (circa 60 g)",
+    peso: 61,
+    valori: { energia: 220, grassi: 18.7, saturi: 2.7, carboidrati: 2.1, zuccheri: 1.0, polioli: 9.0, fibre: 1.7, proteine: 10.1, sale: 0.3 },
+    nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 610 g da cotta, divisa in 10 fette; il calo di peso in cottura è di circa l’11%. I valori per 100 g restano validi anche se cambi stampo. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato. Le cifre dipendono soprattutto dalla farina di mandorle e dalle proteine: con le etichette dei tuoi prodotti possono variare di qualche punto."
+  },
+  approfondimento: "In una torta senza farina di frumento manca il glutine, la rete elastica che di solito trattiene i gas e sostiene la mollica: qui il suo compito passa alle proteine dell’uovo e a quelle del siero, che coagulando in cottura fissano la struttura, mentre la leggerezza viene soprattutto dall’aria incorporata negli albumi montati e solo in parte dal lievito. Per questo le uova si separano: i tuorli, montati con un terzo dell’eritritolo, emulsionano l’olio e legano la farina di mandorle in una base densa, e gli albumi, montati con il resto, formano la schiuma che va incorporata senza smontarla. L’eritritolo si comporta in modo diverso dallo zucchero, ed è utile saperlo. Non caramellizza, sicché la doratura si deve alle mandorle e alle proteine del siero, che però si colorano in fretta: è questa, e non un rischio che l’eritritolo bruci, la ragione della temperatura moderata di 165 °C. Inoltre non trattiene l’umidità come lo zucchero, perciò un dolce con eritritolo si asciuga prima di uno tradizionale, e l’olio è dosato con generosità proprio per compensare. Le dosi derivano da una versione di prova per uno stampo da 18 cm, moltiplicata per 1,67, cioè un po’ più del rapporto fra le superfici, che è di circa 1,5: la torta da 22 cm risulta così leggermente più alta, sui 3,5-4 cm, ed è all’incirca il massimo che una mollica senza glutine sostiene senza diventare compatta. Con il calcolatore puoi passare a un altro stampo: le dosi cambiano in proporzione alla superficie e l’altezza resta la stessa, mentre il tempo di cottura cresce di poco.",
+  semplice: [
+    {
+      titolo: "In breve",
+      passi: [
+        { titolo: "Preparare", testo: "Separa {uovo} e lascia tuorli e albumi a temperatura ambiente per mezz’ora. Accendi il forno statico a 165 °C, fodera il fondo dello stampo con carta forno e ungi le pareti." },
+        { titolo: "Polveri", testo: "Mescola {mandorle} di farina di mandorle, {whey} di proteine, {lievito} di lievito e {sale} di sale." },
+        { titolo: "Tuorli", testo: "Monta i tuorli con {eritritolo_tuorli} di eritritolo per 3-4 minuti, versa {olio} di olio a filo, poi aggiungi la scorza di {limone} e di {arancia} e {succo} di succo di limone. Unisci le polveri: verrà una crema densa." },
+        { titolo: "Albumi", testo: "Con le fruste ben pulite monta gli albumi, aggiungendo {eritritolo_albumi} di eritritolo un cucchiaio alla volta, fino a una schiuma lucida con punte morbide." },
+        { titolo: "Unire", testo: "Mescola un quarto degli albumi alla crema per ammorbidirla, poi incorpora il resto in due volte, dal basso verso l’alto, senza smontarli." },
+        { titolo: "Cuocere", testo: "Versa nello stampo e cuoci per 35-40 minuti, senza aprire il forno nei primi 25. È pronta quando lo stecchino esce asciutto." },
+        { titolo: "Raffreddare", testo: "Lasciala 10 minuti nel forno spento con lo sportello socchiuso, poi falla raffreddare del tutto prima di sformarla e tagliarla." }
+      ]
+    }
+  ],
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Separare le uova", testo: "Separa {uovo} ancora fredde di frigorifero: metti gli albumi in una ciotola ampia di vetro o d’acciaio, perfettamente pulita e asciutta, e i tuorli in un’altra. Basta una traccia di tuorlo o di grasso a impedire agli albumi di montare, perciò se un tuorlo si rompe raccoglilo con un pezzo di guscio. Copri le ciotole e lasciale a temperatura ambiente per circa mezz’ora: gli albumi non più freddi montano più in fretta e raggiungono un volume maggiore." },
+        { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 165 °C. Fodera il fondo dello stampo a cerniera con un disco di carta forno, chiudendolo fra la base e l’anello, e ungi le pareti con un velo d’olio. Le dosi originali sono per uno stampo da 22 cm: se il tuo è diverso, impostane la misura nel calcolatore." },
+        { titolo: "Polveri e agrumi", testo: "In una ciotola mescola con una frusta {mandorle} di farina di mandorle, {whey} di proteine, {lievito} di lievito e {sale} di sale, schiacciando gli eventuali grumi. Grattugia la scorza di {limone} e di {arancia}, soltanto la parte colorata, e spremi e filtra {succo} di succo di limone." }
+      ]
+    },
+    {
+      titolo: "Impasto",
+      passi: [
+        { titolo: "Montare i tuorli", testo: "Aggiungi ai tuorli {eritritolo_tuorli} di eritritolo e montali con le fruste elettriche a velocità media per 3-4 minuti, finché il composto non diventa chiaro, gonfio e cremoso." },
+        { titolo: "Emulsionare l’olio", testo: "Senza fermare le fruste, versa {olio} di olio a filo sottile, come per una maionese, così che l’emulsione si formi senza separarsi. Unisci poi le scorze e il succo di limone, tenendone da parte mezzo cucchiaino per gli albumi." },
+        { titolo: "Aggiungere le polveri", testo: "Unisci le polveri in due volte e incorporale con una spatola, o con le fruste alla velocità minima, solo finché non vedi più farina asciutta. Otterrai una crema molto densa, quasi una pasta: è normale, si ammorbidirà con gli albumi." },
+        { titolo: "Pulire le fruste", testo: "Lava le fruste con acqua calda e detersivo e asciugale con cura: anche un velo di grasso o di tuorlo impedirebbe agli albumi di montare." },
+        { titolo: "Montare gli albumi", testo: "Monta gli albumi con il mezzo cucchiaino di succo tenuto da parte, partendo a velocità media. Quando sono bianchi e spumosi, passa alla velocità alta e aggiungi {eritritolo_albumi} di eritritolo un cucchiaio alla volta, a pochi secondi di distanza. Fermati quando la schiuma è lucida e compatta e, sollevando le fruste, forma punte che si piegano appena in cima, a becco d’uccello: di solito bastano 4-6 minuti. Non andare oltre, perché albumi troppo sodi diventano opachi e granulosi, si incorporano a fatica e in forno si sgonfiano." },
+        { titolo: "Incorporare gli albumi", testo: "Prendi circa un quarto degli albumi e mescolalo con decisione alla crema di tuorli: questa prima parte serve soltanto ad ammorbidirla, ed è inevitabile che si smonti. Aggiungi il resto degli albumi in due volte e incorporalo con la spatola, con movimenti lenti dal basso verso l’alto, ruotando la ciotola di un quarto di giro a ogni passata. Fermati appena spariscono le striature bianche: l’impasto deve restare gonfio e soffice." }
+      ]
+    },
+    {
+      titolo: "Cottura",
+      passi: [
+        { titolo: "Infornare", testo: "Versa l’impasto nello stampo, livellalo delicatamente con la spatola e batti lo stampo una sola volta sul piano, per far salire le bolle d’aria più grosse. Inforna subito." },
+        { titolo: "Cuocere", testo: "Cuoci a 165 °C per 35-40 minuti, senza aprire il forno nei primi 25: un colpo d’aria fredda, quando la struttura non si è ancora fissata, fa abbassare la torta. Se dopo 25 minuti la superficie è già ben dorata, appoggiaci sopra un foglio d’alluminio. Con uno stampo più grande, a parità di altezza, calcola qualche minuto in più." },
+        { titolo: "Prova di cottura", testo: "La torta è pronta quando la superficie è dorata e, premuta al centro con un dito, torna su; uno stecchino infilato al centro deve uscire asciutto o con qualche briciola, non umido. Se esce bagnato, prosegui a intervalli di 3 minuti." },
+        { titolo: "Raffreddare", testo: "Spegni il forno e lascia la torta all’interno, con lo sportello socchiuso, per 10 minuti: il passaggio graduale al freddo ne limita il calo di volume. Poi mettila su una gratella, ancora nello stampo, per altri 15 minuti; passa la lama di un coltello lungo il bordo, apri la cerniera e lasciala raffreddare del tutto prima di tagliarla, perché da calda la mollica di mandorle è fragile e si sbriciola." },
+        { titolo: "Servire", testo: "Dallo stampo da 22 cm si ricavano 10 fette da circa 60 g. Il giorno dopo la mollica è più compatta e il profumo degli agrumi più pieno." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Dove tenerla", testo: "Si conserva sotto una campana di vetro per due giorni, oppure in frigorifero, ben chiusa, per 4-5 giorni; in questo caso toglila mezz’ora prima di servirla, perché da fredda la mollica è più dura. Si congela bene a fette avvolte singolarmente, per circa un mese." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Bassa e compatta", testo: "Gli albumi si sono smontati mentre li incorporavi, oppure erano stati montati troppo e non si sono amalgamati. Può dipendere anche da un lievito vecchio. La volta successiva fermati alle punte morbide e incorporali con movimenti più lenti." },
+        { titolo: "Sgonfia al centro", testo: "Di solito la torta era poco cotta, o il forno è stato aperto troppo presto. Prolunga la cottura finché lo stecchino non esce asciutto e lasciala raffreddare nel forno spento." },
+        { titolo: "Asciutta o gommosa", testo: "La cottura è stata troppo lunga, oppure hai usato caseina o proteine isolate molto asciuganti. Prova con le whey concentrate e sforna la torta quando lo stecchino esce con qualche briciola." },
+        { titolo: "Retrogusto fresco", testo: "È tipico dell’eritritolo, e si avverte di più quando il dolce è freddo. Puoi ridurlo di 15-20 g, oppure sostituirlo con una miscela di eritritolo e stevia, che addolcisce di più a parità di peso." },
+        { titolo: "Superficie scura e interno crudo", testo: "Il tuo forno scalda più del dovuto: la volta successiva abbassa a 155-160 °C, allunga di qualche minuto e copri con l’alluminio già dal ventesimo minuto." }
+      ]
+    }
+  ]
+});
+
+window.RICETTARIO.ricette.push({
+  id: "lingue-di-gatto-mandorle-cheto",
+  titolo: "Lingue di gatto chetogeniche alle mandorle e limone",
+  categoria: "dolci-keto",
+  sottocategoria: "Biscotti",
+  porzioni: { n: 30, nome: "biscotti" },
+  descrizione: "Cialde sottili e friabili senza farina e senza zucchero, adatte a un regime chetogenico: farina di mandorle e proteine del siero al posto della farina, eritritolo al posto dello zucchero, albumi e burro fuso come nella ricetta classica. Con la dose base se ne ottengono circa 30, lunghe 7-8 cm, in due teglie, con meno di mezzo grammo di carboidrati netti ciascuna.",
+  tempi: { preparazione: "20 min + 10-13 min di cottura per teglia", riposo: "20-30 min in frigorifero per la pastella + 10 min di raffreddamento" },
+  ingredienti: [
+    { id: "albume", nome: "di uova medie, a temperatura ambiente (circa 35 g ciascuno)", q: 4, unita: "albume", unitaPlurale: "albumi", intero: true, nota: "Corrispondono a circa 140 g. I tuorli avanzati si conservano in frigorifero per un giorno o due, coperti con la pellicola a contatto: puoi usarli per una crema o in una carbonara." },
+    { id: "eritritolo", nome: "Eritritolo a velo impalpabile", q: 80, unita: "g", nota: "Deve essere finissimo: i cristalli interi non si sciolgono negli albumi, rendono la pastella granulosa e in cottura possono ricristallizzare in puntini bianchi. Se hai quello granulare, frullalo fino a ridurlo in polvere." },
+    { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" },
+    { id: "mandorle", nome: "Farina di mandorle pelate, finissima", q: 70, unita: "g", nota: "Fra gli ingredienti è la fonte principale di nichel." },
+    { id: "whey", nome: "Proteine whey isolate (WPI) in polvere, neutre", q: 35, unita: "g", nota: "Le isolate, quasi prive di grassi e di lattosio, danno la cialda più sottile e croccante. La caseina assorbe molta più acqua: la pastella diventa più densa, si allarga meno e dà biscotti più spessi e meno friabili. Se le proteine sono già dolcificate, togli circa 15 g di eritritolo." },
+    { id: "burro", nome: "Burro, fuso e lasciato intiepidire", q: 60, unita: "g", nota: "Deve essere liquido ma non caldo, sotto i 35 °C: caldo cuocerebbe in parte gli albumi e renderebbe la pastella troppo fluida. In alternativa puoi usare la stessa quantità di olio extravergine delicato, con biscotti un po’ meno friabili e meno profumati." },
+    { id: "limone", nome: "solo la scorza grattugiata (sceglilo non trattato)", q: 1, unita: "limone", intero: true }
+  ],
+  derivati: [
+    { id: "n_teglie", unita: "teglia", unitaPlurale: "teglie", calcola: (m) => Math.max(1, Math.ceil(m.porzioni.q / 15)) }
+  ],
+  nutrizione: {
+    porzione: "Per biscotto (circa 9 g)",
+    peso: 9.3,
+    valori: { energia: 36, grassi: 3.0, saturi: 1.1, carboidrati: 0.3, zuccheri: 0.2, polioli: 2.7, fibre: 0.2, proteine: 2.0, sale: 0.05 },
+    nota: "Stima indicativa per la dose base, che dà circa 280 g di biscotti dopo un calo di peso in cottura di circa il 28%, dovuto all’acqua degli albumi che evapora. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato, ma pesa circa 29 g ogni 100 g di biscotti."
+  },
+  approfondimento: "La lingua di gatto classica si regge su parti quasi uguali di burro, zucchero, albumi e farina, e la sua croccantezza nasce da due fatti: la pastella è abbastanza fluida da allargarsi in forno in uno strato sottilissimo, e lo zucchero, perdendo l’acqua, solidifica in una struttura vetrosa. In questa versione la farina è sostituita da mandorle e proteine del siero, che non formano glutine ma coagulano e si asciugano in una lamina rigida, e lo zucchero dall’eritritolo, che non caramellizza ma, raffreddandosi, ricristallizza e contribuisce alla friabilità. La doratura dei bordi si deve perciò alle mandorle e alle proteine, che si colorano rapidamente e consigliano 175 °C invece dei 190 °C circa della ricetta tradizionale. Gli albumi non vanno montati, perché l’aria incorporata farebbe gonfiare le cialde, che risulterebbero spesse e morbide. Il riposo in frigorifero idrata le proteine e rapprende il burro, sicché la pastella, più consistente, si allarga in modo regolare; per la stessa ragione la teglia deve essere fredda a ogni infornata. Le cialde, infine, escono dal forno ancora flessibili e diventano croccanti solo raffreddandosi, quando l’ultimo vapore si è disperso e l’eritritolo ha ripreso la sua forma cristallina.",
+  semplice: [
+    {
+      titolo: "In breve",
+      passi: [
+        { titolo: "Preparare", testo: "Lascia {albume} a temperatura ambiente; fondi {burro} di burro e lascialo intiepidire. Accendi il forno statico a 175 °C e fodera la teglia con carta forno." },
+        { titolo: "Pastella", testo: "Mescola a mano gli albumi con {eritritolo} di eritritolo a velo e {sale} di sale, senza montarli. Aggiungi {mandorle} di farina di mandorle e {whey} di proteine, poi il burro a filo e la scorza di {limone}: deve venire una crema liscia." },
+        { titolo: "Riposo", testo: "Lascia la pastella in frigorifero per 20-30 minuti." },
+        { titolo: "Formare", testo: "Con la sac à poche forma strisce lunghe 7 cm, distanziate 4-5 cm: circa 15 per teglia, quindi {n_teglie} in tutto." },
+        { titolo: "Cuocere", testo: "Cuoci per 10-13 minuti, finché i bordi non sono dorati. Lascia un minuto sulla teglia, poi su una gratella: diventano croccanti raffreddandosi." },
+        { titolo: "Teglie successive", testo: "Tra un’infornata e l’altra tieni la pastella in frigorifero e forma le strisce sempre su una teglia fredda." }
+      ]
+    }
+  ],
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Ingredienti", testo: "Separa le uova e tieni da parte {albume}, lasciandoli a temperatura ambiente per mezz’ora; metti i tuorli in frigorifero, coperti. Fai fondere {burro} di burro a fuoco dolce o al microonde e lascialo intiepidire. Se il tuo eritritolo è granulare, frullane {eritritolo} fino a ridurlo in polvere impalpabile." },
+        { titolo: "Forno e teglie", testo: "Accendi il forno statico a 175 °C, con la griglia a metà altezza. Prepara due fogli di carta forno, o un tappetino di silicone e un foglio, della misura della teglia: alternandoli, potrai formare l’infornata successiva mentre cuoce la precedente. Con la dose base servono {n_teglie}, da circa 15 biscotti ciascuna." },
+        { titolo: "Sac à poche", testo: "Prepara una sac à poche con bocchetta liscia da 8-10 mm; in mancanza va bene un sacchetto robusto per alimenti con un angolo tagliato." }
+      ]
+    },
+    {
+      titolo: "Pastella",
+      passi: [
+        { titolo: "Albumi ed eritritolo", testo: "In una ciotola mescola con la frusta a mano gli albumi con {eritritolo} di eritritolo e {sale} di sale per circa un minuto, finché l’eritritolo non si è sciolto e il composto è appena schiumoso. Non montarli: l’aria incorporata farebbe gonfiare le cialde." },
+        { titolo: "Polveri", testo: "Mescola a parte {mandorle} di farina di mandorle e {whey} di proteine, schiacciando i grumi, e aggiungile agli albumi in due volte, lavorando con la frusta finché la pastella non è liscia." },
+        { titolo: "Burro e scorza", testo: "Versa il burro tiepido a filo, mescolando di continuo perché si incorpori senza separarsi, e infine aggiungi la scorza grattugiata di {limone}. La pastella deve risultare liscia, lucida e cremosa, come uno yogurt denso." },
+        { titolo: "Riposo", testo: "Copri la ciotola e mettila in frigorifero per 20-30 minuti, poi trasferisci la pastella nella sac à poche." }
+      ]
+    },
+    {
+      titolo: "Formatura e cottura",
+      passi: [
+        { titolo: "Formare le strisce", testo: "Sulla carta forno forma strisce lunghe circa 7 cm, tenendo la bocchetta inclinata e vicina al foglio, e distanziale di 4-5 cm, perché in cottura si allargano: ne stanno circa 15 per teglia. Batti la teglia sul piano una o due volte per appiattire le estremità." },
+        { titolo: "Cuocere", testo: "Inforna una teglia alla volta e cuoci per 10-13 minuti, finché i bordi non sono dorati per circa mezzo centimetro e il centro ha preso un colore biondo chiaro. Negli ultimi minuti resta vicino al forno: mandorle e proteine passano in fretta da dorate a bruciate." },
+        { titolo: "Raffreddare", testo: "Sforna e lascia le cialde sulla teglia per un minuto, poi staccale con una spatola sottile e trasferiscile su una gratella: da calde sono flessibili e diventano croccanti nel giro di qualche minuto. Se le vuoi curve, appoggiale ancora calde su un mattarello." },
+        { titolo: "Infornate successive", testo: "Tra un’infornata e l’altra tieni la sac à poche in frigorifero e forma le strisce soltanto su una teglia fredda o sul secondo foglio di carta forno: su una teglia ancora calda il burro si scioglie subito e le strisce si allargano fino a toccarsi." },
+        { titolo: "Controllo", testo: "Se, una volta fredde, le cialde sono ancora morbide al centro, rimettile in forno a 160 °C per 3-4 minuti e lasciale raffreddare di nuovo." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Dove tenerle", testo: "Conservale in una scatola di latta o in un barattolo a chiusura ermetica, lontano dall’umidità, per una o due settimane. Se si ammorbidiscono, ripassale in forno a 150 °C per 3 minuti e lasciale raffreddare." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Si allargano troppo e si uniscono", testo: "La pastella, il burro o la teglia erano troppo caldi, oppure è stato saltato il riposo. Rimetti la pastella in frigorifero per un quarto d’ora e distanzia di più le strisce." },
+        { titolo: "Spesse e morbide", testo: "Gli albumi sono stati montati, le strisce erano troppo grosse, oppure hai usato la caseina. Forma strisce più sottili e prolunga la cottura di un minuto." },
+        { titolo: "Bordi scuri e centro chiaro", testo: "Le strisce erano irregolari o il forno scalda più del dovuto. Abbassa a 165 °C e allunga di un paio di minuti." },
+        { titolo: "Pastella granulosa o puntini bianchi", testo: "L’eritritolo non era abbastanza fine: la volta successiva frullalo più a lungo, fino a una polvere impalpabile." }
+      ]
+    }
+  ]
+});
+
 /* Versioni semplici: i passi essenziali di ogni ricetta, senza spiegazioni, alternative e rimedi,
    che restano nella versione completa. Si scelgono con l'interruttore «Semplice / Completa». */
 (() => {
