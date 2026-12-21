@@ -2327,7 +2327,7 @@ window.RICETTARIO.ricette.push({
         {
           titolo: "In breve",
           passi: [
-            { titolo: "Ricotta", testo: "Metti {ricotta} di ricotta a sgocciolare in un colino per un’ora." },
+            { titolo: "Ricotta", testo: "Metti {ricotta} di ricotta a sgocciolare in un colino, in frigorifero, per almeno un’ora; se la compri al mattino, lasciala lì fino al pomeriggio." },
             { titolo: "Briciole", testo: "Accendi il forno statico a 180 °C e fodera lo stampo. Mescola {farina} di farina, {nocciole} di nocciole tritate fini, {cacao} di cacao, {eritritolo_base} di eritritolo, {lievito} di lievito, {sale} di sale e {caffe} di caffè. Sbatti {uovo_base} con {olio} di olio, {vaniglia} di vaniglia e {stevia_base} di stevia, versalo sulle polveri e lavora con la punta delle dita fino a briciole grosse." },
             { titolo: "Base", testo: "Compatta poco più di metà delle briciole sul fondo, con un bordo di 2 cm, e precuoci 10 minuti." },
             { titolo: "Ripieno", testo: "Schiaccia la ricotta con la forchetta e mescolala con {uovo_ripieno}, {amido} di amido, {eritritolo_ripieno} di eritritolo a velo, {stevia_ripieno} di stevia e la scorza di {arancia}. Unisci {cioccolato} di cioccolato tritato." },
@@ -2340,7 +2340,7 @@ window.RICETTARIO.ricette.push({
         {
           titolo: "Prima di cominciare",
           passi: [
-            { titolo: "Sgocciolare la ricotta", testo: "Metti {ricotta} di ricotta in un colino a maglia fine appoggiato su una ciotola e lasciala sgocciolare per un’ora, mentre prepari il resto. Butta il siero raccolto." },
+            { titolo: "Sgocciolare la ricotta", testo: "Metti {ricotta} di ricotta in un colino a maglia fine appoggiato su una ciotola, coprila e lasciala sgocciolare in frigorifero per almeno un’ora. Se la compri al mattino e prepari la torta nel pomeriggio, lasciala sgocciolare tutto quel tempo, sempre in frigorifero: perderà più siero e il ripieno verrà ancora più compatto. Butta il siero raccolto." },
             { titolo: "Forno e stampo", testo: "Sistema la griglia nella parte bassa del forno, perché il fondo cuocia bene, e accendi il forno statico a 180 °C. Fodera fondo e pareti dello stampo a cerniera con carta forno: bagnata e strizzata, si adatta meglio alle pareti." },
             { titolo: "Nocciole", testo: "Trita {nocciole} di nocciole tostate nel mixer, a impulsi brevi, fino a una granella fine, quasi una farina. Fermati prima che diventino una pasta oleosa." }
           ]
