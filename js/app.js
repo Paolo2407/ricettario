@@ -210,8 +210,11 @@
 
   /* ---------- Elementi comuni ---------- */
 
+  // Numero di pezzi con il nome giusto: "1 tortino", "3 tortini" (porzioni.singolare è facoltativo)
+  const contaPezzi = (p, n) => `${n} ${n === 1 && p.singolare ? p.singolare : p.nome}`;
+
   const metaRicetta = (r) =>
-    [r.tempi?.preparazione, r.stampo && "Stampo " + descriviStampo(r.stampo), !r.stampo && r.porzioni && `${r.porzioni.n} ${r.porzioni.nome}`]
+    [r.tempi?.preparazione, r.stampo && "Stampo " + descriviStampo(r.stampo), !r.stampo && r.porzioni && contaPezzi(r.porzioni, r.porzioni.n)]
       .filter(Boolean).map(esc).join(" · ");
 
   const rigaRicetta = (r) => `
@@ -414,7 +417,7 @@
           ${r.tempi?.preparazione ? `<li><span>Preparazione</span>${esc(r.tempi.preparazione)}</li>` : ""}
           ${r.tempi?.riposo ? `<li><span>Riposo</span>${esc(r.tempi.riposo)}</li>` : ""}
           ${r.stampo ? `<li><span>Dosi originali</span>Stampo ${esc(descriviStampo(r.stampo))}</li>` : ""}
-          ${haPorzioni ? `<li><span>Dosi originali</span>${r.porzioni.n} ${esc(r.porzioni.nome)}</li>` : ""}
+          ${haPorzioni ? `<li><span>Dosi originali</span>${esc(contaPezzi(r.porzioni, r.porzioni.n))}</li>` : ""}
         </ul>
         ${r.semplice ? `
         <div class="versione" role="tablist" aria-label="Versione della ricetta">
@@ -532,7 +535,7 @@
         if (n) {
           pezzi = Math.round(n);
           fattore = pezzi / r.porzioni.n;
-          doseAttuale = `${pezzi} ${r.porzioni.nome}`;
+          doseAttuale = contaPezzi(r.porzioni, pezzi);
           const avviso = fattore < 0.5 || fattore > 2
             ? `<p class="avviso">Scostamento ampio dalla dose originale: tempi di cottura e dimensioni dei pezzi possono richiedere aggiustamenti.</p>`
             : "";
@@ -541,7 +544,7 @@
               <div><span>${esc(r.porzioni.nome)}</span><strong>${nf(0).format(pezzi)}</strong></div>
               <div><span>Fattore</span><strong>× ${fattore.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>
             </div>
-            <p class="base">Riferimento: ${r.porzioni.n} ${esc(r.porzioni.nome)}</p>${avviso}`;
+            <p class="base">Riferimento: ${esc(contaPezzi(r.porzioni, r.porzioni.n))}</p>${avviso}`;
         } else {
           esito.innerHTML = `<p class="avviso">Inserisci un numero valido: nel frattempo sono mostrate le dosi originali.</p>`;
         }

@@ -12,6 +12,8 @@
  *                   { forma: "rettangolare", lunghezza: 30, larghezza: 20 }
  *                   { forma: "quadrata", lato: 24 }
  *                 ometti `stampo` se la ricetta non va scalata per superficie
+ *   porzioni      in alternativa allo stampo: { n: 12, nome: "pezzi", singolare?: "pezzo" }
+ *                 `singolare` fa scrivere "1 tortino" invece di "1 tortini"
  *   ingredienti   { id, nome, q, unita, nota?, prefisso?, sotto?: [ ...stessa forma ] }
  *                 se c'è `sotto`, il totale è calcolato come somma delle voci interne
  *   derivati      facoltativo: quantità calcolate dalle dosi già scalate, usabili come {id}
@@ -1723,4 +1725,794 @@ window.RICETTARIO.ricette.push({
     ],
   };
   for (const r of window.RICETTARIO.ricette) if (!r.semplice && S[r.id]) r.semplice = S[r.id];
+})();
+
+/* Dolci senza zucchero portati dal Protocollo SOFIA (aggiunti lì il 17 dicembre 2026):
+   torte con farina 00, eritritolo e stevia, due monoporzioni e una sbriciolata */
+(() => {
+  const R = window.RICETTARIO;
+  const ERITRITOLO = "Se lo hai granulare, riducilo in polvere nel frullatore o nel macinacaffè: i cristalli interi si sciolgono male e restano croccanti nella mollica. Dolcifica circa il 70% dello zucchero; in quantità abbondanti può gonfiare, perciò meglio una fetta alla volta.";
+  const STEVIA = "La stevia pura è circa 200-300 volte più dolce dello zucchero: ne basta una punta, e una punta in più lascia un retrogusto amaro, di liquirizia. Con un dolcificante già pronto di eritritolo e stevia, usa al posto di entrambi la quantità che la confezione indica per lo zucchero equivalente.";
+  const OLIO = "Un olio delicato non copre i profumi del dolce. Tieni da parte un velo d’olio per le pareti dello stampo.";
+  const LIEVITO = "Mezza bustina da 16 g.";
+  const NOTA_NUTRI = "I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato e la stevia non apporta calorie. Con la farina 00 il dolce non è chetogenico, ma resta senza zuccheri aggiunti. I valori per 100 g restano validi anche se cambi stampo; le cifre sono stime calcolate sui valori medi degli ingredienti.";
+  const FRIGGITRICE_STAMPO = "Nel cestello entra in genere uno stampo da 18 cm: imposta questa misura nel calcolatore, che riduce le dosi a circa due terzi.";
+
+  R.ricette.push(
+    /* ---------- Torta soffice agli agrumi con farina 00 ---------- */
+    {
+      id: "torta-soffice-agrumi-farina",
+      titolo: "Torta soffice agli agrumi con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 22 },
+      descrizione: "Torta soffice senza zucchero, con farina 00, uova separate e albumi montati, profumata di scorza di limone e d’arancia. Eritritolo e una punta di stevia sostituiscono lo zucchero. È la sorella non chetogenica della torta alle mandorle: più leggera nei grassi, ma con circa 12 g di carboidrati netti per fetta. Nello stampo da 22 cm se ne ricavano 10 fette da circa 54 g.",
+      tempi: { preparazione: "30 min + 35-40 min di cottura", riposo: "30 min per portare le uova a temperatura ambiente + almeno 1 ora di raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie (circa 55 g senza guscio ciascuno), a temperatura ambiente", q: 5, unita: "uovo", intero: true, nota: "Vanno separate: i tuorli legano l’impasto, gli albumi montati gli danno leggerezza. Separale ancora fredde, perché il tuorlo freddo si rompe meno facilmente, poi lasciale a temperatura ambiente." },
+        { id: "farina", nome: "Farina 00", q: 150, unita: "g" },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 60, unita: "g", nota: "Un terzo va nei tuorli, il resto negli albumi. " + ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 75, unita: "g", nota: OLIO },
+        { id: "acqua", nome: "Acqua", q: 50, unita: "g", nota: "Ammorbidisce la crema di tuorli, che con la farina 00 e senza zucchero verrebbe troppo soda." },
+        { id: "succo", nome: "Succo di limone filtrato", q: 25, unita: "g", nota: "È il succo di circa mezzo limone: spremi lo stesso di cui grattugi la scorza." },
+        { id: "limone", nome: "non trattato, solo la scorza grattugiata", q: 1, unita: "limone", intero: true },
+        { id: "arancia", nome: "non trattata, solo la scorza grattugiata", q: 1, unita: "arancia", intero: true, nota: "Grattugia soltanto la parte colorata: quella bianca sottostante è amara." },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      derivati: [
+        { id: "eritritolo_tuorli", unita: "g", calcola: (m) => m.eritritolo.q / 3 },
+        { id: "eritritolo_albumi", unita: "g", calcola: (m) => m.eritritolo.q - m.eritritolo_tuorli.q }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 54 g)",
+        peso: 54,
+        valori: { energia: 155, grassi: 10.0, saturi: 1.9, carboidrati: 11.9, zuccheri: 0.5, polioli: 6.0, fibre: 0.3, proteine: 5.1, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 535 g da cotta, divisa in 10 fette. " + NOTA_NUTRI
+      },
+      approfondimento: "La struttura è quella di una chiffon semplificata. I tuorli, montati con un terzo dell’eritritolo, emulsionano l’olio e l’acqua e accolgono la farina in una crema morbida; gli albumi, montati con il resto, formano la schiuma che solleva la torta e che va incorporata senza smontarla. Il glutine della farina 00 fissa poi la struttura in cottura, ed è per questo che la mollica regge meglio di quella senza farina. L’eritritolo, a differenza dello zucchero, non caramellizza e non trattiene l’umidità: la superficie resta chiara, sicché la cottura si giudica con lo stecchino e non dal colore, e la torta si asciuga un po’ prima di una tradizionale. La stevia completa la dolcezza, perché l’eritritolo da solo, a queste dosi, addolcisce meno dello zucchero; ma va dosata con mano leggera, perché in eccesso diventa amara.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Separa {uovo} e lascia tuorli e albumi a temperatura ambiente per mezz’ora. Accendi il forno statico a 170 °C, fodera il fondo dello stampo con carta forno e ungi le pareti." },
+            { titolo: "Polveri", testo: "Setaccia {farina} di farina con {lievito} di lievito e {sale} di sale." },
+            { titolo: "Tuorli", testo: "Monta i tuorli con {eritritolo_tuorli} di eritritolo e {stevia} di stevia per 3-4 minuti. Versa a filo {olio} di olio, poi {acqua} d’acqua, {succo} di succo di limone e la scorza di {limone} e di {arancia}. Unisci le polveri." },
+            { titolo: "Albumi", testo: "Con le fruste pulite monta gli albumi, aggiungendo {eritritolo_albumi} di eritritolo un cucchiaio alla volta, fino a punte morbide e lucide." },
+            { titolo: "Unire", testo: "Mescola un quarto degli albumi all’impasto, poi incorpora il resto in due volte, dal basso verso l’alto." },
+            { titolo: "Cuocere", testo: "Cuoci per 35-40 minuti senza aprire il forno nei primi 25, finché lo stecchino esce asciutto. Lasciala 10 minuti nel forno spento e socchiuso, poi falla raffreddare prima di tagliarla." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Separare le uova", testo: "Separa {uovo} ancora fredde di frigorifero: gli albumi in una ciotola ampia di vetro o d’acciaio, perfettamente pulita e asciutta, i tuorli in un’altra. Basta una traccia di tuorlo o di grasso a impedire agli albumi di montare. Copri le ciotole e lasciale a temperatura ambiente per mezz’ora: gli albumi non più freddi montano più in fretta e di più." },
+            { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 170 °C. Fodera il fondo dello stampo a cerniera con un disco di carta forno, chiudendolo fra la base e l’anello, e ungi le pareti con un velo d’olio steso con la carta da cucina." },
+            { titolo: "Polveri e agrumi", testo: "Setaccia insieme {farina} di farina, {lievito} di lievito e {sale} di sale. Grattugia la scorza di {limone} e di {arancia}, soltanto la parte colorata, e spremi e filtra {succo} di succo di limone, tenendone da parte mezzo cucchiaino per gli albumi." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare i tuorli", testo: "Aggiungi ai tuorli {eritritolo_tuorli} di eritritolo e {stevia} di stevia e montali con le fruste elettriche a velocità media per 3-4 minuti, finché sono chiari, gonfi e cremosi." },
+            { titolo: "Liquidi", testo: "Senza fermare le fruste versa {olio} di olio a filo sottile, come per una maionese, perché l’emulsione non si separi. Aggiungi poi {acqua} d’acqua, il succo di limone e le scorze." },
+            { titolo: "Polveri", testo: "Unisci le polveri in due volte e incorporale con una spatola, solo finché non vedi più farina asciutta. Mescolare a lungo svilupperebbe il glutine e renderebbe la torta gommosa." },
+            { titolo: "Pulire le fruste", testo: "Lava le fruste con acqua calda e detersivo e asciugale con cura: anche un velo di tuorlo impedirebbe agli albumi di montare." },
+            { titolo: "Montare gli albumi", testo: "Monta gli albumi con il mezzo cucchiaino di succo tenuto da parte, partendo a velocità media. Quando sono bianchi e spumosi passa alla velocità alta e aggiungi {eritritolo_albumi} di eritritolo un cucchiaio alla volta. Fermati quando la schiuma è lucida e, sollevando le fruste, forma punte che si piegano appena in cima: di solito bastano 4-6 minuti. Albumi troppo sodi diventano granulosi e si incorporano male." },
+            { titolo: "Incorporare", testo: "Mescola con decisione un quarto degli albumi all’impasto, per ammorbidirlo. Aggiungi il resto in due volte e incorporalo con la spatola, con movimenti lenti dal basso verso l’alto, ruotando la ciotola a ogni passata. Fermati appena spariscono le striature bianche." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Infornare", testo: "Versa l’impasto nello stampo, livellalo con delicatezza e batti lo stampo una volta sul piano, per far salire le bolle più grosse. Inforna subito." },
+            { titolo: "Cuocere", testo: "Cuoci a 170 °C per 35-40 minuti, senza aprire il forno nei primi 25: un colpo d’aria fredda, quando la struttura non si è ancora fissata, fa abbassare la torta. La superficie resterà piuttosto chiara, perché l’eritritolo non caramellizza." },
+            { titolo: "Prova di cottura", testo: "È pronta quando, premuta al centro, torna su e lo stecchino esce asciutto. Se esce umido, prosegui a intervalli di 3 minuti." },
+            { titolo: "Raffreddare", testo: "Spegni e lascia la torta nel forno con lo sportello socchiuso per 10 minuti: il passaggio graduale al freddo ne limita il calo. Poi falla raffreddare del tutto su una gratella prima di sformarla e tagliarla in 10 fette." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: FRIGGITRICE_STAMPO + " Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Prepara l’impasto allo stesso modo e cuoci a 155 °C per 30-35 minuti, senza aprire il cestello nei primi 20. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene sui bordi, perché l’aria non lo sollevi." },
+            { titolo: "Raffreddare", testo: "Lasciala 10 minuti nel cestello a friggitrice spenta, poi falla raffreddare del tutto prima di sformarla." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Sotto una campana di vetro per 2 giorni, oppure in frigorifero, ben chiusa, per 4 giorni, togliendola mezz’ora prima di servirla. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Bassa e compatta", testo: "Gli albumi si sono smontati mentre li incorporavi, oppure erano troppo sodi. La volta successiva fermati alle punte morbide e incorporali con movimenti più lenti." },
+            { titolo: "Sgonfia al centro", testo: "Era poco cotta, o il forno è stato aperto troppo presto. Prolunga la cottura finché lo stecchino esce asciutto." },
+            { titolo: "Retrogusto amaro", testo: "C’era troppa stevia: la volta successiva usane meno della punta, oppure aumenta l’eritritolo di 10-15 g e togli la stevia." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Torta soffice al cacao ---------- */
+    {
+      id: "torta-soffice-cacao-eritritolo",
+      titolo: "Torta soffice al cacao con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 22 },
+      descrizione: "Torta al cacao senza zucchero e senza burro, con uova intere montate a lungo e cacao sciolto nell’acqua calda, che rende la mollica umida e il profumo più intenso. Eritritolo e una punta di stevia sostituiscono lo zucchero. Nello stampo da 22 cm se ne ricavano 10 fette da circa 52 g, con circa 10 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "20 min + 30-35 min di cottura", riposo: "15 min nello stampo + raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie, a temperatura ambiente", q: 4, unita: "uovo", intero: true, nota: "Si montano intere, quindi devono essere a temperatura ambiente: da fredde montano molto meno. Se le hai appena tolte dal frigorifero, tienile 10 minuti in una ciotola d’acqua tiepida." },
+        { id: "farina", nome: "Farina 00", q: 120, unita: "g" },
+        { id: "cacao", nome: "Cacao amaro in polvere", q: 30, unita: "g", nota: "Più è scuro e di qualità, più la torta sa di cioccolato. Il cacao è fra gli alimenti più ricchi di nichel." },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 70, unita: "g", nota: ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 60, unita: "g", nota: OLIO },
+        { id: "acqua", nome: "Acqua calda", q: 120, unita: "g", nota: "Va appena tolta dal bollitore: scioglie il cacao e ne sprigiona l’aroma." },
+        { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 52 g)",
+        peso: 52,
+        valori: { energia: 136, grassi: 8.6, saturi: 1.9, carboidrati: 9.9, zuccheri: 0.4, polioli: 7.0, fibre: 1.2, proteine: 4.7, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 525 g da cotta, divisa in 10 fette. " + NOTA_NUTRI
+      },
+      approfondimento: "Qui le uova non si separano ma si montano intere, a lungo, come per un pan di Spagna: la leggerezza viene tutta dall’aria incorporata in quei 8-10 minuti, e il lievito la completa. Il cacao sciolto nell’acqua calda fa due cose. Libera gli aromi che, in polvere, restano chiusi, e si idrata prima di entrare nell’impasto: aggiunto secco assorbirebbe l’umidità della mollica e la renderebbe asciutta. La crema va però lasciata intiepidire, perché da calda smonterebbe le uova. L’olio, al posto del burro, mantiene la torta morbida anche fredda, dato che non indurisce a temperatura ambiente.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 170 °C, fodera il fondo dello stampo e ungi le pareti. Sciogli {cacao} di cacao in {acqua} d’acqua calda e lascia intiepidire." },
+            { titolo: "Polveri", testo: "Setaccia {farina} di farina con {lievito} di lievito e {sale} di sale." },
+            { titolo: "Uova", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 8-10 minuti, finché il composto scrive." },
+            { titolo: "Liquidi", testo: "A velocità bassa versa {olio} di olio a filo, poi la crema di cacao e {vaniglia} di vaniglia." },
+            { titolo: "Polveri", testo: "Incorpora le polveri in tre volte con la spatola, dal basso verso l’alto." },
+            { titolo: "Cuocere", testo: "Cuoci per 30-35 minuti, finché lo stecchino esce asciutto o con qualche briciola umida. Lasciala 15 minuti nello stampo, poi sformala." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 170 °C. Fodera il fondo dello stampo a cerniera con carta forno e ungi le pareti con un velo d’olio." },
+            { titolo: "Crema di cacao", testo: "In una ciotolina versa {cacao} di cacao e aggiungi poco alla volta {acqua} d’acqua calda, mescolando con una frusta fino a una crema liscia e lucida, senza grumi. Lasciala intiepidire mentre prepari il resto." },
+            { titolo: "Polveri", testo: "Setaccia insieme {farina} di farina, {lievito} di lievito e {sale} di sale." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare le uova", testo: "In una ciotola capiente monta {uovo} intere con {eritritolo} di eritritolo e {stevia} di stevia, a velocità alta, per 8-10 minuti. Sono pronte quando il composto è chiaro, ha almeno triplicato il volume e, sollevando le fruste, ricade a nastro lasciando una traccia che resta in superficie per qualche secondo." },
+            { titolo: "Liquidi", testo: "Abbassa la velocità e versa {olio} di olio a filo sottile. Aggiungi la crema di cacao, ormai tiepida, e {vaniglia} di vaniglia, e smetti di montare appena sono amalgamate." },
+            { titolo: "Polveri", testo: "Unisci le polveri in tre volte con una spatola, con movimenti lenti dal basso verso l’alto, ruotando la ciotola. Fermati appena non vedi più farina: l’impasto deve restare gonfio." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Cuocere", testo: "Versa nello stampo, livella e inforna subito. Cuoci a 170 °C per 30-35 minuti, senza aprire il forno nei primi 20." },
+            { titolo: "Prova di cottura", testo: "Il colore scuro del cacao non aiuta a giudicare: affidati allo stecchino, che deve uscire asciutto o con qualche briciola umida, non bagnato. Una torta al cacao cotta troppo diventa asciutta in fretta." },
+            { titolo: "Raffreddare", testo: "Lasciala 15 minuti nello stampo, poi passa un coltello lungo il bordo, aprila e falla raffreddare su una gratella. In superficie, se vuoi, una spolverata di eritritolo a velo al posto dello zucchero a velo." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: FRIGGITRICE_STAMPO + " Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 155 °C per 25-30 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene sui bordi. È pronta quando lo stecchino esce asciutto o con qualche briciola umida." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Sotto una campana di vetro per 3 giorni. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Bassa e pesante", testo: "Le uova non erano montate abbastanza, oppure la crema di cacao era ancora calda e le ha smontate. Montale più a lungo, finché il composto scrive, e aspetta che la crema sia tiepida." },
+            { titolo: "Asciutta", testo: "La cottura è stata troppo lunga: la volta successiva sforna appena lo stecchino esce con qualche briciola umida." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Torta allo yogurt greco e mirtilli ---------- */
+    {
+      id: "torta-yogurt-greco-mirtilli",
+      titolo: "Torta allo yogurt greco e mirtilli con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 22 },
+      descrizione: "Torta morbida e umida senza zucchero, con yogurt greco nell’impasto, mirtilli interi e scorza di limone. Eritritolo e una punta di stevia sostituiscono lo zucchero. Nello stampo da 22 cm se ne ricavano 10 fette da circa 64 g, con circa 16 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "20 min + 40-45 min di cottura", riposo: "15 min nello stampo + raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie, a temperatura ambiente", q: 3, unita: "uovo", intero: true },
+        { id: "yogurt", nome: "Yogurt greco bianco", q: 170, unita: "g", nota: "È un vasetto grande. Toglilo dal frigorifero insieme alle uova: freddo irrigidirebbe l’olio e appesantirebbe l’impasto." },
+        { id: "farina", nome: "Farina 00", q: 180, unita: "g", nota: "Tienine da parte un cucchiaio per infarinare i mirtilli." },
+        { id: "mirtilli", nome: "Mirtilli, freschi o surgelati", q: 125, unita: "g", nota: "È una vaschetta. Quelli surgelati si usano senza scongelarli, altrimenti perdono il succo e colorano l’impasto di viola. Vanno bene anche lamponi o fragole a pezzetti." },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 60, unita: "g", nota: ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 50, unita: "g", nota: OLIO },
+        { id: "limone", nome: "non trattato, solo la scorza grattugiata", q: 1, unita: "limone", intero: true },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 64 g)",
+        peso: 64,
+        valori: { energia: 147, grassi: 6.9, saturi: 1.4, carboidrati: 15.7, zuccheri: 2.1, polioli: 6.0, fibre: 0.7, proteine: 5.8, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 645 g da cotta, divisa in 10 fette, con yogurt greco al 2% di grassi. " + NOTA_NUTRI
+      },
+      approfondimento: "Lo yogurt greco sostituisce una parte del grasso e porta proteine e acidità: le proteine aiutano la mollica a restare umida anche il giorno dopo, e l’acidità reagisce con il lievito dando una spinta in più alla lievitazione. Le uova si montano solo 5 minuti, perché qui la leggerezza dipende soprattutto dal lievito: l’impasto, appesantito da yogurt e frutta, non conserverebbe comunque tutta l’aria di una montata lunga. I mirtilli si infarinano perché la farina crea attorno a loro una pellicola che li trattiene nell’impasto mentre cuoce: senza, scenderebbero sul fondo.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 170 °C, fodera il fondo dello stampo e ungi le pareti. Setaccia {farina} di farina con {lievito} di lievito e {sale} di sale e tienine da parte un cucchiaio." },
+            { titolo: "Uova", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti. A velocità bassa versa {olio} di olio a filo, poi {yogurt} di yogurt e la scorza di {limone}." },
+            { titolo: "Polveri e mirtilli", testo: "Incorpora le polveri con la spatola. Infarina {mirtilli} di mirtilli con il cucchiaio tenuto da parte e uniscili delicatamente." },
+            { titolo: "Cuocere", testo: "Cuoci per 40-45 minuti, finché lo stecchino, infilato dove non ci sono mirtilli, esce asciutto. Lasciala 15 minuti nello stampo, poi sformala." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 170 °C. Fodera il fondo dello stampo a cerniera con carta forno e ungi le pareti con un velo d’olio." },
+            { titolo: "Polveri", testo: "Setaccia insieme {farina} di farina, {lievito} di lievito e {sale} di sale, e tieni da parte in una ciotolina un cucchiaio della miscela." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare le uova", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti, finché sono chiare e spumose." },
+            { titolo: "Olio e yogurt", testo: "A velocità bassa versa {olio} di olio a filo, poi aggiungi {yogurt} di yogurt a cucchiaiate e la scorza grattugiata di {limone}, solo la parte gialla." },
+            { titolo: "Polveri", testo: "Unisci le polveri in due volte con una spatola, solo finché non vedi più farina asciutta: un impasto lavorato troppo dà una torta gommosa." },
+            { titolo: "Mirtilli", testo: "Passa {mirtilli} di mirtilli nel cucchiaio di farina tenuto da parte, rigirandoli finché sono velati, e incorporali con due o tre passate di spatola, senza schiacciarli." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Cuocere", testo: "Versa nello stampo, livella e cuoci a 170 °C per 40-45 minuti. Se dopo 30 minuti la superficie è già dorata, coprila con un foglio d’alluminio." },
+            { titolo: "Prova di cottura", testo: "Infila lo stecchino in un punto senza mirtilli: un mirtillo scoppiato lo bagnerebbe anche a torta cotta. Deve uscire asciutto." },
+            { titolo: "Raffreddare", testo: "Lasciala 15 minuti nello stampo, poi sformala e falla raffreddare su una gratella." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: FRIGGITRICE_STAMPO + " Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 155 °C per 35-40 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene sui bordi. È pronta quando lo stecchino, infilato dove non ci sono mirtilli, esce asciutto." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Per lo yogurt e la frutta va in frigorifero, ben chiusa, per 3 giorni; toglila mezz’ora prima di servirla. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Mirtilli sul fondo", testo: "Non erano infarinati, oppure l’impasto era troppo fluido. Infarinali bene e, se l’impasto ti sembra molle, aggiungi un cucchiaio di farina." },
+            { titolo: "Umida al centro", testo: "Era poco cotta: lo yogurt e la frutta allungano i tempi. Prosegui a intervalli di 5 minuti, coprendo con l’alluminio." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Torta di mele e cannella ---------- */
+    {
+      id: "torta-mele-cannella-eritritolo",
+      titolo: "Torta di mele e cannella con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 22 },
+      descrizione: "Torta di mele senza zucchero, con una mela a cubetti nell’impasto e una a fettine disposte a raggiera in superficie, yogurt greco e cannella. Eritritolo e una punta di stevia sostituiscono lo zucchero. Nello stampo da 22 cm se ne ricavano 10 fette da circa 68 g, con circa 16-17 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "25 min + 40-45 min di cottura", riposo: "15 min nello stampo + raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie, a temperatura ambiente", q: 3, unita: "uovo", intero: true },
+        { id: "farina", nome: "Farina 00", q: 160, unita: "g" },
+        { id: "mele", nome: "medie (circa 300 g da sbucciate)", q: 2, unita: "mela", unitaPlurale: "mele", intero: true, nota: "Meglio mele con un po’ di acidità, come Granny Smith o renette: tengono la forma in cottura e danno più gusto a una torta senza zucchero." },
+        { id: "succo", nome: "Succo di limone", q: 20, unita: "g", nota: "Il succo di circa mezzo limone: impedisce alle mele tagliate di annerire." },
+        { id: "yogurt", nome: "Yogurt greco bianco", q: 80, unita: "g" },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 60, unita: "g", nota: ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 50, unita: "g", nota: OLIO },
+        { id: "cannella", nome: "di cannella in polvere, più un pizzico per la superficie", q: 1, unita: "cucchiaino" },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 68 g)",
+        peso: 68,
+        valori: { energia: 144, grassi: 6.8, saturi: 1.3, carboidrati: 16.5, zuccheri: 4.0, polioli: 6.0, fibre: 1.0, proteine: 4.7, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 680 g da cotta, divisa in 10 fette. Gli zuccheri sono quelli naturali delle mele. " + NOTA_NUTRI
+      },
+      approfondimento: "Le mele si usano in due modi perché svolgono due compiti. I cubetti, mescolati all’impasto, cedono umidità in cottura e rendono la mollica morbida; le fettine in superficie, sovrapposte a raggiera, cuociono quasi al vapore della torta sottostante e danno l’aspetto classico. Senza zucchero la superficie si colora poco, perché l’eritritolo non caramellizza: il colore pallido è normale, e la cottura si verifica con lo stecchino. Lo yogurt greco sostituisce una parte dell’olio e, con la sua acidità, rinforza l’azione del lievito.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 175 °C, fodera il fondo dello stampo e ungi le pareti. Sbuccia {mele}: una a cubetti piccoli, l’altra a fettine sottili, e bagnale con {succo} di succo di limone." },
+            { titolo: "Polveri", testo: "Setaccia {farina} di farina con {lievito} di lievito, {cannella} di cannella e {sale} di sale." },
+            { titolo: "Impasto", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti. Versa a filo {olio} di olio, aggiungi {yogurt} di yogurt, poi le polveri e i cubetti di mela." },
+            { titolo: "Cuocere", testo: "Versa nello stampo, disponi sopra le fettine a raggiera e spolvera di cannella. Cuoci per 40-45 minuti, finché lo stecchino esce asciutto. Lasciala 15 minuti nello stampo." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 175 °C. Fodera il fondo dello stampo a cerniera con carta forno e ungi le pareti con un velo d’olio." },
+            { titolo: "Mele", testo: "Sbuccia {mele} e togli il torsolo. Taglia la prima a cubetti di circa 1 cm e la seconda a fettine sottili, di 2-3 mm, tenendole separate. Bagna entrambe con {succo} di succo di limone e mescolale, perché non anneriscano mentre prepari l’impasto." },
+            { titolo: "Polveri", testo: "Setaccia insieme {farina} di farina, {lievito} di lievito, {cannella} di cannella e {sale} di sale." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare le uova", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti, finché sono chiare e spumose." },
+            { titolo: "Olio e yogurt", testo: "A velocità bassa versa {olio} di olio a filo, poi aggiungi {yogurt} di yogurt a cucchiaiate." },
+            { titolo: "Polveri e mele", testo: "Unisci le polveri in due volte con una spatola, solo finché non vedi più farina asciutta. Aggiungi i cubetti di mela, scolati dal succo in eccesso, e distribuiscili con poche passate." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Decorare", testo: "Versa l’impasto nello stampo e livellalo. Disponi sopra le fettine di mela a raggiera, partendo dal bordo e sovrapponendole leggermente, poi chiudi il centro con le fettine più piccole. Spolvera con un pizzico di cannella." },
+            { titolo: "Cuocere", testo: "Cuoci a 175 °C per 40-45 minuti. La superficie resterà piuttosto chiara: è normale, perché senza zucchero non si caramellizza. Se i bordi delle mele scuriscono troppo, copri con l’alluminio." },
+            { titolo: "Prova di cottura", testo: "Infila lo stecchino al centro, fra due fettine: deve uscire asciutto." },
+            { titolo: "Raffreddare", testo: "Lasciala 15 minuti nello stampo, poi sformala e falla raffreddare su una gratella." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: FRIGGITRICE_STAMPO + " Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 160 °C per 35-40 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene sui bordi. È pronta quando lo stecchino, infilato al centro, esce asciutto." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Sotto una campana di vetro per 2 giorni, oppure in frigorifero, ben chiusa, per 4. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Umida sotto le mele", testo: "Le mele erano molto succose o tagliate troppo spesse. La volta successiva scolale bene dal succo di limone e prolunga la cottura di 5 minuti." },
+            { titolo: "Poco dolce", testo: "Le mele erano molto acide. Puoi aumentare l’eritritolo di 10-15 g, senza aggiungere altra stevia." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Torta di carote, arancia e cannella ---------- */
+    {
+      id: "torta-carote-arancia-eritritolo",
+      titolo: "Torta di carote, arancia e cannella con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 22 },
+      descrizione: "Torta di carote senza zucchero, con un po’ di mandorle tritate, scorza d’arancia e cannella. Eritritolo e una punta di stevia sostituiscono lo zucchero. Il giorno dopo è ancora più buona. Nello stampo da 22 cm se ne ricavano 10 fette da circa 56 g, con circa 14 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "25 min + 40-45 min di cottura", riposo: "15 min nello stampo + raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie, a temperatura ambiente", q: 3, unita: "uovo", intero: true },
+        { id: "carote", nome: "Carote, pesate da pulite", q: 200, unita: "g", nota: "Circa 3 carote medie. Grattugiate con i fori fini si sciolgono nella mollica; con quelli grossi restano a filamenti." },
+        { id: "farina", nome: "Farina 00", q: 160, unita: "g" },
+        { id: "mandorle", nome: "Mandorle tritate finemente (o farina di mandorle)", q: 30, unita: "g", nota: "Danno sapore e una mollica più morbida. Le mandorle sono fra gli alimenti ricchi di nichel." },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 60, unita: "g", nota: ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 60, unita: "g", nota: OLIO },
+        { id: "arancia", nome: "non trattata, solo la scorza grattugiata", q: 1, unita: "arancia", intero: true },
+        { id: "cannella", nome: "di cannella in polvere", q: 1, unita: "cucchiaino" },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 56 g)",
+        peso: 56,
+        valori: { energia: 156, grassi: 9.2, saturi: 1.5, carboidrati: 14.2, zuccheri: 2.0, polioli: 6.0, fibre: 1.5, proteine: 4.7, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 555 g da cotta, divisa in 10 fette. " + NOTA_NUTRI
+      },
+      approfondimento: "Le carote grattugiate fini sono l’ingrediente che tiene umida la torta: in cottura cedono lentamente la loro acqua alla mollica, e continuano a farlo anche nelle ore successive, sicché il giorno dopo la torta è più morbida e compatta che appena sfornata. Le mandorle tritate aggiungono grassi buoni e una consistenza meno elastica di quella data dalla sola farina. Senza zucchero la dolcezza percepita dipende molto dagli aromi: la scorza d’arancia e la cannella fanno sembrare la torta più dolce di quanto sia.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 175 °C, fodera il fondo dello stampo e ungi le pareti. Grattugia fini {carote} di carote." },
+            { titolo: "Polveri", testo: "Mescola {farina} di farina, {mandorle} di mandorle, {lievito} di lievito, {cannella} di cannella e {sale} di sale." },
+            { titolo: "Impasto", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti. Versa a filo {olio} di olio, aggiungi le carote e la scorza di {arancia}, poi le polveri." },
+            { titolo: "Cuocere", testo: "Cuoci per 40-45 minuti, finché lo stecchino esce asciutto. Lasciala 15 minuti nello stampo, poi sformala." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 175 °C. Fodera il fondo dello stampo a cerniera con carta forno e ungi le pareti con un velo d’olio." },
+            { titolo: "Carote", testo: "Pela {carote} di carote, togli le estremità e grattugiale con la grattugia a fori fini. Non strizzarle: il loro succo serve alla mollica." },
+            { titolo: "Polveri", testo: "In una ciotola mescola con una frusta {farina} di farina, {mandorle} di mandorle, {lievito} di lievito, {cannella} di cannella e {sale} di sale." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare le uova", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 5 minuti, finché sono chiare e spumose." },
+            { titolo: "Olio e carote", testo: "A velocità bassa versa {olio} di olio a filo, poi aggiungi le carote e la scorza grattugiata di {arancia}, solo la parte colorata." },
+            { titolo: "Polveri", testo: "Unisci le polveri in due volte con una spatola, solo finché non vedi più farina asciutta." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Cuocere", testo: "Versa nello stampo, livella e cuoci a 175 °C per 40-45 minuti. Se dopo 30 minuti la superficie è già scura, coprila con l’alluminio." },
+            { titolo: "Prova di cottura", testo: "È pronta quando lo stecchino esce asciutto: le carote la tengono umida anche a cottura completa, quindi non sfornarla prima." },
+            { titolo: "Raffreddare", testo: "Lasciala 15 minuti nello stampo, poi sformala e falla raffreddare su una gratella. Se puoi, aspetta il giorno dopo per tagliarla." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: FRIGGITRICE_STAMPO + " Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 160 °C per 35-40 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene sui bordi. È pronta quando lo stecchino esce asciutto." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Sotto una campana di vetro per 3 giorni, oppure in frigorifero, ben chiusa, per 5. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Umida e pesante al centro", testo: "Era poco cotta, oppure le carote erano grattugiate grosse e hanno ceduto troppa acqua tutta insieme. Usa i fori fini e prolunga la cottura." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Ciambella marmorizzata ---------- */
+    {
+      id: "ciambella-marmorizzata-eritritolo",
+      titolo: "Ciambella marmorizzata vaniglia e cacao con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 24 },
+      descrizione: "Ciambella soffice senza zucchero e senza burro, con le venature di cacao su un impasto alla vaniglia. Eritritolo e una punta di stevia sostituiscono lo zucchero. Le dosi sono per uno stampo a ciambella da 22-24 cm; con uno di altra misura imposta nel calcolatore il diametro esterno. Se ne ricavano 12 fette da circa 49 g, con circa 13 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "25 min + 35-40 min di cottura", riposo: "15 min nello stampo + raffreddamento" },
+      ingredienti: [
+        { id: "uovo", nome: "medie, a temperatura ambiente", q: 4, unita: "uovo", intero: true, nota: "Si montano intere: da fredde montano molto meno." },
+        { id: "farina", nome: "Farina 00, più un cucchiaio per lo stampo", q: 200, unita: "g" },
+        { id: "cacao", nome: "Cacao amaro in polvere", q: 15, unita: "g" },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 70, unita: "g", nota: ERITRITOLO },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere (circa 0,1 g)", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 60, unita: "g", nota: OLIO },
+        {
+          id: "acqua",
+          nome: "Acqua (totale)",
+          unita: "g",
+          sotto: [
+            { id: "acqua_impasto", nome: "per l’impasto", q: 90, unita: "g" },
+            { id: "acqua_cacao", nome: "calda, per il cacao", q: 30, unita: "g" }
+          ]
+        },
+        { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 10, unita: "g", nota: "Circa due terzi di bustina da 16 g." },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 49 g)",
+        peso: 49,
+        valori: { energia: 132, grassi: 7.0, saturi: 1.4, carboidrati: 13.2, zuccheri: 0.4, polioli: 5.8, fibre: 0.7, proteine: 4.4, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 22-24 cm, che pesa circa 585 g da cotta, divisa in 12 fette. " + NOTA_NUTRI
+      },
+      approfondimento: "Un solo impasto diventa due: un terzo si colora con la crema di cacao, il resto resta alla vaniglia. Il cacao va sciolto prima nell’acqua calda perché, aggiunto in polvere, asciugherebbe la parte scura e la renderebbe più compatta di quella chiara; così invece le due parti hanno la stessa consistenza e cuociono allo stesso modo. Le venature nascono dal versare i due impasti a cucchiaiate alternate e dal passare lo stecchino una sola volta: ogni passata in più mescola i colori, finché le venature si confondono in un marrone uniforme.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 170 °C, ungi lo stampo e spolveralo di farina. Sciogli {cacao} di cacao in {acqua_cacao} d’acqua calda." },
+            { titolo: "Impasto", testo: "Monta {uovo} con {eritritolo} di eritritolo e {stevia} di stevia per 8-10 minuti. Versa a filo {olio} di olio, poi {acqua_impasto} d’acqua e {vaniglia} di vaniglia. Incorpora {farina} di farina setacciata con {lievito} di lievito e {sale} di sale." },
+            { titolo: "Marmorizzare", testo: "Mescola un terzo dell’impasto con la crema di cacao. Versa i due impasti a cucchiaiate alternate e passa una sola volta uno stecchino a zig-zag." },
+            { titolo: "Cuocere", testo: "Cuoci per 35-40 minuti, finché lo stecchino esce asciutto. Lasciala 15 minuti nello stampo, poi rovesciala." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Forno e stampo", testo: "Accendi il forno statico a 170 °C. Ungi bene lo stampo a ciambella con l’olio, anche intorno al foro centrale, spolveralo con un cucchiaio di farina e capovolgilo battendolo, per eliminare quella in eccesso." },
+            { titolo: "Crema di cacao", testo: "Sciogli {cacao} di cacao in {acqua_cacao} d’acqua calda, mescolando fino a una crema liscia." },
+            { titolo: "Polveri", testo: "Setaccia insieme {farina} di farina, {lievito} di lievito e {sale} di sale." }
+          ]
+        },
+        {
+          titolo: "Impasto",
+          passi: [
+            { titolo: "Montare le uova", testo: "Monta {uovo} intere con {eritritolo} di eritritolo e {stevia} di stevia, a velocità alta, per 8-10 minuti, finché il composto è chiaro, gonfio e ricade a nastro." },
+            { titolo: "Liquidi", testo: "A velocità bassa versa {olio} di olio a filo, poi {acqua_impasto} d’acqua e {vaniglia} di vaniglia." },
+            { titolo: "Polveri", testo: "Unisci le polveri in tre volte con una spatola, dal basso verso l’alto, senza smontare il composto." },
+            { titolo: "Dividere", testo: "Sposta circa un terzo dell’impasto in un’altra ciotola e mescolalo con la crema di cacao, finché il colore è uniforme." }
+          ]
+        },
+        {
+          titolo: "Cottura",
+          passi: [
+            { titolo: "Marmorizzare", testo: "Versa nello stampo l’impasto chiaro e quello al cacao a cucchiaiate alternate, girando intorno alla ciambella. Poi passa uno stecchino lungo, una sola volta, con un movimento a zig-zag che attraversi tutto lo spessore." },
+            { titolo: "Cuocere", testo: "Cuoci a 170 °C per 35-40 minuti. È pronta quando lo stecchino esce asciutto." },
+            { titolo: "Raffreddare", testo: "Lasciala 15 minuti nello stampo, poi rovesciala su una gratella e falla raffreddare del tutto." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: "Nel cestello entra in genere uno stampo a ciambella da 18 cm: imposta questa misura nel calcolatore. Preriscalda la friggitrice a 160 °C per 5 minuti e prepara lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 155 °C per 30-35 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio fermato bene. È pronta quando lo stecchino esce asciutto." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "Sotto una campana di vetro o in un sacchetto per alimenti per 3 giorni. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Venature sparite", testo: "Lo stecchino è passato più di una volta, oppure i due impasti sono stati mescolati nello stampo. Basta una passata." },
+            { titolo: "Si attacca allo stampo", testo: "Lo stampo non era unto e infarinato in ogni punto, soprattutto intorno al foro, oppure l’hai rovesciata troppo presto o troppo tardi: 15 minuti sono il momento giusto." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Sbriciolata al cacao con ricotta e cioccolato ---------- */
+    {
+      id: "sbriciolata-cacao-ricotta-cioccolato",
+      titolo: "Sbriciolata al cacao con ricotta e cioccolato, con eritritolo e stevia",
+      categoria: "dolci-light",
+      sottocategoria: "Torte",
+      stampo: { forma: "tonda", diametro: 24 },
+      descrizione: "Sbriciolata senza zucchero e senza burro: una base di briciole al cacao fatta con olio e uovo, un ripieno cremoso di ricotta con pezzetti di cioccolato fondente, e altre briciole in superficie. Eritritolo e stevia sostituiscono lo zucchero. Nello stampo da 24 cm se ne ricavano 12 fette da circa 88 g, con circa 24 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "30 min + 30-35 min di cottura", riposo: "30 min perché la ricotta sgoccioli + almeno 2 ore di frigorifero" },
+      ingredienti: [
+        { id: "farina", nome: "Farina 00", q: 300, unita: "g" },
+        { id: "cacao", nome: "Cacao amaro in polvere", q: 25, unita: "g", nota: "Il cacao è fra gli alimenti più ricchi di nichel." },
+        { id: "eritritolo_base", nome: "Eritritolo, per la base", q: 60, unita: "g", nota: "Nella base può restare granulare: le briciole sono croccanti e i cristalli non si notano." },
+        { id: "stevia_base", nome: "di cucchiaino di stevia pura in polvere, per la base", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" },
+        { id: "uovo", nome: "medio", q: 1, unita: "uovo", intero: true },
+        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 90, unita: "g", nota: "Al posto del burro: la base si fa in pochi minuti con le dita, senza aspettare che il burro si ammorbidisca, e resta friabile." },
+        { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
+        { id: "ricotta", nome: "Ricotta vaccina, per il ripieno", q: 500, unita: "g", nota: "Va sgocciolata almeno mezz’ora: il siero in eccesso inzupperebbe la base." },
+        { id: "eritritolo_ripieno", nome: "Eritritolo a velo, per il ripieno", q: 60, unita: "g", nota: "Nel ripieno deve essere a velo, altrimenti resta granuloso nella crema." },
+        { id: "stevia_ripieno", nome: "di cucchiaino di stevia pura in polvere, per il ripieno", q: 1, unita: "punta", unitaPlurale: "punte", intero: true },
+        { id: "cioccolato", nome: "Cioccolato fondente almeno al 70%, per il ripieno", q: 100, unita: "g", nota: "Con un fondente all’85% o al 95% gli zuccheri scendono ancora e il gusto diventa più amaro." }
+      ],
+      nutrizione: {
+        porzione: "Per fetta (circa 88 g)",
+        peso: 88,
+        valori: { energia: 270, grassi: 16.0, saturi: 6.2, carboidrati: 23.6, zuccheri: 4.1, polioli: 10.0, fibre: 2.1, proteine: 7.9, sale: 0.3 },
+        nota: "Stima indicativa per la dose dello stampo da 24 cm, che pesa circa 1.055 g da cotta, divisa in 12 fette, con cioccolato fondente al 70%. È la più ricca di queste torte: conviene considerarla un dolce da occasione. " + NOTA_NUTRI
+      },
+      approfondimento: "La sbriciolata classica si fa con il burro freddo, sfregato con la farina fino a briciole; qui l’olio, sbattuto con l’uovo, fa lo stesso lavoro in pochi minuti: avvolge la farina in modo irregolare, e i grumi che si formano diventano in forno briciole croccanti. La base va compattata, perché deve reggere il ripieno; la copertura invece si sparge senza premere, perché resti friabile. La ricotta sgocciolata è il punto delicato: il suo siero, in forno, passerebbe nella base rendendola molle. Il riposo in frigorifero, infine, non è facoltativo: da tiepido il ripieno è ancora morbido e cola al taglio, mentre freddo rassoda e si taglia in fette nette.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Ricotta", testo: "Metti {ricotta} di ricotta a sgocciolare in un colino, in frigorifero, per almeno 30 minuti. Accendi il forno statico a 180 °C e fodera fondo e pareti dello stampo." },
+            { titolo: "Briciole", testo: "Mescola {farina} di farina, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito e {sale} di sale. Sbatti {uovo} con {olio} di olio e {vaniglia} di vaniglia, versalo sulle polveri e sfrega con le dita fino a briciole grosse." },
+            { titolo: "Ripieno", testo: "Lavora la ricotta con {eritritolo_ripieno} di eritritolo a velo e {stevia_ripieno} di stevia e unisci {cioccolato} di cioccolato tritato." },
+            { titolo: "Comporre", testo: "Compatta poco più di metà delle briciole sul fondo, con un bordo di 2 cm. Stendi il ripieno e copri con le briciole rimaste, senza premere." },
+            { titolo: "Cuocere", testo: "Cuoci per 30-35 minuti, finché le briciole sono asciutte. Lasciala raffreddare, poi almeno 2 ore in frigorifero prima di tagliarla." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Prima di cominciare",
+          passi: [
+            { titolo: "Sgocciolare la ricotta", testo: "Metti {ricotta} di ricotta in un colino a maglia fine appoggiato su una ciotola e lasciala sgocciolare in frigorifero per almeno 30 minuti, meglio un’ora. Butta il siero raccolto." },
+            { titolo: "Forno e stampo", testo: "Accendi il forno statico a 180 °C. Fodera fondo e pareti dello stampo a cerniera con carta forno: bagnata e strizzata, si adatta meglio alle pareti." }
+          ]
+        },
+        {
+          titolo: "Briciole",
+          passi: [
+            { titolo: "Polveri", testo: "In una ciotola ampia mescola con una frusta {farina} di farina, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito e {sale} di sale." },
+            { titolo: "Liquidi", testo: "In una tazza sbatti con una forchetta {uovo} con {olio} di olio e {vaniglia} di vaniglia." },
+            { titolo: "Sbriciolare", testo: "Versa i liquidi sulle polveri e lavora con la punta delle dita, sfregando e sollevando, finché ottieni briciole grosse e irregolari, alcune come piselli e altre come nocciole. Se resta molta polvere asciutta, aggiungi uno o due cucchiai d’acqua fredda, uno alla volta. Non impastare: deve restare sbriciolato." }
+          ]
+        },
+        {
+          titolo: "Ripieno",
+          passi: [
+            { titolo: "Crema di ricotta", testo: "In una ciotola lavora la ricotta sgocciolata con {eritritolo_ripieno} di eritritolo a velo e {stevia_ripieno} di stevia, con una spatola o una frusta, fino a una crema liscia. Assaggia e regola la dolcezza." },
+            { titolo: "Cioccolato", testo: "Trita grossolanamente {cioccolato} di cioccolato, a pezzetti di mezzo centimetro, e uniscilo alla crema." }
+          ]
+        },
+        {
+          titolo: "Comporre e cuocere",
+          passi: [
+            { titolo: "Base", testo: "Distribuisci poco più di metà delle briciole sul fondo dello stampo e compattale con il dorso di un cucchiaio, risalendo lungo le pareti per formare un bordo di circa 2 cm." },
+            { titolo: "Ripieno", testo: "Versa la crema di ricotta e livellala, lasciando libero un centimetro dal bordo, così il ripieno non tocca la carta e non si attacca." },
+            { titolo: "Copertura", testo: "Spargi sopra le briciole rimaste, sbriciolandole ancora un po’ fra le dita, senza premerle." },
+            { titolo: "Cuocere", testo: "Cuoci a 180 °C per 30-35 minuti, finché le briciole in superficie sono asciutte e croccanti al tatto. Il cacao le rende scure fin dall’inizio, quindi giudica dalla consistenza, non dal colore." },
+            { titolo: "Raffreddare", testo: "Lasciala raffreddare del tutto nello stampo, poi mettila in frigorifero per almeno 2 ore prima di sformarla e tagliarla in 12 fette: da tiepida il ripieno è ancora morbido e cola." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Stampo", testo: "Nel cestello entra in genere uno stampo da 18 cm: imposta questa misura nel calcolatore, che riduce le dosi a poco più della metà. Preriscalda la friggitrice a 160 °C per 5 minuti e fodera lo stampo come per il forno." },
+            { titolo: "Cuocere", testo: "Cuoci a 160 °C per 25-30 minuti, finché le briciole in superficie sono asciutte e croccanti. Se scuriscono troppo, coprile con un foglio d’alluminio fermato bene sui bordi." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "In frigorifero, coperta, per 3 giorni. Si congela a fette avvolte una per una." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Base molle", testo: "La ricotta non era sgocciolata abbastanza, oppure il ripieno arrivava fino alla carta. Sgocciolala più a lungo e lascia libero il bordo." },
+            { titolo: "Briciole farinose", testo: "Le polveri non erano ben avvolte dall’olio: la volta successiva aggiungi un cucchiaio d’acqua fredda e sfrega più a lungo." },
+            { titolo: "Ripieno che cola", testo: "È stata tagliata troppo presto: servono almeno 2 ore di frigorifero." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Tortino al cioccolato dal cuore morbido ---------- */
+    {
+      id: "tortino-cioccolato-cuore-morbido-tazza",
+      titolo: "Tortino al cioccolato dal cuore morbido, in tazza",
+      categoria: "dolci-light",
+      sottocategoria: "Monoporzioni",
+      porzioni: { n: 1, nome: "tortini", singolare: "tortino" },
+      descrizione: "Tortino senza farina e senza zuccheri aggiunti, pronto in 3 minuti al microonde o in 10 in friggitrice: un uovo, cacao e due quadratini di fondente che restano fusi al centro. Ha circa 4,5 g di carboidrati netti, quindi va bene anche in chetogenica.",
+      tempi: { preparazione: "2 min + 1 min di cottura al microonde", riposo: "1 min" },
+      ingredienti: [
+        { id: "uovo", nome: "medio", q: 1, unita: "uovo", intero: true },
+        { id: "cacao", nome: "Cacao amaro in polvere", q: 10, unita: "g", nota: "Circa 2 cucchiai rasi." },
+        { id: "cioccolato", nome: "Cioccolato fondente almeno all’85%", q: 15, unita: "g", nota: "Circa 2 quadratini: sono il cuore fuso." },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 8, unita: "g", nota: "Circa un cucchiaio: è una dose indicativa, da regolare secondo il gusto. In alternativa una punta di stevia." }
+      ],
+      nutrizione: {
+        porzione: "Per tortino (circa 65 g)",
+        peso: 65,
+        valori: { energia: 195, grassi: 13.8, saturi: 7.0, carboidrati: 4.5, zuccheri: 2.1, polioli: 8.0, fibre: 5.0, proteine: 10.8, sale: 0.2 },
+        nota: "Stima indicativa per un tortino, con cioccolato all’85% e 8 g di eritritolo. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato."
+      },
+      approfondimento: "Non c’è farina: la struttura la dà soltanto l’uovo, che coagula in pochi secondi intorno al cioccolato. Il microonde scalda prima i bordi e per ultimo il centro, sicché fermando la cottura al momento giusto si ha un esterno rappreso e un cuore in cui il cioccolato è appena fuso. Il margine però è stretto: con 10-15 secondi in più anche il centro coagula e il tortino diventa una spugna. Per lo stesso motivo va mangiato subito, perché raffreddandosi il cuore si rassoda.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Impasto", testo: "In una tazza grande sbatti {uovo} con {cacao} di cacao e {eritritolo} di eritritolo per 20 secondi." },
+            { titolo: "Cuore", testo: "Spingi {cioccolato} di cioccolato al centro, senza mescolare." },
+            { titolo: "Cuocere", testo: "Cuoci nel microonde a 800 W per 60 secondi, lascia riposare 1 minuto e mangialo subito." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "Al microonde",
+          passi: [
+            { titolo: "Impasto", testo: "In una tazza grande, adatta al microonde, sbatti con una forchetta {uovo} con {cacao} di cacao e {eritritolo} di eritritolo per circa 20 secondi, finché non restano grumi di cacao." },
+            { titolo: "Cuore", testo: "Spingi {cioccolato} di cioccolato al centro dell’impasto, affondandolo con un dito, senza mescolare: deve restare circondato dall’impasto." },
+            { titolo: "Cuocere", testo: "Cuoci nel microonde a 800 W per 60 secondi esatti. Se il tuo forno è più potente, parti da 45-50 secondi e aggiungi 10 secondi alla volta finché i bordi sono rappresi e il centro è ancora lucido." },
+            { titolo: "Servire", testo: "Lascia riposare 1 minuto e mangialo subito: fuori ha una crosticina, dentro il cioccolato è fuso. Raffreddandosi si indurisce, quindi va preparato al momento." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Impasto", testo: "Prepara l’impasto allo stesso modo in un pirottino di ceramica o in una tazza da forno che entri nel cestello, e affonda il cioccolato al centro." },
+            { titolo: "Cuocere", testo: "Cuoci nella friggitrice già calda a 170 °C per 6-7 minuti: i bordi devono essere rappresi e il centro tremare ancora. Ogni modello scalda in modo diverso, quindi la prima volta controlla dopo 6 minuti." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Spugnoso e senza cuore", testo: "È cotto troppo: anche 10 secondi contano. La volta successiva accorcia la cottura." },
+            { titolo: "Crudo sopra", testo: "È cotto troppo poco: aggiungi 10 secondi alla volta." }
+          ]
+        }
+      ]
+    },
+
+    /* ---------- Tortina all’arancia intera e avena ---------- */
+    {
+      id: "tortina-arancia-intera-avena",
+      titolo: "Tortina all’arancia intera e avena",
+      categoria: "dolci-light",
+      sottocategoria: "Monoporzioni",
+      porzioni: { n: 1, nome: "tortine", singolare: "tortina" },
+      descrizione: "Tortina monoporzione senza zucchero fatta frullando un’arancia intera, buccia compresa, con un uovo e farina d’avena. Il profumo e buona parte della dolcezza vengono dall’arancia, quindi basta poco dolcificante. Si prepara in 5 minuti nel frullatore e va bene anche a colazione, con uno yogurt greco accanto.",
+      tempi: { preparazione: "5 min + 20-25 min di cottura", riposo: "10 min di raffreddamento" },
+      ingredienti: [
+        { id: "arancia", nome: "piccola (circa 90 g), con la buccia, non trattata", q: 1, unita: "arancia", intero: true, nota: "Deve essere non trattata, perché la buccia si mangia. La buccia dà un leggero amaro, come nella marmellata d’arance: se non piace, toglila per metà prima di frullare." },
+        { id: "avena", nome: "Farina d’avena (o fiocchi d’avena frullati fini)", q: 50, unita: "g" },
+        { id: "uovo", nome: "medio", q: 1, unita: "uovo", intero: true },
+        { id: "eritritolo", nome: "Eritritolo a velo", q: 20, unita: "g", nota: "Dose indicativa, da regolare secondo il gusto." },
+        { id: "stevia", nome: "di cucchiaino di stevia pura in polvere", q: 1, unita: "punta", unitaPlurale: "punte", intero: true },
+        { id: "lievito", nome: "di lievito istantaneo per dolci", q: 0.5, unita: "cucchiaino" },
+        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" }
+      ],
+      nutrizione: {
+        porzione: "Per tortina (circa 170 g)",
+        peso: 170,
+        valori: { energia: 298, grassi: 8.5, saturi: 2.2, carboidrati: 37.9, zuccheri: 8.5, polioli: 20.0, fibre: 7.7, proteine: 14.1, sale: 1.0 },
+        nota: "Stima indicativa per una tortina. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato e la stevia non apporta calorie. Con l’avena e la frutta non è un dolce chetogenico, ma è una colazione completa se accompagnata da uno yogurt greco."
+      },
+      approfondimento: "Frullare l’arancia intera porta nell’impasto non solo il succo ma anche la buccia, ricca di oli essenziali e di pectina. Gli oli danno un profumo che nessuna scorza grattugiata eguaglia, e la pectina, insieme all’amido dell’avena, lega l’impasto e lo mantiene umido. Gli zuccheri naturali del frutto fanno il resto, ed è per questo che il dolcificante è poco. La tortina da calda è fragile, perché l’amido dell’avena si assesta solo raffreddando: per questo va lasciata intiepidire prima di sformarla.",
+      semplice: [
+        {
+          titolo: "In breve",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi il forno statico a 180 °C e fodera uno stampino da 12-14 cm." },
+            { titolo: "Frullare", testo: "Taglia a pezzi {arancia}, senza estremità né semi, e frullala fino a una crema. Aggiungi {uovo}, {avena} di farina d’avena, {eritritolo} di eritritolo, {stevia} di stevia, {lievito} di lievito e {sale} di sale e frulla pochi secondi." },
+            { titolo: "Cuocere", testo: "Cuoci per 20-25 minuti, finché lo stecchino esce asciutto. Lasciala intiepidire 10 minuti prima di sformarla." }
+          ]
+        }
+      ],
+      procedimento: [
+        {
+          titolo: "In forno",
+          passi: [
+            { titolo: "Forno e stampino", testo: "Accendi il forno statico a 180 °C. Fodera con carta forno uno stampino tondo da 12-14 cm, oppure usane uno di silicone." },
+            { titolo: "Arancia", testo: "Lava bene {arancia}, strofinando la buccia, togli le due estremità e gli eventuali semi e tagliala a pezzi, con tutta la buccia." },
+            { titolo: "Frullare", testo: "Frulla l’arancia nel mixer fino a ottenere una crema liscia, senza pezzetti di buccia. Aggiungi {uovo}, {avena} di farina d’avena, {eritritolo} di eritritolo, {stevia} di stevia, {lievito} di lievito e {sale} di sale e frulla ancora pochi secondi, solo finché è tutto amalgamato." },
+            { titolo: "Cuocere", testo: "Versa nello stampino e cuoci 20-25 minuti, finché è dorata e uno stecchino al centro esce asciutto." },
+            { titolo: "Raffreddare", testo: "Lasciala intiepidire 10 minuti prima di sformarla: da calda si rompe facilmente." }
+          ]
+        },
+        {
+          titolo: "In friggitrice ad aria",
+          passi: [
+            { titolo: "Preparare", testo: "Accendi la friggitrice a 160 °C per 3 minuti e fodera uno stampino da 12-14 cm che entri nel cestello. Prepara l’impasto allo stesso modo." },
+            { titolo: "Cuocere", testo: "Cuoci a 160 °C per 15-18 minuti. Se la superficie scurisce troppo, coprila con un foglio d’alluminio. È pronta quando lo stecchino al centro esce asciutto." }
+          ]
+        },
+        {
+          titolo: "Conservazione",
+          passi: [
+            { titolo: "Dove tenerla", testo: "In frigorifero, ben chiusa, per 2 giorni. Si congela." }
+          ]
+        },
+        {
+          titolo: "Se qualcosa va storto",
+          passi: [
+            { titolo: "Troppo amara", testo: "La buccia era spessa o molto amara: la volta successiva togline metà prima di frullare." },
+            { titolo: "Umida al centro", testo: "L’arancia era grande e succosa: prolunga la cottura di 5 minuti, oppure aggiungi un cucchiaio di farina d’avena." }
+          ]
+        }
+      ]
+    }
+  );
 })();
