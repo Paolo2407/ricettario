@@ -1346,6 +1346,126 @@ window.RICETTARIO.ricette.push({
   ]
 });
 
+/* Variante della torta soffice con farina d’avena al posto di quella di mandorle (non chetogenica) */
+window.RICETTARIO.ricette.push({
+  id: "torta-soffice-avena-agrumi",
+  titolo: "Torta soffice all’avena e agrumi, con glassa al cioccolato",
+  categoria: "dolci-light",
+  sottocategoria: "Torte",
+  stampo: { forma: "tonda", diametro: 22 },
+  descrizione: "Variante della torta soffice chetogenica alle mandorle e agrumi, con la farina d’avena al posto della farina di mandorle. Resta senza zucchero, con eritritolo, proteine whey e uova separate, e mantiene la glassa di cioccolato fondente all’85% con le mandorle tostate e sbriciolate; la mollica però è più leggera e meno grassa, dal gusto più rustico di cereale, e il succo d’arancia, che compensa la sete della farina d’avena, rende più vivo il profumo degli agrumi. Non è più chetogenica: ogni fetta da circa 82 g porta circa 12 g di carboidrati netti, contro i 4 della versione alle mandorle, ma ha meno calorie. Nello stampo da 22 cm se ne ricavano 10 fette.",
+  tempi: { preparazione: "30 min + 40-45 min di cottura + 15 min per glassa e mandorle", riposo: "30 min per portare le uova a temperatura ambiente + almeno 1 ora di raffreddamento + 30 min perché la glassa si rapprenda" },
+  ingredienti: [
+    { id: "uovo", nome: "medie (circa 55 g senza guscio ciascuno), a temperatura ambiente", q: 5, unita: "uovo", intero: true, nota: "Vanno separate: i tuorli legano l’impasto, gli albumi montati gli danno leggerezza. Separale ancora fredde, perché il tuorlo freddo si rompe meno facilmente, poi lasciale a temperatura ambiente." },
+    { id: "avena", nome: "Farina d’avena finissima", q: 140, unita: "g", nota: "È meno di quella di mandorle perché assorbe molti più liquidi: con lo stesso peso la torta verrebbe asciutta e pesante. Se la ricavi dai fiocchi d’avena, frullali a lungo, a più riprese, e setacciali, rimettendo nel frullatore i pezzetti rimasti nel setaccio. Per un gusto più tostato puoi scaldarla in padella a fuoco basso per 3-4 minuti, mescolando, e lasciarla raffreddare. L’avena è naturalmente priva di glutine ma spesso contaminata: per un celiaco serve quella certificata senza glutine. Come le mandorle, anche l’avena è ricca di nichel." },
+    { id: "whey", nome: "Proteine whey in polvere, neutre", q: 40, unita: "g", nota: "Vanno bene le concentrate (WPC) o le isolate (WPI); le concentrate danno una mollica un po’ più morbida. Evita la caseina, che assorbe molta più acqua e asciuga la torta. Se le tue proteine sono aromatizzate e già dolcificate, togli circa 20 g di eritritolo; e il sucralosio, che molte contengono, è preferibile non scaldarlo oltre i 120 °C." },
+    { id: "eritritolo", nome: "Eritritolo a velo", q: 90, unita: "g", nota: "Un terzo va nei tuorli, il resto negli albumi. Se hai quello granulare, riducilo in polvere nel frullatore o nel macinacaffè: i cristalli interi non si sciolgono negli albumi e restano croccanti nella mollica." },
+    { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero (o burro fuso e intiepidito)", q: 85, unita: "g", nota: "È qualche grammo in più che nella versione alle mandorle, perché la farina d’avena, a differenza di quella di mandorle, non porta grassi propri e da sola darebbe una mollica asciutta. Un olio delicato non copre gli agrumi. Con il burro il gusto è più rotondo, ma la torta, servita fredda, risulta un po’ più compatta." },
+    { id: "succo", nome: "Succo di limone filtrato", q: 25, unita: "g", nota: "È il succo di circa mezzo limone: puoi spremere lo stesso di cui grattugi la scorza." },
+    { id: "succo_arancia", nome: "Succo d’arancia filtrato", q: 60, unita: "g", nota: "È poco meno del succo di un’arancia media: spremi quella di cui grattugi la scorza. Serve a dare all’impasto il liquido che la farina d’avena assorbe; senza, la crema di tuorli diventerebbe una pasta troppo soda per accogliere gli albumi senza smontarli." },
+    { id: "limone", nome: "solo la scorza grattugiata (sceglilo non trattato)", q: 1, unita: "limone", intero: true },
+    { id: "arancia", nome: "solo la scorza grattugiata (sceglila non trattata)", q: 1, unita: "arancia", intero: true, nota: "Grattugia soltanto la parte colorata: quella bianca sottostante è amara." },
+    { id: "lievito", nome: "Lievito istantaneo per dolci", q: 10, unita: "g", nota: "Circa due terzi di bustina da 16 g: un po’ più che nella versione alle mandorle, perché l’impasto con l’avena è più pesante." },
+    { id: "sale", nome: "abbondante di sale fino", q: 1, unita: "pizzico" },
+    { id: "cioccolato", nome: "Cioccolato fondente all’85%, per la glassa", q: 100, unita: "g", nota: "Alla dose per lo stampo da 22 cm è una tavoletta intera. Non scendere sotto l’85%: già al 70% lo zucchero quasi triplica. Se trovi un fondente senza zuccheri aggiunti, dolcificato con eritritolo o stevia, i carboidrati della glassa si riducono a meno della metà. Il cacao è fra gli alimenti più ricchi di nichel, più ancora delle mandorle: chi deve limitarlo tenga conto che la glassa ne aggiunge parecchio." },
+    { id: "burro", nome: "Burro, per la glassa", q: 30, unita: "g", nota: "Rende la glassa fluida da stendere, lucida e morbida al taglio: il cioccolato puro, una volta rappreso, si spezzerebbe sotto il coltello. Tienilo a temperatura ambiente e tagliato a dadini, così si scioglie nel cioccolato senza bisogno di scaldarlo oltre." },
+    { id: "mandorle_cop", nome: "Mandorle intere, per la copertura", q: 40, unita: "g", nota: "Con la buccia danno un contrasto di colore più bello e un gusto più tostato; pelate sono più delicate. Vanno tostate e poi sbriciolate a pezzetti di 2-4 mm, non ridotte in farina." }
+  ],
+  derivati: [
+    { id: "eritritolo_tuorli", unita: "g", calcola: (m) => m.eritritolo.q / 3 },
+    { id: "eritritolo_albumi", unita: "g", calcola: (m) => m.eritritolo.q - m.eritritolo_tuorli.q }
+  ],
+  nutrizione: {
+    porzione: "Per fetta (circa 82 g)",
+    peso: 82,
+    valori: { energia: 292, grassi: 21.4, saturi: 6.9, carboidrati: 11.8, zuccheri: 2.4, polioli: 9.0, fibre: 3.3, proteine: 10.5, sale: 0.2 },
+    nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 825 g con la copertura (circa 655 g di torta cotta e 170 g fra glassa e mandorle), divisa in 10 fette. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato. Quasi 8 dei 12 g di carboidrati netti della fetta vengono dalla farina d’avena, circa 2 dalla copertura. Senza glassa e mandorle la fetta scende a circa 65 g, 190 kcal e 10 g di carboidrati netti. I valori per 100 g restano validi anche se cambi stampo."
+  },
+
+  approfondimento: "La farina d’avena cambia l’equilibrio dell’impasto in due direzioni opposte. Da un lato è ricca di amido e di fibre solubili, i beta-glucani, che in cottura assorbono acqua e gelificano: la mollica trova così un sostegno che la farina di mandorle, fatta per metà di grassi, non dava, e risulta più leggera e meno fragile. Dall’altro proprio questa sete d’acqua la rende facile da seccare, ed è per questo che la dose di farina scende da 160 a 140 g, l’olio sale a 85 g e si aggiunge il succo d’arancia: senza questi ritocchi la torta verrebbe asciutta e stopposa, come spesso accade ai dolci d’avena. Anche qui manca il glutine, perciò la leggerezza continua a dipendere dagli albumi montati, che vanno incorporati senza smontarli, e dalle proteine dell’uovo e del siero, che coagulando fissano la struttura; il lievito, leggermente aumentato, aiuta a sollevare un impasto più pesante. La cottura si allunga di qualche minuto perché l’amido deve gelificare del tutto: una mollica d’avena poco cotta resta gommosa al centro. Le pareti dello stampo restano senza grasso, come nel pan di Spagna, perché l’impasto vi si aggrappa e cresce in altezza. Nella glassa il burro abbassa il punto in cui il cioccolato si rapprende, sicché resta morbido e si taglia senza scheggiarsi, e ne mantiene la lucentezza; conta però la temperatura, perché sciolto oltre i 50 °C il cioccolato diventa opaco e granuloso, versato troppo caldo cola via e troppo freddo non si stende, mentre intorno ai 32-35 °C vela la superficie in modo uniforme. L’eritritolo nella glassa va evitato: non si scioglie nei grassi e ricristallizza in granelli. Le mandorle si tostano prima di sbriciolarle perché il calore ne sviluppa l’aroma e le rende croccanti.",
+  semplice: [
+    {
+      titolo: "In breve",
+      passi: [
+        { titolo: "Preparare", testo: "Separa {uovo} e lascia tuorli e albumi a temperatura ambiente per mezz’ora. Accendi il forno statico a 165 °C, fodera il fondo dello stampo con carta forno e lascia le pareti asciutte, senza ungerle." },
+        { titolo: "Polveri", testo: "Mescola {avena} di farina d’avena, {whey} di proteine, {lievito} di lievito e {sale} di sale." },
+        { titolo: "Tuorli", testo: "Monta i tuorli con {eritritolo_tuorli} di eritritolo per 3-4 minuti, versa {olio} di olio a filo, poi aggiungi la scorza di {limone} e di {arancia}, {succo} di succo di limone e {succo_arancia} di succo d’arancia. Unisci le polveri: verrà una crema densa ma morbida." },
+        { titolo: "Albumi", testo: "Con le fruste ben pulite monta gli albumi, aggiungendo {eritritolo_albumi} di eritritolo un cucchiaio alla volta, fino a una schiuma lucida con punte morbide." },
+        { titolo: "Unire", testo: "Mescola un quarto degli albumi alla crema per ammorbidirla, poi incorpora il resto in due volte, dal basso verso l’alto, senza smontarli." },
+        { titolo: "Cuocere", testo: "Versa nello stampo e cuoci per 40-45 minuti, senza aprire il forno nei primi 25. È pronta quando lo stecchino esce asciutto." },
+        { titolo: "Raffreddare", testo: "Lasciala 10 minuti nel forno spento con lo sportello socchiuso, poi falla raffreddare del tutto prima di sformarla." },
+        { titolo: "Mandorle", testo: "Tosta {mandorle_cop} di mandorle in padella, a fuoco medio-basso, per 4-5 minuti, finché profumano. Quando sono fredde, sbriciolale grossolanamente con il coltello." },
+        { titolo: "Glassa", testo: "Sciogli a bagnomaria {cioccolato} di cioccolato a pezzetti, togli dal fuoco e unisci {burro} di burro a dadini, mescolando finché la glassa è liscia e lucida. Lasciala intiepidire qualche minuto." },
+        { titolo: "Coprire", testo: "Versa la glassa al centro della torta fredda e stendila verso i bordi con una spatola. Spargi subito le mandorle e lascia rapprendere per 30 minuti prima di tagliare con un coltello scaldato." }
+      ]
+    }
+  ],
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Separare le uova", testo: "Separa {uovo} ancora fredde di frigorifero: metti gli albumi in una ciotola ampia di vetro o d’acciaio, perfettamente pulita e asciutta, e i tuorli in un’altra. Basta una traccia di tuorlo o di grasso a impedire agli albumi di montare, perciò se un tuorlo si rompe raccoglilo con un pezzo di guscio. Copri le ciotole e lasciale a temperatura ambiente per circa mezz’ora: gli albumi non più freddi montano più in fretta e raggiungono un volume maggiore." },
+        { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 165 °C. Fodera il fondo dello stampo a cerniera con un disco di carta forno, chiudendolo fra la base e l’anello, e lascia le pareti asciutte, senza ungerle né infarinarle: l’impasto, che non ha glutine, vi si aggrappa mentre cresce e sale più alto e più regolare. A fine cottura basterà passare un coltello lungo il bordo. Le dosi originali sono per uno stampo da 22 cm: se il tuo è diverso, impostane la misura nel calcolatore." },
+        { titolo: "Polveri e agrumi", testo: "In una ciotola mescola con una frusta {avena} di farina d’avena, {whey} di proteine, {lievito} di lievito e {sale} di sale, schiacciando gli eventuali grumi. Grattugia la scorza di {limone} e di {arancia}, soltanto la parte colorata, spremi e filtra {succo} di succo di limone e, a parte, {succo_arancia} di succo d’arancia." }
+      ]
+    },
+    {
+      titolo: "Impasto",
+      passi: [
+        { titolo: "Montare i tuorli", testo: "Aggiungi ai tuorli {eritritolo_tuorli} di eritritolo e montali con le fruste elettriche a velocità media per 3-4 minuti, finché il composto non diventa chiaro, gonfio e cremoso." },
+        { titolo: "Emulsionare l’olio", testo: "Senza fermare le fruste, versa {olio} di olio a filo sottile, come per una maionese, così che l’emulsione si formi senza separarsi. Unisci poi le scorze, il succo d’arancia e quello di limone, tenendo da parte mezzo cucchiaino di succo di limone per gli albumi." },
+        { titolo: "Aggiungere le polveri", testo: "Unisci le polveri in due volte e incorporale con una spatola, o con le fruste alla velocità minima, solo finché non vedi più farina asciutta. Otterrai una crema densa: è normale, si ammorbidirà con gli albumi. Se però dopo un paio di minuti di riposo, mentre l’avena assorbe i liquidi, diventa così soda da non scendere dalla spatola, aggiungi un cucchiaio di succo d’arancia o d’acqua." },
+        { titolo: "Pulire le fruste", testo: "Lava le fruste con acqua calda e detersivo e asciugale con cura: anche un velo di grasso o di tuorlo impedirebbe agli albumi di montare." },
+        { titolo: "Montare gli albumi", testo: "Monta gli albumi con il mezzo cucchiaino di succo tenuto da parte, partendo a velocità media. Quando sono bianchi e spumosi, passa alla velocità alta e aggiungi {eritritolo_albumi} di eritritolo un cucchiaio alla volta, a pochi secondi di distanza. Fermati quando la schiuma è lucida e compatta e, sollevando le fruste, forma punte che si piegano appena in cima, a becco d’uccello: di solito bastano 4-6 minuti. Non andare oltre, perché albumi troppo sodi diventano opachi e granulosi, si incorporano a fatica e in forno si sgonfiano." },
+        { titolo: "Incorporare gli albumi", testo: "Prendi circa un quarto degli albumi e mescolalo con decisione alla crema di tuorli: questa prima parte serve soltanto ad ammorbidirla, ed è inevitabile che si smonti. Aggiungi il resto degli albumi in due volte e incorporalo con la spatola, con movimenti lenti dal basso verso l’alto, ruotando la ciotola di un quarto di giro a ogni passata. Fermati appena spariscono le striature bianche: l’impasto deve restare gonfio e soffice." }
+      ]
+    },
+    {
+      titolo: "Cottura",
+      passi: [
+        { titolo: "Infornare", testo: "Versa l’impasto nello stampo, livellalo delicatamente con la spatola e batti lo stampo una sola volta sul piano, per far salire le bolle d’aria più grosse. Inforna subito." },
+        { titolo: "Cuocere", testo: "Cuoci a 165 °C per 40-45 minuti, senza aprire il forno nei primi 25: un colpo d’aria fredda, quando la struttura non si è ancora fissata, fa abbassare la torta. Se dopo 25 minuti la superficie è già ben dorata, appoggiaci sopra un foglio d’alluminio. Con uno stampo più grande, a parità di altezza, calcola qualche minuto in più." },
+        { titolo: "Prova di cottura", testo: "La torta è pronta quando la superficie è dorata e, premuta al centro con un dito, torna su; uno stecchino infilato al centro deve uscire asciutto o con qualche briciola, non umido. Se esce bagnato, prosegui a intervalli di 3 minuti." },
+        { titolo: "Raffreddare", testo: "Spegni il forno e lascia la torta all’interno, con lo sportello socchiuso, per 10 minuti: il passaggio graduale al freddo ne limita il calo di volume. Poi mettila su una gratella, ancora nello stampo, per altri 15 minuti; passa la lama di un coltello lungo il bordo, apri la cerniera e lasciala raffreddare del tutto prima di tagliarla, perché da calda la mollica, ancora umida di vapore, si schiaccia sotto la lama." },
+      ]
+    },
+    {
+      titolo: "Glassa al cioccolato e mandorle",
+      passi: [
+        { titolo: "Quando prepararla", testo: "La glassa va stesa sulla torta completamente fredda, quindi almeno un’ora dopo averla sfornata: su una torta ancora tiepida verrebbe assorbita in parte dalla mollica e resterebbe molle e opaca. Sforma la torta e mettila sul piatto da portata, oppure su una gratella appoggiata su un foglio di carta forno, che raccoglie le eventuali colature." },
+        { titolo: "Tostare le mandorle", testo: "Metti {mandorle_cop} di mandorle intere in una padella antiaderente, senza grassi, a fuoco medio-basso. Scuotile spesso per 4-5 minuti, finché diventano appena più scure e sprigionano un profumo tostato: oltre quel punto bruciano in pochi secondi, perciò toglile subito dalla padella e versale su un piatto. Lasciale raffreddare del tutto, altrimenti restano gommose invece che croccanti." },
+        { titolo: "Sbriciolare le mandorle", testo: "Tritale grossolanamente al coltello, oppure chiudile in un sacchetto per alimenti e battile con il mattarello, fino a pezzetti di 2-4 mm. Evita il frullatore, che in pochi colpi le ridurrebbe in parte in farina e ne farebbe uscire l’olio." },
+        { titolo: "Sciogliere il cioccolato", testo: "Spezzetta {cioccolato} di cioccolato in una ciotola di vetro o d’acciaio e scioglilo a bagnomaria, con l’acqua appena sotto il bollore e il fondo della ciotola che non la tocca, mescolando con una spatola. In alternativa usa il microonde a bassa potenza, a intervalli di 20-30 secondi, mescolando ogni volta. Togli dal calore quando restano ancora alcuni pezzetti: si scioglieranno mescolando. Attento a non far cadere nemmeno una goccia d’acqua o di vapore nel cioccolato, che si addenserebbe in una massa granulosa." },
+        { titolo: "Unire il burro", testo: "Aggiungi {burro} di burro a dadini, a temperatura ambiente, e mescola con calma finché la glassa diventa liscia, lucida e fluida. Lasciala intiepidire per 5-10 minuti, mescolando di tanto in tanto: è pronta quando, appoggiata al labbro, sembra appena tiepida, intorno ai 32-35 °C, e scende dalla spatola a nastro, densa ma scorrevole." },
+        { titolo: "Glassare", testo: "Versa la glassa al centro della torta e stendila con una spatola, o con il dorso di un cucchiaio, con movimenti circolari dal centro verso l’esterno, lasciandola arrivare fino al bordo. Se vuoi qualche colatura sui fianchi, spingine un po’ oltre il bordo con la punta della spatola. Lavora in fretta e senza ripassare troppo: dopo un paio di minuti la glassa comincia a rapprendersi e i segni restano." },
+        { titolo: "Aggiungere le mandorle", testo: "Spargi subito le mandorle sbriciolate su tutta la superficie, o solo lungo il bordo in una corona larga 3-4 cm, e premile appena con il palmo, perché aderiscano alla glassa ancora morbida." },
+        { titolo: "Far rapprendere", testo: "Lascia rapprendere la glassa per circa 30 minuti a temperatura ambiente, oppure 15 minuti in frigorifero se la cucina è calda. Per fette nette, taglia con un coltello lungo passato sotto l’acqua calda e asciugato, ripetendo l’operazione a ogni taglio." },
+        { titolo: "Servire", testo: "Dallo stampo da 22 cm si ricavano 10 fette da circa 82 g. Il giorno dopo la mollica è più compatta e il profumo degli agrumi più pieno." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Dove tenerla", testo: "Si conserva sotto una campana di vetro per due giorni, oppure in frigorifero, ben chiusa, per 4-5 giorni. In frigorifero la glassa diventa dura e un po’ opaca e la mollica più compatta: toglila mezz’ora prima di servirla, così entrambe tornano morbide. Si congela bene a fette avvolte singolarmente, per circa un mese; scongelale in frigorifero, perché uno sbalzo brusco fa affiorare sulla glassa una patina biancastra, innocua ma poco bella." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Bassa e compatta", testo: "Gli albumi si sono smontati mentre li incorporavi, oppure erano stati montati troppo e non si sono amalgamati. Può dipendere anche da un lievito vecchio. La volta successiva fermati alle punte morbide e incorporali con movimenti più lenti." },
+        { titolo: "Sgonfia al centro", testo: "Di solito la torta era poco cotta, o il forno è stato aperto troppo presto. Prolunga la cottura finché lo stecchino non esce asciutto e lasciala raffreddare nel forno spento." },
+        { titolo: "Asciutta o stopposa", testo: "La cottura è stata troppo lunga, la farina d’avena era più grossa del necessario, oppure hai usato caseina o proteine isolate molto asciuganti. Usa una farina finissima, prova con le whey concentrate e sforna quando lo stecchino esce con qualche briciola." },
+        { titolo: "Gommosa al centro", testo: "L’amido dell’avena non ha finito di gelificare: la torta era poco cotta. La volta successiva prolunga la cottura di 5 minuti, coprendo la superficie con l’alluminio se scurisce troppo." },
+        { titolo: "Retrogusto fresco", testo: "È tipico dell’eritritolo, e si avverte di più quando il dolce è freddo. Puoi ridurlo di 15-20 g, oppure sostituirlo con una miscela di eritritolo e stevia, che addolcisce di più a parità di peso." },
+        { titolo: "Superficie scura e interno crudo", testo: "Il tuo forno scalda più del dovuto: la volta successiva abbassa a 155-160 °C, allunga di qualche minuto e copri con l’alluminio già dal ventesimo minuto." },
+        { titolo: "Glassa granulosa o opaca", testo: "Il cioccolato si è surriscaldato, oppure vi è finita una goccia d’acqua. Se è solo addensato, mescola un cucchiaino di burro fuso o d’olio di cocco caldo, che spesso lo fa tornare liscio. Se è bruciato e ha odore di tostato amaro, va rifatto: la volta successiva toglilo dal calore quando restano ancora dei pezzetti." },
+        { titolo: "Glassa che cola via o resta sottile", testo: "Era troppo calda quando l’hai versata, oppure la torta non era del tutto fredda. Lasciala intiepidire di più, finché scende dalla spatola a nastro." },
+        { titolo: "Glassa che si crepa al taglio", testo: "Era troppo fredda, di solito perché la torta è appena uscita dal frigorifero. Lasciala a temperatura ambiente per mezz’ora e taglia con la lama scaldata sotto l’acqua calda." }
+      ]
+    }
+  ]
+});
+
 window.RICETTARIO.ricette.push({
   id: "lingue-di-gatto-mandorle-cheto",
   titolo: "Lingue di gatto chetogeniche alle mandorle e limone",
