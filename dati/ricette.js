@@ -2290,98 +2290,123 @@ window.RICETTARIO.ricette.push({
     /* ---------- Sbriciolata al cacao con ricotta e cioccolato ---------- */
     {
       id: "sbriciolata-cacao-ricotta-cioccolato",
-      titolo: "Sbriciolata al cacao con ricotta e cioccolato, con eritritolo e stevia",
+      titolo: "Sbriciolata al cacao e nocciole con ricotta di pecora e cioccolato",
       categoria: "dolci-light",
       sottocategoria: "Torte",
       stampo: { forma: "tonda", diametro: 24 },
-      descrizione: "Sbriciolata senza zucchero e senza burro: una base di briciole al cacao fatta con olio e uovo, un ripieno cremoso di ricotta con pezzetti di cioccolato fondente, e altre briciole in superficie. Eritritolo e stevia sostituiscono lo zucchero. Nello stampo da 24 cm se ne ricavano 12 fette da circa 88 g, con circa 24 g di carboidrati netti ciascuna.",
-      tempi: { preparazione: "30 min + 30-35 min di cottura", riposo: "30 min perché la ricotta sgoccioli + almeno 2 ore di frigorifero" },
+      descrizione: "Sbriciolata senza zucchero: briciole croccanti al cacao e nocciole tostate, fatte con il burro freddo, e un ripieno di ricotta di pecora setacciata, profumata d’arancia e legata da un uovo, con scaglie di cioccolato fondente. La base viene precotta, così resta friabile sotto il ripieno. Eritritolo e stevia sostituiscono lo zucchero. Nello stampo da 24 cm se ne ricavano 12 fette da circa 93 g, con circa 21 g di carboidrati netti ciascuna.",
+      tempi: { preparazione: "40 min + 10 min di precottura + 30-35 min di cottura", riposo: "una notte per sgocciolare la ricotta + almeno 4 ore di frigorifero, meglio una notte" },
       ingredienti: [
-        { id: "farina", nome: "Farina 00", q: 300, unita: "g" },
-        { id: "cacao", nome: "Cacao amaro in polvere", q: 25, unita: "g", nota: "Il cacao è fra gli alimenti più ricchi di nichel." },
-        { id: "eritritolo_base", nome: "Eritritolo, per la base", q: 60, unita: "g", nota: "Nella base può restare granulare: le briciole sono croccanti e i cristalli non si notano." },
-        { id: "stevia_base", nome: "di cucchiaino di stevia pura in polvere, per la base", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
-        { id: "lievito", nome: "Lievito istantaneo per dolci", q: 8, unita: "g", nota: LIEVITO },
-        { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" },
-        { id: "uovo", nome: "medio", q: 1, unita: "uovo", intero: true },
-        { id: "olio", nome: "Olio extravergine d’oliva dal fruttato leggero", q: 90, unita: "g", nota: "Al posto del burro: la base si fa in pochi minuti con le dita, senza aspettare che il burro si ammorbidisca, e resta friabile." },
+        { id: "farina", nome: "Farina 00", q: 250, unita: "g" },
+        { id: "nocciole", nome: "Nocciole tostate e pelate", q: 50, unita: "g", nota: "Tritate fini, danno alle briciole un sapore di gianduia e una croccantezza che la sola farina non ha. Se le hai crude, tostale in forno a 170 °C per 8-10 minuti e strofinale in un canovaccio per togliere la pellicina. Vanno bene anche le mandorle. Nocciole e mandorle sono ricche di nichel, come il cacao." },
+        { id: "cacao", nome: "Cacao amaro in polvere, meglio se olandese (alcalinizzato)", q: 25, unita: "g", nota: "Il cacao olandese è più scuro e meno acido: dà alle briciole un gusto di cioccolato più rotondo. Va bene anche quello naturale." },
+        { id: "eritritolo_base", nome: "Eritritolo, per le briciole", q: 70, unita: "g", nota: "Nelle briciole può restare granulare: i cristalli, che non si sciolgono del tutto, aggiungono croccantezza." },
+        { id: "stevia_base", nome: "di cucchiaino di stevia pura in polvere, per le briciole", q: 1, unita: "punta", unitaPlurale: "punte", intero: true, nota: STEVIA },
+        { id: "lievito", nome: "di lievito istantaneo per dolci, raso", q: 1, unita: "cucchiaino", nota: "Circa 4 g, la metà della ricetta di partenza: le briciole restano croccanti invece di gonfiarsi come un biscotto morbido." },
+        { id: "sale", nome: "di sale fino", q: 2, unita: "pizzico", nota: "Un po’ più del solito: il sale esalta il cioccolato e attenua il retrogusto fresco dell’eritritolo." },
+        { id: "caffe", nome: "di caffè solubile", q: 1, unita: "cucchiaino", nota: "Facoltativo ma consigliato: in questa dose non si sente il caffè, si sente di più il cioccolato." },
+        { id: "burro", nome: "Burro freddo di frigorifero, a cubetti", q: 110, unita: "g", nota: "Al posto dell’olio della prima versione: a parità di grassi dà il profumo classico della sbriciolata e briciole più croccanti. Deve restare freddo fino all’ultimo." },
+        { id: "uovo_base", nome: "medio, per le briciole", q: 1, unita: "uovo", intero: true },
         { id: "vaniglia", nome: "di estratto di vaniglia", q: 1, unita: "cucchiaino" },
-        { id: "ricotta", nome: "Ricotta vaccina, per il ripieno", q: 500, unita: "g", nota: "Va sgocciolata almeno mezz’ora: il siero in eccesso inzupperebbe la base." },
+        { id: "ricotta", nome: "Ricotta di pecora, per il ripieno", q: 500, unita: "g", nota: "Più cremosa e saporita di quella vaccina: è la ricotta dei cannoli. Con quella vaccina la ricetta riesce comunque, ma il ripieno è più neutro. In ogni caso va sgocciolata per una notte." },
+        { id: "uovo_ripieno", nome: "medio, per il ripieno", q: 1, unita: "uovo", intero: true, nota: "Lega il ripieno in cottura: si taglia in fette nette e cremose invece di sfaldarsi." },
         { id: "eritritolo_ripieno", nome: "Eritritolo a velo, per il ripieno", q: 60, unita: "g", nota: "Nel ripieno deve essere a velo, altrimenti resta granuloso nella crema." },
         { id: "stevia_ripieno", nome: "di cucchiaino di stevia pura in polvere, per il ripieno", q: 1, unita: "punta", unitaPlurale: "punte", intero: true },
-        { id: "cioccolato", nome: "Cioccolato fondente almeno al 70%, per il ripieno", q: 100, unita: "g", nota: "Con un fondente all’85% o al 95% gli zuccheri scendono ancora e il gusto diventa più amaro." }
+        { id: "arancia", nome: "non trattata, solo la scorza grattugiata, per il ripieno", q: 1, unita: "arancia", intero: true, nota: "Ricotta, arancia e cioccolato sono l’accostamento dei cannoli siciliani. Grattugia soltanto la parte colorata." },
+        { id: "cioccolato", nome: "Cioccolato fondente al 70%, per il ripieno", q: 100, unita: "g", nota: "Tienilo in frigorifero prima di tritarlo, così le scaglie restano nette. Con un fondente all’85% gli zuccheri calano di poco più di 1 g a fetta e il gusto diventa più amaro." }
       ],
       nutrizione: {
-        porzione: "Per fetta (circa 88 g)",
-        peso: 88,
-        valori: { energia: 270, grassi: 16.0, saturi: 6.2, carboidrati: 23.6, zuccheri: 4.1, polioli: 10.0, fibre: 2.1, proteine: 7.9, sale: 0.3 },
-        nota: "Stima indicativa per la dose dello stampo da 24 cm, che pesa circa 1.055 g da cotta, divisa in 12 fette, con cioccolato fondente al 70%. È la più ricca di queste torte: conviene considerarla un dolce da occasione. " + NOTA_NUTRI
+        porzione: "Per fetta (circa 93 g)",
+        peso: 93,
+        valori: { energia: 288, grassi: 18.9, saturi: 10.2, carboidrati: 20.9, zuccheri: 4.5, polioli: 10.8, fibre: 2.4, proteine: 8.8, sale: 0.4 },
+        nota: "Stima indicativa per la dose dello stampo da 24 cm, che pesa circa 1.120 g da cotta, divisa in 12 fette, con ricotta di pecora e cioccolato al 70%. È la più ricca di queste torte, e con il burro i grassi saturi sono circa il doppio della prima versione con l’olio: conviene considerarla un dolce da occasione. " + NOTA_NUTRI
       },
-      approfondimento: "La sbriciolata classica si fa con il burro freddo, sfregato con la farina fino a briciole; qui l’olio, sbattuto con l’uovo, fa lo stesso lavoro in pochi minuti: avvolge la farina in modo irregolare, e i grumi che si formano diventano in forno briciole croccanti. La base va compattata, perché deve reggere il ripieno; la copertura invece si sparge senza premere, perché resti friabile. La ricotta sgocciolata è il punto delicato: il suo siero, in forno, passerebbe nella base rendendola molle. Il riposo in frigorifero, infine, non è facoltativo: da tiepido il ripieno è ancora morbido e cola al taglio, mentre freddo rassoda e si taglia in fette nette.",
+      approfondimento: "Ogni cambiamento rispetto alla prima versione serve a una delle tre cose che fanno una grande sbriciolata: briciole croccanti, un ripieno cremoso e un fondo che non si inzuppa. Le briciole nascono dal burro freddo sfregato con la farina: i frammenti di grasso rimasti interi separano la farina in grumi, che in forno diventano croccanti, mentre con l’olio la farina si ungeva tutta in modo uniforme e le briciole riuscivano più sabbiose. Le nocciole tostate, il cacao olandese, il caffè e un po’ più di sale lavorano insieme sul sapore: il sale e il caffè non si riconoscono, ma fanno sembrare il cioccolato più intenso, e il sale attenua il retrogusto fresco dell’eritritolo. Le briciole della copertura passano un quarto d’ora in congelatore perché in forno il burro, partendo freddo, si sciolga più tardi: restano in rilievo e non si appiattiscono. Il fondo si inzuppa quando il siero della ricotta vi passa prima che si sia cotto, e per questo si interviene da due parti: la ricotta sgocciola per una notte e la base viene precotta 10 minuti, così da sigillarsi prima di ricevere il ripieno. La ricotta setacciata perde i grumi e diventa liscia come quella dei cannoli; l’uovo la lega in cottura come in una cheesecake, sicché la fetta si taglia netta. Il ripieno va mescolato e non montato: l’aria incorporata farebbe gonfiare e poi crepare la superficie. Resta un limite che conviene dire con onestà: senza zucchero le briciole colorano e caramellizzano meno, e l’eritritolo, soprattutto quando il dolce è freddo, lascia una lieve sensazione di fresco. Servirla dopo 20 minuti fuori dal frigorifero riduce molto questo effetto.",
       semplice: [
         {
           titolo: "In breve",
           passi: [
-            { titolo: "Ricotta", testo: "Metti {ricotta} di ricotta a sgocciolare in un colino, in frigorifero, per almeno 30 minuti. Accendi il forno statico a 180 °C e fodera fondo e pareti dello stampo." },
-            { titolo: "Briciole", testo: "Mescola {farina} di farina, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito e {sale} di sale. Sbatti {uovo} con {olio} di olio e {vaniglia} di vaniglia, versalo sulle polveri e sfrega con le dita fino a briciole grosse." },
-            { titolo: "Ripieno", testo: "Lavora la ricotta con {eritritolo_ripieno} di eritritolo a velo e {stevia_ripieno} di stevia e unisci {cioccolato} di cioccolato tritato." },
-            { titolo: "Comporre", testo: "Compatta poco più di metà delle briciole sul fondo, con un bordo di 2 cm. Stendi il ripieno e copri con le briciole rimaste, senza premere." },
-            { titolo: "Cuocere", testo: "Cuoci per 30-35 minuti, finché le briciole sono asciutte. Lasciala raffreddare, poi almeno 2 ore in frigorifero prima di tagliarla." }
+            { titolo: "Il giorno prima", testo: "Metti {ricotta} di ricotta a sgocciolare in un colino, in frigorifero, per una notte." },
+            { titolo: "Briciole", testo: "Accendi il forno statico a 180 °C e fodera lo stampo. Mescola {farina} di farina, {nocciole} di nocciole tritate fini, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito, {sale} di sale e {caffe} di caffè. Sfrega {burro} di burro freddo fino a una sabbia, poi unisci {uovo_base} sbattuto con {vaniglia} di vaniglia e lavora con le dita fino a briciole grosse." },
+            { titolo: "Base", testo: "Compatta poco più di metà delle briciole sul fondo, con un bordo di 2 cm, e precuoci 10 minuti. Metti le briciole rimaste in congelatore." },
+            { titolo: "Ripieno", testo: "Setaccia la ricotta e mescolala con {eritritolo_ripieno} di eritritolo a velo, {stevia_ripieno} di stevia, la scorza di {arancia} e {uovo_ripieno}, senza montare. Unisci {cioccolato} di cioccolato tritato." },
+            { titolo: "Cuocere", testo: "Versa il ripieno sulla base, copri con le briciole fredde senza premerle e cuoci 30-35 minuti, finché il centro trema appena." },
+            { titolo: "Riposare", testo: "Lasciala raffreddare, poi almeno 4 ore in frigorifero, meglio una notte. Tirala fuori 20 minuti prima di servirla." }
           ]
         }
       ],
       procedimento: [
         {
+          titolo: "Il giorno prima",
+          passi: [
+            { titolo: "Sgocciolare la ricotta", testo: "Metti {ricotta} di ricotta in un colino a maglia fine appoggiato su una ciotola, coprila con la pellicola e lasciala in frigorifero per tutta la notte. Il mattino dopo butta il siero raccolto: ne perderà 50-70 g, ed è proprio quel siero che, in forno, inzupperebbe la base." }
+          ]
+        },
+        {
           titolo: "Prima di cominciare",
           passi: [
-            { titolo: "Sgocciolare la ricotta", testo: "Metti {ricotta} di ricotta in un colino a maglia fine appoggiato su una ciotola e lasciala sgocciolare in frigorifero per almeno 30 minuti, meglio un’ora. Butta il siero raccolto." },
-            { titolo: "Forno e stampo", testo: "Accendi il forno statico a 180 °C. Fodera fondo e pareti dello stampo a cerniera con carta forno: bagnata e strizzata, si adatta meglio alle pareti." }
+            { titolo: "Forno e stampo", testo: "Sistema la griglia nella parte bassa del forno, perché il fondo cuocia bene, e accendi il forno statico a 180 °C. Fodera fondo e pareti dello stampo a cerniera con carta forno: bagnata e strizzata, si adatta meglio alle pareti." },
+            { titolo: "Nocciole", testo: "Trita {nocciole} di nocciole tostate nel mixer, a impulsi brevi, fino a una granella fine, quasi una farina. Fermati prima che diventino una pasta oleosa." },
+            { titolo: "Burro", testo: "Taglia {burro} di burro a cubetti di un centimetro e rimettilo in frigorifero finché ti serve: deve restare freddo e sodo." }
           ]
         },
         {
           titolo: "Briciole",
           passi: [
-            { titolo: "Polveri", testo: "In una ciotola ampia mescola con una frusta {farina} di farina, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito e {sale} di sale." },
-            { titolo: "Liquidi", testo: "In una tazza sbatti con una forchetta {uovo} con {olio} di olio e {vaniglia} di vaniglia." },
-            { titolo: "Sbriciolare", testo: "Versa i liquidi sulle polveri e lavora con la punta delle dita, sfregando e sollevando, finché ottieni briciole grosse e irregolari, alcune come piselli e altre come nocciole. Se resta molta polvere asciutta, aggiungi uno o due cucchiai d’acqua fredda, uno alla volta. Non impastare: deve restare sbriciolato." }
+            { titolo: "Polveri", testo: "In una ciotola ampia mescola con una frusta {farina} di farina, le nocciole tritate, {cacao} di cacao, {eritritolo_base} di eritritolo, {stevia_base} di stevia, {lievito} di lievito, {sale} di sale e {caffe} di caffè solubile, finché il colore è uniforme." },
+            { titolo: "Sabbiare il burro", testo: "Aggiungi il burro freddo e sfregalo con la punta delle dita insieme alle polveri, sollevando e lasciando ricadere, finché ottieni una sabbia grossa in cui restano ancora alcuni pezzetti di burro grandi come una lenticchia. Lavora in fretta e con le dita, non con il palmo: il calore della mano scioglierebbe il burro." },
+            { titolo: "Uovo", testo: "Sbatti {uovo_base} con {vaniglia} di vaniglia, versalo sulla sabbia e mescola prima con una forchetta, poi con le dita, stringendo piccole manciate e sbriciolandole: devono formarsi grumi irregolari, alcuni come piselli e altri come nocciole. Non impastare: deve restare un composto sbriciolato, non una frolla." },
+            { titolo: "Dividere", testo: "Prendi poco più di metà delle briciole, circa 320 g con la dose per 24 cm, per la base. Metti le altre in un piatto e lasciale in congelatore mentre prepari il resto." }
+          ]
+        },
+        {
+          titolo: "Base",
+          passi: [
+            { titolo: "Compattare", testo: "Distribuisci le briciole della base nello stampo e premile con il fondo di un bicchiere, poi risali lungo le pareti con le dita fino a formare un bordo di circa 2 cm. Il fondo deve essere compatto e uniforme, senza buchi da cui possa passare il ripieno." },
+            { titolo: "Precuocere", testo: "Bucherella il fondo con una forchetta e cuoci a 180 °C per 10 minuti, finché è asciutto al tatto. Toglila dal forno e lasciala riposare 5 minuti mentre prepari il ripieno; il forno resta acceso." }
           ]
         },
         {
           titolo: "Ripieno",
           passi: [
-            { titolo: "Crema di ricotta", testo: "In una ciotola lavora la ricotta sgocciolata con {eritritolo_ripieno} di eritritolo a velo e {stevia_ripieno} di stevia, con una spatola o una frusta, fino a una crema liscia. Assaggia e regola la dolcezza." },
-            { titolo: "Cioccolato", testo: "Trita grossolanamente {cioccolato} di cioccolato, a pezzetti di mezzo centimetro, e uniscilo alla crema." }
+            { titolo: "Setacciare la ricotta", testo: "Passa la ricotta sgocciolata attraverso un setaccio a maglia fine, spingendola con una spatola o con il dorso di un cucchiaio. È il segreto delle creme dei cannoli: la ricotta perde i grumi e diventa liscia e vellutata." },
+            { titolo: "Insaporire", testo: "Aggiungi {eritritolo_ripieno} di eritritolo a velo, {stevia_ripieno} di stevia e la scorza grattugiata di {arancia}, poi {uovo_ripieno}. Mescola con la spatola solo finché la crema è omogenea, senza montarla. Assaggia e, se serve, aggiungi un cucchiaio di eritritolo." },
+            { titolo: "Cioccolato", testo: "Trita {cioccolato} di cioccolato freddo a scaglie di mezzo centimetro e incorporalo nella crema con poche passate." }
           ]
         },
         {
           titolo: "Comporre e cuocere",
           passi: [
-            { titolo: "Base", testo: "Distribuisci poco più di metà delle briciole sul fondo dello stampo e compattale con il dorso di un cucchiaio, risalendo lungo le pareti per formare un bordo di circa 2 cm." },
-            { titolo: "Ripieno", testo: "Versa la crema di ricotta e livellala, lasciando libero un centimetro dal bordo, così il ripieno non tocca la carta e non si attacca." },
-            { titolo: "Copertura", testo: "Spargi sopra le briciole rimaste, sbriciolandole ancora un po’ fra le dita, senza premerle." },
-            { titolo: "Cuocere", testo: "Cuoci a 180 °C per 30-35 minuti, finché le briciole in superficie sono asciutte e croccanti al tatto. Il cacao le rende scure fin dall’inizio, quindi giudica dalla consistenza, non dal colore." },
-            { titolo: "Raffreddare", testo: "Lasciala raffreddare del tutto nello stampo, poi mettila in frigorifero per almeno 2 ore prima di sformarla e tagliarla in 12 fette: da tiepida il ripieno è ancora morbido e cola." }
+            { titolo: "Ripieno", testo: "Versa la crema sulla base precotta e livellala con la spatola, lasciandola dentro il bordo di briciole." },
+            { titolo: "Copertura", testo: "Togli le briciole dal congelatore e spargile sul ripieno, spezzando con le dita solo quelle troppo grandi e senza premerle: più restano irregolari e in rilievo, più la superficie sarà croccante." },
+            { titolo: "Cuocere", testo: "Cuoci a 180 °C per 30-35 minuti. È pronta quando le briciole sono asciutte e croccanti al tatto e il centro, scuotendo appena lo stampo, trema leggermente come una cheesecake: rassoderà raffreddandosi. Il cacao scurisce le briciole fin dall’inizio, quindi giudica dalla consistenza, non dal colore." },
+            { titolo: "Raffreddare", testo: "Spegni il forno e lasciala dentro, con lo sportello socchiuso, per 15 minuti: il passaggio graduale evita le crepe nel ripieno. Poi falla raffreddare del tutto nello stampo, a temperatura ambiente." },
+            { titolo: "Riposare", testo: "Mettila in frigorifero per almeno 4 ore, meglio una notte: il ripieno rassoda e i profumi di arancia, cioccolato e nocciola si fondono." },
+            { titolo: "Servire", testo: "Sformala, tagliala in 12 fette con un coltello lungo e tirala fuori 20 minuti prima di servirla: le briciole tornano profumate e la ricotta, meno fredda, fa sentire meno l’eritritolo." }
           ]
         },
         {
           titolo: "In friggitrice ad aria",
           passi: [
-            { titolo: "Stampo", testo: "Nel cestello entra in genere uno stampo da 18 cm: imposta questa misura nel calcolatore, che riduce le dosi a poco più della metà. Preriscalda la friggitrice a 160 °C per 5 minuti e fodera lo stampo come per il forno." },
-            { titolo: "Cuocere", testo: "Cuoci a 160 °C per 25-30 minuti, finché le briciole in superficie sono asciutte e croccanti. Se scuriscono troppo, coprile con un foglio d’alluminio fermato bene sui bordi." }
+            { titolo: "Stampo", testo: "Nel cestello entra in genere uno stampo da 18 cm: imposta questa misura nel calcolatore, che riduce le dosi a poco più della metà. Le uova restano una per le briciole e una per il ripieno." },
+            { titolo: "Precuocere", testo: "Preriscalda la friggitrice a 160 °C per 5 minuti e precuoci la base per 8 minuti." },
+            { titolo: "Cuocere", testo: "Aggiungi ripieno e briciole e cuoci a 160 °C per 25-30 minuti. Se le briciole scuriscono troppo, coprile con un foglio d’alluminio fermato bene sui bordi. Lasciala 10 minuti nel cestello spento, poi procedi come per il forno." }
           ]
         },
         {
           titolo: "Conservazione",
           passi: [
-            { titolo: "Dove tenerla", testo: "In frigorifero, coperta, per 3 giorni. Si congela a fette avvolte una per una." }
+            { titolo: "Dove tenerla", testo: "In frigorifero, coperta, per 3 giorni. Dal secondo giorno le briciole si ammorbidiscono un po’ a contatto con il ripieno: è il motivo per cui è più buona il giorno dopo averla fatta che il terzo. Si congela a fette avvolte una per una e si scongela in frigorifero." }
           ]
         },
         {
           titolo: "Se qualcosa va storto",
           passi: [
-            { titolo: "Base molle", testo: "La ricotta non era sgocciolata abbastanza, oppure il ripieno arrivava fino alla carta. Sgocciolala più a lungo e lascia libero il bordo." },
-            { titolo: "Briciole farinose", testo: "Le polveri non erano ben avvolte dall’olio: la volta successiva aggiungi un cucchiaio d’acqua fredda e sfrega più a lungo." },
-            { titolo: "Ripieno che cola", testo: "È stata tagliata troppo presto: servono almeno 2 ore di frigorifero." }
+            { titolo: "Fondo molle", testo: "La ricotta non è sgocciolata abbastanza, oppure la base non è stata precotta o aveva dei buchi. Sgocciolala per una notte e compatta bene il fondo." },
+            { titolo: "Un impasto invece delle briciole", testo: "Il burro si è scaldato e si è amalgamato alla farina. Metti il composto in frigorifero per 15 minuti, poi sbriciolalo di nuovo con le dita." },
+            { titolo: "Ripieno granuloso o acquoso", testo: "La ricotta non era setacciata o sgocciolata, oppure la torta è cotta troppo e l’uovo si è rappreso in grumi. Sfornala quando il centro trema ancora." },
+            { titolo: "Ripieno crepato", testo: "La crema è stata montata invece che mescolata, oppure la torta è passata troppo in fretta dal forno al freddo." },
+            { titolo: "Retrogusto fresco", testo: "È l’eritritolo, che si sente di più quando il dolce è freddo. Servila dopo 20 minuti fuori dal frigorifero, oppure riduci di 10-15 g l’eritritolo del ripieno e aumenta di poco la stevia." }
           ]
         }
       ]
