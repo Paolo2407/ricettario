@@ -377,7 +377,6 @@
       larghezza: r.stampo?.larghezza ?? "",
       lato: r.stampo?.lato ?? "",
     };
-    if (!stato.modo) stato.modo = r.stampo?.forma ?? "superficie";
     const spuntati = new Set();
     const passiFatti = new Set();
     // Versione essenziale del procedimento: se la ricetta la prevede, si apre con quella
@@ -512,7 +511,7 @@
         } else {
           esito.innerHTML = `<p class="avviso">Inserisci una misura valida: nel frattempo sono mostrate le dosi originali.</p>`;
         }
-        app.querySelectorAll(".calcolatore .segmenti button").forEach((b) => b.setAttribute("aria-selected", b.dataset.modo === stato.modo));
+        app.querySelectorAll(".segmenti button").forEach((b) => b.setAttribute("aria-selected", b.dataset.modo === stato.modo));
         app.querySelectorAll(".campi label").forEach((l) => (l.hidden = l.dataset.per !== stato.modo));
         storage.set(chiaveStato, stato);
       }
@@ -607,7 +606,7 @@
         inp.value = String(stato[inp.name] ?? "").replace(".", ",");
         inp.addEventListener("input", () => { stato[inp.name] = inp.value; aggiorna(); });
       });
-      app.querySelectorAll(".calcolatore .segmenti button").forEach((b) =>
+      app.querySelectorAll(".segmenti button").forEach((b) =>
         b.addEventListener("click", () => {
           stato.modo = b.dataset.modo;
           aggiorna();
