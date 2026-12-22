@@ -1544,6 +1544,106 @@ window.RICETTARIO.ricette.push({
   ]
 });
 
+window.RICETTARIO.ricette.push({
+  id: "caprese-cioccolato-95-arancia-cheto",
+  titolo: "Torta caprese chetogenica al cioccolato 95% e arancia",
+  categoria: "dolci-keto",
+  sottocategoria: "Torte",
+  stampo: { forma: "tonda", diametro: 22 },
+  descrizione: "Caprese senza farina e senza zucchero, adatta a un regime chetogenico: cioccolato fondente al 95%, farina di mandorle, uova intere e olio extravergine al posto del burro, con l’eritritolo e la stevia al posto dello zucchero e la scorza d’arancia per il profumo. È bassa e umida, con una crosticina sottile; dallo stampo da 22 cm si ricavano 12 fette da circa 60 g, con circa 2,5 g di carboidrati netti ciascuna.",
+  tempi: { preparazione: "25 min + 28-32 min di cottura", riposo: "30 min per portare le uova a temperatura ambiente + almeno 2 ore di raffreddamento, meglio una notte" },
+  ingredienti: [
+    { id: "cioccolato", nome: "Cioccolato fondente al 95%", q: 150, unita: "g", nota: "Pesalo, perché il formato delle barrette varia. Insieme alle mandorle è la fonte principale di nichel della ricetta." },
+    { id: "mandorle", nome: "Farina di mandorle", q: 200, unita: "g", nota: "Quella di mandorle pelate dà una mollica più fine; quella con la buccia, più rustica, è altrettanto adatta, perché qui il colore lo dà il cioccolato. Se è grumosa, sgranala con le dita." },
+    { id: "uovo", nome: "medie, intere (circa 55 g senza guscio ciascuno), a temperatura ambiente", q: 4, unita: "uovo", intero: true, nota: "Non vanno separate: si montano intere con l’eritritolo." },
+    { id: "eritritolo", nome: "Eritritolo a velo", q: 150, unita: "g", nota: "Se hai quello granulare, riducilo in polvere nel frullatore: i cristalli interi si sciolgono male nelle uova e restano croccanti nella mollica." },
+    { id: "olio", nome: "Olio extravergine d’oliva", q: 60, unita: "g", nota: "Sostituisce il burro. Va bene quello che usi tutti i giorni: cioccolato e arancia ne coprono quasi del tutto il sapore." },
+    { id: "arancia", nome: "solo la scorza grattugiata (sceglile non trattate)", q: 2, unita: "arancia", intero: true, nota: "Grattugia soltanto la parte colorata: quella bianca sottostante è amara. Il succo non serve: porterebbe acqua e zuccheri dando poco aroma." },
+    { id: "lievito", nome: "Lievito istantaneo per dolci", q: 5, unita: "g" },
+    { id: "sale", nome: "di sale fino", q: 1, unita: "pizzico" },
+    { id: "stevia", nome: "di stevia liquida", q: 10, unita: "goccia", unitaPlurale: "gocce", intero: true, nota: "Dose di partenza: la forza cambia da una marca all’altra, quindi assaggia e regola prima di unire le uova. Se abbondante, lascia un retrogusto di liquirizia." }
+  ],
+  nutrizione: {
+    porzione: "Per fetta (circa 60 g)",
+    peso: 60,
+    valori: { energia: 240, grassi: 21.2, saturi: 5.7, carboidrati: 2.5, zuccheri: 1.4, polioli: 12, fibre: 3.6, proteine: 7.3, sale: 0.2 },
+    nota: "Stima indicativa per la dose dello stampo da 22 cm, che pesa circa 730 g da cotta, divisa in 12 fette; per energia, grassi, carboidrati e proteine del cioccolato sono stati usati i valori del Perugina Nero 95%. I valori per 100 g restano validi anche se cambi stampo. I carboidrati sono netti, cioè escludono fibre e polioli: l’eritritolo non viene metabolizzato e la stevia non apporta calorie. In quantità elevate, però, l’eritritolo può dare gonfiore o effetto lassativo."
+  },
+  approfondimento: "La caprese non lievita come una torta soffice e non deve farlo: le mandorle e il cioccolato, ricchi di grassi, la mantengono densa e umida, mentre le uova intere montate le danno quel tanto di aria che le impedisce di diventare un mattone. L’eritritolo non trattiene l’acqua come lo zucchero, perciò il margine fra una torta umida e una asciutta è più stretto che nella ricetta tradizionale, e la cottura va interrotta un po’ prima di quanto suggerirebbe l’istinto. Per la stessa ragione la whey non compare fra gli ingredienti: le proteine del siero coagulano in cottura e tendono ad asciugare la mollica, e il guadagno sarebbe modesto. Chi la vuole comunque può sostituire 30 g di farina di mandorle con 30 g di whey neutra o al cacao, aggiungendo un cucchiaio d’acqua e anticipando di un paio di minuti la prova dello stecchino: ne ricava circa 1,5 g di proteine in più per fetta. Oltre questa dose la torta perde il suo carattere. L’arancia, invece, è un’aggiunta senza controindicazioni: il suo aroma sta negli oli essenziali della scorza, che si sciolgono nei grassi, e lasciarla qualche minuto nell’olio tiepido lo distribuisce in tutto l’impasto. La sua nota fresca alleggerisce inoltre l’amaro di un cioccolato al 95%.",
+  semplice: [
+    {
+      titolo: "In breve",
+      passi: [
+        { titolo: "Preparare", testo: "Lascia {uovo} a temperatura ambiente per mezz’ora. Accendi il forno statico a 170 °C, fodera il fondo dello stampo con carta forno e ungi le pareti." },
+        { titolo: "Profumare l’olio", testo: "Intiepidisci {olio} di olio e lasciaci la scorza di {arancia} per 5 minuti." },
+        { titolo: "Cioccolato", testo: "Sciogli {cioccolato} di cioccolato, unisci l’olio con la scorza e {stevia} di stevia. Assaggia, correggi e lascia intiepidire." },
+        { titolo: "Uova", testo: "Monta le uova intere con {eritritolo} di eritritolo e {sale} di sale per 6-7 minuti, finché sono chiare e gonfie." },
+        { titolo: "Unire", testo: "Incorpora il cioccolato tiepido a filo, poi in due volte {mandorle} di farina di mandorle mescolata con {lievito} di lievito, dal basso verso l’alto." },
+        { titolo: "Cuocere", testo: "Cuoci per 28-32 minuti: lo stecchino deve uscire con qualche briciola umida, non asciutto." },
+        { titolo: "Raffreddare", testo: "Lasciala raffreddare del tutto nello stampo prima di sformarla. Il giorno dopo è migliore." }
+      ]
+    }
+  ],
+  procedimento: [
+    {
+      titolo: "Prima di cominciare",
+      passi: [
+        { titolo: "Uova", testo: "Togli {uovo} dal frigorifero mezz’ora prima: a temperatura ambiente montano meglio e non raffreddano di colpo il cioccolato, che altrimenti si rapprenderebbe in grumi." },
+        { titolo: "Forno e stampo", testo: "Sistema la griglia a metà altezza e accendi il forno statico a 170 °C. Fodera il fondo dello stampo a cerniera con un disco di carta forno e ungi le pareti con un velo d’olio. Le dosi originali sono per uno stampo da 22 cm: se il tuo è diverso, impostane la misura nel calcolatore." },
+        { titolo: "Polveri", testo: "Mescola {mandorle} di farina di mandorle con {lievito} di lievito, sgranando i grumi con le dita, così il lievito si distribuirà in modo uniforme." }
+      ]
+    },
+    {
+      titolo: "Cioccolato all’arancia",
+      passi: [
+        { titolo: "Profumare l’olio", testo: "Lava e asciuga {arancia} e grattugiane la scorza, soltanto la parte colorata. Intiepidisci {olio} di olio in un pentolino, senza farlo scaldare oltre il punto in cui puoi ancora toccarlo, spegni e lascia la scorza in infusione per 5 minuti: gli oli essenziali passeranno nel grasso. Non filtrarlo." },
+        { titolo: "Sciogliere il cioccolato", testo: "Spezzetta {cioccolato} di cioccolato e scioglilo a bagnomaria, con l’acqua che freme appena e non tocca la ciotola, oppure al microonde a impulsi di 20 secondi, mescolando ogni volta. Fai attenzione che non vi cadano gocce d’acqua, perché basterebbero a renderlo granuloso." },
+        { titolo: "Unire e dolcificare", testo: "Versa l’olio con la scorza nel cioccolato e mescola finché il composto è fluido e lucido. Aggiungi {stevia} di stevia, poche per volta, e assaggia: resterà ancora amaro, perché quasi tutta la dolcezza arriverà dall’eritritolo montato con le uova. Lascia intiepidire." }
+      ]
+    },
+    {
+      titolo: "Impasto",
+      passi: [
+        { titolo: "Montare le uova", testo: "Rompi le uova in una ciotola ampia, aggiungi {eritritolo} di eritritolo e {sale} di sale e monta con le fruste elettriche ad alta velocità per 6-7 minuti. Il composto deve diventare chiaro, gonfio e almeno raddoppiato: sollevando le fruste, deve ricadere in un nastro che resta visibile per un paio di secondi." },
+        { titolo: "Incorporare il cioccolato", testo: "Controlla che il cioccolato sia tiepido e ancora fluido: troppo caldo cuocerebbe le uova, troppo freddo si addenserebbe prima di amalgamarsi. Versalo a filo lungo il bordo della ciotola e incorporalo con una spatola, dal basso verso l’alto, ruotando la ciotola a ogni passata." },
+        { titolo: "Aggiungere le mandorle", testo: "Unisci le polveri in due volte, con lo stesso movimento, e fermati appena non vedi più farina asciutta. L’impasto perderà parte del volume ed è normale: deve risultare denso e cremoso, e scendere lentamente dalla spatola." }
+      ]
+    },
+    {
+      titolo: "Cottura",
+      passi: [
+        { titolo: "Infornare", testo: "Versa l’impasto nello stampo, livellalo con la spatola e inforna subito, prima che le uova perdano l’aria." },
+        { titolo: "Cuocere", testo: "Cuoci a 170 °C per 28-32 minuti, senza aprire il forno nei primi 20. La superficie deve asciugarsi e formare una crosticina opaca, spesso con qualche crepa, che nella caprese è un pregio e non un difetto." },
+        { titolo: "Prova di cottura", testo: "Comincia a controllare al ventottesimo minuto. Lo stecchino infilato al centro deve uscire con qualche briciola umida: se è coperto di impasto liquido, prosegui a intervalli di 2 minuti; se esce del tutto asciutto, la torta è già un po’ troppo cotta." },
+        { titolo: "Raffreddare", testo: "Metti lo stampo su una gratella e lascia raffreddare la torta del tutto, per almeno 2 ore, prima di aprire la cerniera: da calda è molto fragile, perché non c’è glutine a tenerla insieme e il cioccolato è ancora fuso. È normale che cali leggermente al centro." },
+        { titolo: "Servire", testo: "Dallo stampo da 22 cm si ricavano 12 fette da circa 60 g. Se vuoi, spolverala poco prima di servirla con un velo di eritritolo a velo e altra scorza d’arancia. Il giorno dopo la mollica è più compatta e il profumo più pieno." }
+      ]
+    },
+    {
+      titolo: "In friggitrice ad aria",
+      passi: [
+        { titolo: "Stampo", testo: "Usa uno stampo che entri nel cestello lasciando spazio tutto intorno, per far circolare l’aria, e impostane la misura nel calcolatore. Prepara l’impasto allo stesso modo e preriscalda la friggitrice a 150 °C per 5 minuti." },
+        { titolo: "Cuocere", testo: "Cuoci a 150 °C per 25-30 minuti, coprendo con un foglio d’alluminio ben fissato allo stampo se la superficie scurisce troppo. I tempi sono indicativi, perché cambiano molto da un modello all’altro: comincia la prova dello stecchino al ventiduesimo minuto." }
+      ]
+    },
+    {
+      titolo: "Conservazione",
+      passi: [
+        { titolo: "Dove tenerla", testo: "Si conserva sotto una campana di vetro per due giorni, oppure in frigorifero, ben chiusa, per 4-5 giorni; in questo caso toglila mezz’ora prima di servirla, perché da fredda il cioccolato la indurisce. Si congela bene a fette avvolte singolarmente, per circa un mese." }
+      ]
+    },
+    {
+      titolo: "Se qualcosa va storto",
+      passi: [
+        { titolo: "Asciutta e friabile", testo: "La cottura è stata troppo lunga. La volta successiva sforna la torta 3 minuti prima; per rimediare, servila con un cucchiaio di yogurt greco o di panna montata senza zucchero." },
+        { titolo: "Bassa e pesante", testo: "Le uova erano poco montate, oppure si sono smontate mentre incorporavi il cioccolato. Prolunga la montata finché il composto non forma il nastro e mescola meno." },
+        { titolo: "Cioccolato a grumi", testo: "Il cioccolato era troppo freddo, oppure vi è caduta dell’acqua mentre si scioglieva. Se si è solo addensato, scaldalo per pochi secondi prima di unirlo alle uova." },
+        { titolo: "Troppo amara", testo: "Un cioccolato al 95% contiene pochissimo zucchero. Aumenta la stevia di qualche goccia, piuttosto che l’eritritolo, che in dose maggiore ricristallizza e lascia una sensazione fresca in bocca." }
+      ]
+    }
+  ]
+});
+
 /* Versioni semplici: i passi essenziali di ogni ricetta, senza spiegazioni, alternative e rimedi,
    che restano nella versione completa. Si scelgono con l'interruttore «Semplice / Completa». */
 (() => {
